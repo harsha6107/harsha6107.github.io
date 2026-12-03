@@ -2,11 +2,11 @@
   "name": "Harsha Reddy Tummala",
   "monogram": "HT",
   "role": "Senior ML Engineer",
-  "tagline": "Search & Retrieval · Agentic AI & MCP · Distributed Data Systems",
-  "positioningHeadline": "I build ML, search, and backend systems that ship: 26M-SKU catalog search, tool-calling LLM agents, and high-throughput data platforms.",
-  "positioningSubhead": "Senior ML Engineer at eParts Services owning search relevance, agentic AI & MCP infrastructure, and streaming CDC data platforms. Previously Software Engineer II at BlackRock (Aladdin) and Master of Software Engineering at Carnegie Mellon University.",
+  "tagline": "Search & AI Retrieval · Enterprise AI Agents · Org-Wide AI Enablement",
+  "positioningHeadline": "I turn messy enterprise data into fast search, safe AI assistants, and reliable data pipelines.",
+  "positioningSubhead": "Senior ML Engineer at eParts Services leading 39 projects (#1 of 17 committers) across a 26M-part marketplace: building search, safe AI tools, and -95%-cost data pipelines—while leading company-wide AI adoption across 9 departments and authoring our engineering agent harness (0% → 96% AI-assisted commits). Previously at BlackRock and Carnegie Mellon.",
   "location": "United States",
-  "availability": "Senior ML Engineer at eParts Services · 26M-SKU Search · Agentic AI & MCP · Streaming CDC",
+  "availability": "Senior ML Engineer at eParts Services · 39 Projects Led · #1 of 17 Committers · Ex-BlackRock · CMU MSE",
   "email": "harsha6107@gmail.com",
   "phone": "+1 412-586-8800",
   "links": {
@@ -17,7 +17,7 @@
     "source": "https://github.com/harsha6107/harsha6107.github.io"
   },
   "nav": [
-    { "label": "Work", "href": "/projects" },
+    { "label": "Case Studies", "href": "/projects" },
     { "label": "Writing", "href": "/writing" },
     { "label": "About", "href": "/about" },
     { "label": "Résumé", "href": "/resume" }
@@ -25,55 +25,61 @@
   "heroStats": [
     {
       "value": "26M",
-      "label": "Catalog SKUs Indexed",
-      "context": "Zero-loss Elasticsearch sync & slash-tolerant ranking across ~77% of SKUs",
+      "label": "Parts Searchable",
+      "context": "Finds exact parts even with slashes, missing dashes, or typos—updated every 15 min with zero silent drops",
       "href": "/projects/catalog-search-26m"
     },
     {
       "value": "25/25",
-      "label": "Golden Eval Score",
-      "context": "42-tool Azure AI Foundry assistant & 36-tool OAuth 2.1 MCP server (156 tests)",
+      "label": "AI Benchmark Score",
+      "context": "In-app AI assistant (42 tools) + Claude/ChatGPT connector (36 tools) with strict permissions and human approval",
       "href": "/projects/agentic-ai-mcp-platform"
     },
     {
       "value": "-95%",
-      "label": "Snowflake Compute Spend",
-      "context": "436 tables → 2 Snowflakes (2 consumers) + 74 tables from 2nd DB (3rd consumer) on shared Kafka",
+      "label": "Snowflake Cloud Spend",
+      "context": "Streams 510 live database tables (436 + 74) into 2 Snowflake warehouses in smart hourly batches instead of 24/7 updates",
       "href": "/projects/cdc-snowflake-pipeline"
     },
     {
       "value": "35K",
-      "label": "Spec Docs in Production RAG",
-      "context": "28 GB corpus (~400K rows deduplicated to ~29K files) at ~98% ingestion success",
+      "label": "Manuals in AI Search",
+      "context": "28 GB of product specs made answerable (~98% success), paired with 21 ms automatic part categorization",
       "href": "/projects/industrial-rag-etim-classification"
+    },
+    {
+      "value": "0→96%",
+      "label": "AI-Assisted Commits",
+      "context": "Led agent harness & 15 sessions across 9 departments while leading 39 projects (#1 of 17 committers)",
+      "href": "/projects/ai-adoption-agent-harness"
     }
   ],
   "searchDemo": {
-    "index": "01 / TRY THE RANKING",
-    "title": "Part-number search, in miniature",
-    "sub": "The tiered matching I shipped for a 26M-SKU catalog, rebuilt here on 24 illustrative SKUs. Type with or without punctuation, a partial number, or a typo.",
+    "index": "01 / INTERACTIVE DEMO",
+    "title": "Try the Part-Number Search Engine",
+    "sub": "In industrial catalogs, ~77% of part numbers contain slashes or dashes (like 6204-2RS/C3)—and buyers rarely type them the same way twice. Standard search splits on punctuation and misses the part. Click a sample or type a messy part number to see how our 4-step fallback finds the right match.",
     "inputLabel": "Search the demo index by part number or keyword",
     "placeholder": "Try 62042rsc3",
     "samplesLabel": "Try",
     "samples": ["6204-2RS/C3", "62042rsc3", "6204", "6240-2rs", "lc1d09bd", "bearing sealed"],
-    "disclaimer": "Illustrative index · 24 sample SKUs · runs in your browser · not production data",
+    "disclaimer": "Interactive browser demo · 24 illustrative SKUs · same 4-step logic used on 26M parts",
     "emptyText": "No match. Part-number tiers and keyword fallback both came up empty.",
-    "idleText": "Type a part number to see which tier catches it.",
-    "noscriptText": "This demo needs JavaScript. The full write-up is in the catalog search case study.",
-    "caseStudyLabel": "How it works at 26M scale",
+    "idleText": "Type a part number to see which matching step catches it.",
+    "noscriptText": "This demo needs JavaScript. Read the full breakdown in the catalog search case study.",
+    "caseStudyLabel": "Read the full 26M-part case study",
     "caseStudyHref": "/projects/catalog-search-26m",
     "queryLabel": "query",
-    "normalizedLabel": "normalized",
-    "hitsLabel": "hits",
-    "scannedLabel": "docs scanned",
-    "popLabel": "pop",
-    "funnelLabel": "Matches per tier",
+    "normalizedLabel": "cleaned",
+    "hitsLabel": "matches",
+    "scannedLabel": "parts checked",
+    "popLabel": "order rank",
+    "funnelLabel": "Matches per step",
     "resultsLabel": "Ranked results",
     "tiers": {
       "exact": "Exact",
-      "normalized": "Normalized",
+      "normalized": "Cleaned",
       "prefix": "Prefix",
-      "fuzzy": "Fuzzy",
+      "fuzzy": "Typo Fix",
       "text": "Keyword"
     },
     "items": [
@@ -104,31 +110,32 @@
     ]
   },
   "shortcuts": [
-    { "keys": ["⌘", "K"], "label": "Open the command palette" },
-    { "keys": ["/"], "label": "Search the demo index (home)" },
-    { "keys": ["G", "H"], "label": "Go home" },
-    { "keys": ["G", "W"], "label": "Go to case studies" },
-    { "keys": ["G", "N"], "label": "Go to writing" },
-    { "keys": ["G", "A"], "label": "Go to about" },
-    { "keys": ["G", "R"], "label": "Go to résumé" },
+    { "keys": ["⌘", "K"], "label": "Open quick navigation menu" },
+    { "keys": ["V"], "label": "Switch Executive / Deep Dive view" },
+    { "keys": ["/"], "label": "Jump to live part-number search demo" },
+    { "keys": ["G", "H"], "label": "Go to Home" },
+    { "keys": ["G", "W"], "label": "Go to Case Studies" },
+    { "keys": ["G", "N"], "label": "Go to Writing" },
+    { "keys": ["G", "A"], "label": "Go to About" },
+    { "keys": ["G", "R"], "label": "Go to Résumé" },
     { "keys": ["T"], "label": "Toggle light / dark theme" },
     { "keys": ["C"], "label": "Copy email address" },
-    { "keys": ["?"], "label": "Show this list" }
+    { "keys": ["?"], "label": "Show keyboard shortcuts" }
   ],
   "paletteExtras": [
     {
       "id": "fun-evals",
-      "label": "Run golden evals",
-      "sub": "Agentic assistant · 42 tools",
+      "label": "Check AI benchmark status",
+      "sub": "In-app AI assistant · 42 tools",
       "action": "toast",
-      "payload": "25/25 golden cases passing (production result, replayed)"
+      "payload": "25/25 launch benchmark cases passing + weekly automated quality gate"
     },
     {
       "id": "fun-lag",
-      "label": "Check CDC lag watchdog",
-      "sub": "436 + 74 tables → 2 Snowflakes (3 consumers)",
+      "label": "Check Snowflake CDC sync health",
+      "sub": "436 + 74 live tables → 2 Snowflakes (-95% spend)",
       "action": "toast",
-      "payload": "Watchdog alerts if lag exceeds 15 min · 436 tables (2 consumers) + 74 tables (3rd consumer)"
+      "payload": "15-min lag alert active · 436 tables (2 pipelines) + 74 tables (3rd pipeline)"
     },
     {
       "id": "fun-email",
@@ -138,30 +145,35 @@
       "payload": "harsha6107@gmail.com"
     }
   ],
-  "consoleGreeting": "★ SECRET ROOM FOUND! Source code: https://github.com/harsha6107/harsha6107.github.io · Press ? for shortcuts or key in ↑↑↓↓←→←→BA on the page.",
+  "consoleGreeting": "★ Source code: https://github.com/harsha6107/harsha6107.github.io · Press ? for shortcuts, V to toggle Deep Dive, or try ↑↑↓↓←→←→BA.",
   "aboutShort": [
-    "Senior ML and software engineer with 5+ years of experience building search, retrieval, agentic AI, and distributed backend systems end to end across Python, TypeScript, C# / .NET, Java, and SQL.",
-    "At eParts Services, I own search relevance, RAG, MCP servers, and CDC data pipelines for Peregrin—a multi-tenant industrial procurement SaaS platform. Previously, I spent three years at BlackRock engineering Cassandra and Hadoop platforms for Aladdin, and earned my Master of Software Engineering at Carnegie Mellon University."
+    "I am a Senior ML Engineer with 5+ years of experience turning messy enterprise data into reliable production software—and helping entire teams adopt AI safely and effectively.",
+    "At eParts Services, I have led 39 projects (#1 of 17 committers at 22.3% of main-repo commits) across a 26M-part procurement platform while leading company-wide AI adoption across 9 departments and authoring our engineering agent harness (0% → 96% AI-assisted commits). Previously, I spent three years on BlackRock's Aladdin platform and earned my Master of Software Engineering at Carnegie Mellon University."
   ],
   "aboutExtended": [
-    "Across search, AI agents, and data platforms, my focus is making production systems reliable and cost-effective: fixing 6 silent record-loss defects in a 26M-document Elasticsearch sync, replacing ~48-credit/day per-record Snowflake MERGEs with batched drains (-95% spend), and building a native transactional-outbox workflow engine at ~$40/month instead of a ~$50K/year third-party license.",
-    "On the AI side, I take ambiguous problems from prototype to hardened production: benchmarking Azure AI Foundry against LangGraph, CrewAI, and AutoGen, shipping a 42-tool assistant with ReBAC and signed 5-minute action tokens, building a 36-tool OAuth 2.1 MCP server for Claude, ChatGPT, and VS Code, and establishing the team's Claude Code harness of skills, subagents, validators, and hooks."
+    "My work spans hands-on systems and org-wide leverage: fixing 6 silent data-drop bugs across 26M catalog items, cutting our Snowflake cloud bill by ~95%, shipping 78 safe AI tools across our app and Claude/ChatGPT/VS Code, and building an in-house automation engine for ~$40/month instead of a ~$50K/year license.",
+    "When leadership asked me to lead our company AI framework, I went from kickoff to a company-wide presentation in 7 days (11 discovery meetings in 3 days), ran 15 enablement sessions across 9 functions—building live automations for Finance, Sales, Support, and Catalog and promoting foundational courses like Claude 101—and overhauled our shared engineering agent harness after auditing 263 preventable PR incidents (-60% session context)."
   ],
   "engineeringPrinciples": [
     {
       "index": "01",
-      "title": "Fix data contracts and ingestion before tuning models",
-      "body": "Root-causing 6 sync defects on a 26M-document Elasticsearch index and deduplicating ~400K attachment rows to ~29K unique files delivered more user-visible accuracy than prompt or model changes alone."
+      "title": "Fix data quality before tuning AI models",
+      "body": "Stopping 6 silent sync bugs across 26M parts and removing 90%+ duplicate links across 400K product documents improved real-world accuracy far more than model or prompt tweaks alone."
     },
     {
       "index": "02",
-      "title": "Scope agentic permissions and confirm every write",
-      "body": "Production agents require relationship-based access control (ReBAC), endpoint-matched OAuth 2.1 permissions, active-page precedence over conversation memory, and signed 5-minute action tokens for user-confirmed writes."
+      "title": "Never let AI bypass permissions—or act without approval",
+      "body": "Every AI tool checks the user's workspace access, trusts what is currently open on their screen over older chat history, and requires explicit human approval before making any change."
     },
     {
       "index": "03",
-      "title": "Measure architecture in credits, latency, and eval gates",
-      "body": "Every system reports back in concrete metrics: ~95% lower Snowflake CDC spend, 500-bucket aggregations (down from 100,000), 21 ms ETIM classification latency, and weekly CI eval gates backed by redacted production traces."
+      "title": "AI adoption is a confidence problem, not a tooling problem",
+      "body": "Taking AI across 9 departments worked when people built real workflows live together—paired with foundational courses (Claude 101) for everyone and a lean, audited agent harness (-60% token overhead) for engineers."
+    },
+    {
+      "index": "04",
+      "title": "Tie architecture directly to cost, speed, and quality",
+      "body": "Every project reports back in business outcomes: ~95% lower Snowflake compute spend, ~$40/mo internal automation vs. a ~$50K/yr license, 21 ms classification speed, and weekly automated quality gates."
     }
   ],
   "skillGroups": [
@@ -176,13 +188,13 @@
       ]
     },
     {
-      "category": "Agentic AI, MCP & Evaluation",
+      "category": "Agentic AI, Agent Harness & Org Enablement",
       "code": "SYS.02",
       "items": [
         "LLM Agent Platform (42 strict function-calling tools on Azure AI Foundry, 25/25 golden eval, ReBAC, signed 5-min tokens)",
-        "Model Context Protocol (stateless 36-tool MCP server, 156 tests, OAuth 2.1 for Claude, ChatGPT, and VS Code)",
-        "Eval & Error Discovery (~100 redacted conversations/cycle, failure-mode taxonomy, LLM rubric judge, weekly CI PR gates)",
-        "Browser Agent & AI Tooling (TypeScript Chrome/Edge supplier agent; Claude Code guide, skills, subagents, hooks, validators)"
+        "Model Context Protocol & Browser Agent (stateless 36-tool OAuth 2.1 MCP server, 156 tests; Chrome/Edge supplier quote agent)",
+        "Agent Harness & Rollout (0→96% Claude commits; authored 14 subagents, 14 skills, 13 commands, hooks & validator; -60% context overhaul)",
+        "Company AI Framework & Evals (15 sessions across 9 functions + Claude 101 rollout; ~100 redacted traces/cycle & weekly CI eval gates)"
       ]
     },
     {
@@ -196,12 +208,12 @@
       ]
     },
     {
-      "category": "Backend Systems, Languages & Cloud",
+      "category": "Backend Systems, Execution Scope & Cloud",
       "code": "SYS.04",
       "items": [
         "Languages: Python, TypeScript, C# / .NET, SQL, Java, C++",
-        "Event-Driven .NET & Azure (Azure Service Bus, Transactional Outbox, Hangfire, Azure SignalR across 3–10 replicas, EF Core)",
-        "Workflow & Pricing Engines (native ~$40/mo outbox workflow engine with SSRF/loop guards; KOBA pricing service; v5 schema migration)",
+        "High-Velocity Scope (39 Linear projects led, 8 active concurrently at peak; #1 of 17 committers at 22.3% of main repo; 1,008 commits)",
+        "Event-Driven .NET & Workflow Engine (Azure Service Bus, native ~$40/mo outbox engine vs ~$50K/yr n8n, SignalR across 3–10 replicas)",
         "Cloud & DevOps (Azure, AWS, GCP, Kubernetes / AKS, Docker, Terraform, Helm, GitHub Actions CI/CD, Permit ReBAC)"
       ]
     }
@@ -209,92 +221,102 @@
   "skillNodes": [
     {
       "id": "skill-es",
-      "label": "Elasticsearch 26M Ranking",
+      "label": "26M-Part Search Ranking",
       "cluster": "search",
       "x": 22,
       "y": 27,
       "vector": [0.95, 0.18, 0.32, 0.15],
-      "detail": "Tiered exact/normalized/prefix/fuzzy matching for ~77% slash SKUs & 500-bucket aggregations.",
+      "detail": "Finds exact industrial parts even with slashes (~77% of SKUs) or typos while cutting filter work by 99.5%.",
       "relatedProjectSlug": "catalog-search-26m"
     },
     {
       "id": "skill-rag",
-      "label": "Hybrid RAG & Cortex Search",
+      "label": "Document AI & Knowledge Search",
       "cluster": "search",
       "x": 26,
       "y": 44,
       "vector": [0.88, 0.52, 0.25, 0.30],
-      "detail": "~35K spec PDFs (28 GB) in Azure AI Search + eParts Brain hybrid retrieval on Snowflake Cortex.",
+      "detail": "Made ~35K technical PDFs (28 GB) searchable by AI and built an internal company knowledge engine.",
       "relatedProjectSlug": "industrial-rag-etim-classification"
     },
     {
       "id": "skill-mcp",
-      "label": "OAuth 2.1 MCP Server",
+      "label": "Claude & ChatGPT Connector (MCP)",
       "cluster": "agents",
       "x": 70,
-      "y": 31,
+      "y": 29,
       "vector": [0.22, 0.96, 0.18, 0.12],
-      "detail": "Stateless 36-tool MCP server with 156 tests and endpoint-matched permissions for Claude, ChatGPT & VS Code.",
+      "detail": "36-tool OAuth 2.1 MCP server (156 automated tests) connecting our app safely to Claude, ChatGPT, and VS Code.",
       "relatedProjectSlug": "agentic-ai-mcp-platform"
     },
     {
-      "id": "skill-evals",
-      "label": "Golden Evals & Rubric Judges",
+      "id": "skill-harness",
+      "label": "Agent Harness & 9-Dept Enablement",
       "cluster": "agents",
-      "x": 68,
-      "y": 44,
+      "x": 56,
+      "y": 42,
+      "vector": [0.21, 0.95, 0.26, 0.19],
+      "detail": "Authored 14 subagents, 14 skills & 13 commands (-60% context overhaul); led 0→96% AI commits & 15 sessions across 9 functions.",
+      "relatedProjectSlug": "ai-adoption-agent-harness"
+    },
+    {
+      "id": "skill-evals",
+      "label": "Continuous AI Quality Evals",
+      "cluster": "agents",
+      "x": 73,
+      "y": 45,
       "vector": [0.30, 0.91, 0.15, 0.28],
-      "detail": "25/25 golden set + ~100 redacted conversations/cycle, failure taxonomy, LLM rubric judge & weekly CI gates.",
+      "detail": "25/25 launch benchmark + ~100 anonymized real chats reviewed per cycle with weekly automated PR checks.",
       "relatedProjectSlug": "agentic-ai-mcp-platform"
     },
     {
       "id": "skill-rebac",
-      "label": "ReBAC & Signed Action Tokens",
+      "label": "AI Permissions & Human Approval",
       "cluster": "agents",
       "x": 56,
-      "y": 38,
+      "y": 34,
       "vector": [0.18, 0.85, 0.42, 0.10],
-      "detail": "Permit relationship-based access control + signed 5-minute action tokens for human-in-the-loop writes.",
+      "detail": "Per-workspace access checks on every AI tool call plus 5-minute user-approved tokens before any write.",
       "relatedProjectSlug": "agentic-ai-mcp-platform"
     },
     {
       "id": "skill-cdc",
-      "label": "Debezium + Kafka CDC (AKS)",
+      "label": "Live Database Replication (CDC)",
       "cluster": "data",
       "x": 14,
       "y": 82,
       "vector": [0.28, 0.14, 0.96, 0.18],
-      "detail": "436 tables fanned out to 2 Snowflakes via 2 consumers on shared Kafka + 74 tables from a 2nd DB via a 3rd consumer.",
+      "detail": "Streams 510 live SQL Server tables (436 + 74) across two Snowflake warehouses with 15-minute lag alerts.",
       "relatedProjectSlug": "cdc-snowflake-pipeline"
     },
     {
       "id": "skill-snowflake",
-      "label": "Snowflake Batch MERGEs",
+      "label": "95% Cloud Warehouse Cost Cut",
       "cluster": "data",
       "x": 24,
       "y": 90,
       "vector": [0.32, 0.19, 0.92, 0.22],
-      "detail": "Cut ingestion spend ~95% (from ~48 credits/day) across 2 Snowflakes and delivered 74-table (~2.1M-row) Siemens CDC share.",
+      "detail": "Replaced 24/7 row-by-row updates with scheduled hourly batch merges (-95% spend) and launched Siemens's 2.1M-row feed.",
       "relatedProjectSlug": "cdc-snowflake-pipeline"
     },
     {
       "id": "skill-etim",
-      "label": "382-Class ETIM Classification",
+      "label": "21 ms Automated Part Categorization",
       "cluster": "ml",
       "x": 66,
       "y": 72,
       "vector": [0.38, 0.25, 0.20, 0.92],
-      "detail": "~95% OCR accuracy, ~92% class match across 382 ETIM classes, and 21 ms latency with confidence routing.",
+      "detail": "Classifies parts across 382 industry categories at ~92% accuracy in 21 ms, routing uncertain cases to humans.",
       "relatedProjectSlug": "industrial-rag-etim-classification"
     },
     {
       "id": "skill-asr",
-      "label": "Whisper ASR & 250x IoT Scale",
+      "label": "Accented Speech AI & 250x IoT",
       "cluster": "ml",
       "x": 68,
       "y": 89,
       "vector": [0.15, 0.18, 0.26, 0.96],
-      "detail": "+30% accented speech accuracy (-25% error rate) across 1M samples & 250x Adrich IoT platform scaling.",
+      "detail": "Improved accented speech recognition +30% across 1M samples and scaled Adrich's IoT platform from 20K to 5M chips.",
       "relatedProjectSlug": "iot-scale-and-accented-asr"
     }
   ],
@@ -305,36 +327,54 @@
       "role": "Senior ML Engineer",
       "period": "03/2025 – Present",
       "location": "United States",
-      "summary": "Build and own search, retrieval, LLM agents, MCP integrations, event-driven .NET microservices, and Kafka-to-Snowflake CDC pipelines.",
+      "summary": "Lead 39 projects (#1 of 17 committers at 22.3% of main-repo commits) spanning search, enterprise AI assistants, MCP connectors, cloud data pipelines, and company-wide AI enablement across 9 departments.",
       "highlights": [
         {
-          "domain": "Search Data Pipeline & Relevance (26M SKUs)",
-          "metric": "26M Docs · 100K→500 Buckets",
+          "domain": "AI Adoption, Agent Harness & Company-Wide Enablement",
+          "metric": "0→96% AI Commits · 9 Functions",
+          "lead": "Led engineering's move to AI-assisted development (0% → 96% of commits and 0 → 13 of 15 active engineers in 9 months) via a shared agent harness I authored and overhauled, then led the company AI framework across 9 departments (15 sessions, live workflow automations, and company-wide Claude 101 rollout).",
+          "text": "Led engineering's rollout to agentic development as Claude co-authored commits rose from 0% (02/2026) to 96% (11/2026) and active users grew from 0/12 to 13/15 engineers. Authored the repository's Claude Code harness (14 subagents, 14 of 24 skills, 13 slash commands, 2 hooks, 13 nested CLAUDE.md files, validator, and unified AGENTS.md serving Claude Code, Cursor, Codex, and Copilot; contributed to by 15 other engineers and recognized at a company all-hands). Audited 3 months of PRs (263 preventable incidents) and fact-checked 456 doc claims (fixing 59 errors), removing a 1,838-line legacy rules file, unlocking 13 undiscoverable skills, and cutting backend session context ~60% (~15k → ~6k tokens; -17k tokens/request in Cursor). Asked by leadership to lead the company AI framework (kickoff to company-wide presentation in 7 days after 11 discovery meetings in 3 days), running 15 enablement sessions (5 hands-on) across 9 functions—automating monthly Finance invoicing, building a shared 1-word CRM skill for Sales/Support, live-building Catalog skills, and rolling out Anthropic's free Claude 101 course company-wide."
+        },
+        {
+          "domain": "High-Velocity Project Scope & Cross-System Ownership",
+          "metric": "39 Projects Led · #1 of 17 Committers",
+          "lead": "Led 39 Linear projects (up to 8 running at once) across AI products, streaming data, search, internal knowledge, and an external university ML team—ranking #1 of 17 engineers in commit volume (22.3% of main-repo commits, up to 18 PRs merged/week) while coordinating ~30 external stakeholders across 8 organizations.",
+          "text": "Led 39 Linear projects (20 completed; 8 active concurrently at peak in 10/2026, including 16 AI projects and ownership of the 15-project company AI-ideas initiative) and completed 170 tracked issues (36 in 10/2026 alone). Ranked #1 of 17 engineers in the main repository since 06/2026 with 22.3% of all commits (659 of 2,959; 1,008 non-merge commits across 6 repos from 04/2025 to 12/2026), opening 80 PRs, merging 68 (up to 18 PRs in a single week), and reviewing 22 peer PRs between 08/2026 and 11/2026 while coordinating directly with ~30 people across 8 external customers, partners, vendors, and a Carnegie Mellon ML team."
+        },
+        {
+          "domain": "26M-Part Catalog Search & Reliability",
+          "metric": "26M Parts · -99.5% Filter Work",
+          "lead": "Eliminated silent product drops across 26M items, made messy slash-filled part numbers (~77% of catalog) searchable even with typos, and cut search filter load by 99.5%.",
           "text": "Fixed record loss in the product sync for a 26M-document Elasticsearch index by root-causing 6 defects (e.g., 70K+ SKUs in one bulk call) and rebuilding it with keyset pagination, ~1,000-doc / 5 MB chunks, alias swaps with count checks, 15-minute deltas, and 2x write concurrency. Made part-number search tolerant of punctuation and typos for the ~77% of SKUs containing slashes, cutting aggregation size from 100,000 to 500 buckets via tiered exact / normalized / prefix / fuzzy matching and popularity tie-breaks."
         },
         {
-          "domain": "LLM Agent Platform, Grounding & Evals",
-          "metric": "25/25 Golden Eval · 42 Tools",
+          "domain": "In-App Enterprise AI Assistant & Continuous Evaluation",
+          "metric": "25/25 Benchmark · 42 Tools",
+          "lead": "Shipped a 42-tool production AI assistant (25/25 on launch benchmarks) with per-customer access checks, mandatory user confirmation on edits, and ongoing quality checks over real conversations.",
           "text": "Shipped an agentic AI assistant to production users and a customer beta (25/25 on golden evals) by benchmarking Azure AI Foundry against LangGraph, CrewAI, and AutoGen and building 42 strict function-calling tools with ReBAC and signed 5-minute action tokens for human-in-the-loop writes. Removed an ungrounded chat BOM import that caused a High-priority prod bug, scoped 'my orders' to the user's own POs, made the open page outrank conversation memory, added read-only CSV/XLSX row search, and built the post-launch eval loop (~100 redacted conversations/cycle, failure taxonomy, LLM rubric judge, weekly CI PR gate)."
         },
         {
-          "domain": "Stateless MCP Server, Browser Agent & Claude Code Harness",
+          "domain": "Claude / ChatGPT Connector (MCP) & Supplier Browser Agent",
           "metric": "36 Tools · 156 Tests · OAuth 2.1",
-          "text": "Made Peregrin usable from Claude, ChatGPT, and VS Code by building a stateless MCP server (36 tools, 156 tests, OAuth 2.1) with endpoint-matched permissions and audited, user-confirmed writes. Built a TypeScript Chrome/Edge extension agent that searches supplier portals, ranks offers by price, and trims page context to fit token budgets. Authored the team's Claude Code developer guide and agent harness (skills, subagents, validators, hooks)."
+          "lead": "Connected Peregrin safely to Claude, ChatGPT, and VS Code (36 tools, 156 automated tests) and built a browser extension agent that searches supplier portals and compares quotes.",
+          "text": "Made Peregrin usable from Claude, ChatGPT, and VS Code by building a stateless MCP server (36 tools, 156 tests, OAuth 2.1) with endpoint-matched permissions and audited, user-confirmed writes. Built a TypeScript Chrome/Edge extension agent that searches supplier portals, ranks offers by price, and trims page context to fit token budgets."
         },
         {
-          "domain": "Production RAG, eParts Brain & Applied ML",
-          "metric": "~35K Docs (98%) · 21 ms ETIM",
+          "domain": "Technical Document AI (RAG), Company Knowledge & Part Classification",
+          "metric": "~35K Manuals · 21 ms Classify",
+          "lead": "Made ~35K product PDFs (28 GB) answerable by AI after cutting 90%+ duplicate links, built an internal company search tool for ~$15–30/mo, and led a CMU team shipping 21 ms automatic part categorization.",
           "text": "Made ~35K product spec and installation documents (28 GB) answerable at ~98% ingestion success by deduplicating ~400K rows to ~29K unique files in Azure Blob + Azure AI Search. Designed eParts Brain across Granola, Linear, GitHub, and Confluence using Snowflake Cortex Search hybrid retrieval behind a managed MCP server (~$15–30/mo). Directed a CMU team to deliver 382-class ETIM classification (~95% OCR, ~92% class match, 21 ms latency, confidence routing) and framed shipping lead-time prediction (MAE/P90 in MLflow, productionized in Snowflake)."
         },
         {
-          "domain": "CDC Streaming, Snowflake Cost (-95%) & Enterprise Data Security",
-          "metric": "436 + 74 Tables · 2 Snowflakes · -95% Spend",
+          "domain": "Live Database Replication, 95% Snowflake Cost Cut & Siemens Feed",
+          "metric": "510 Tables · -95% Cloud Spend",
+          "lead": "Streamed 510 production database tables (436 + 74) into two Snowflake warehouses while cutting compute spend ~95%, ending multi-day outage gaps, and launching a zero-pricing-leak live feed for Siemens.",
           "text": "Streamed 436 production SQL Server tables into 2 separate Snowflake instances through 2 consumers reading from the same Debezium + Strimzi Kafka cluster on AKS (Terraform, Helm, GitHub Actions), plus 74 tables from a second database into one of the 2 Snowflakes via a separate consumer (cut over 04/2026) with auto-restart, a 15-minute lag/DLQ watchdog, and fail-closed deploys. Cut Snowflake ingestion spend ~95% (from ~48 credits/day per-record MERGEs to batched MERGEs executing 500K+ rows/run in ~1 hour with auto-suspend). Took Siemens live on the 74-table (~2.1M-row) CDC feed with zero pricing exposure, and protected 18 sensitive SQL Server tables with dynamic data masking."
         },
         {
-          "domain": "Backend Microservices, Schema Migration & Workflow Engine",
-          "metric": "3-Week Ship · ~$40/mo Engine",
+          "domain": "Core Platform Services, Pricing Scale & In-House Workflow Engine",
+          "metric": "3-Week Ship · ~$40/mo vs $50K/yr",
+          "lead": "Built a ~$40/mo internal automation engine that avoided a ~$50K/yr vendor license, shipped real-time notifications in 3 weeks, and designed pricing tables built for billions of rows.",
           "text": "Shipped the .NET email and notification service in 3 weeks (Hangfire, SignalR across 3–10 replicas via Azure SignalR, SendGrid, PostgreSQL) and closed a cross-workspace data leak. Led the KOBA Azure Service Bus pricing service, the v5 schema migration, and a partitioned tenant-pricing table for billions of rows. Built a native transactional-outbox workflow engine at ~$40/mo (signed webhooks, loop/SSRF guards), avoiding a ~$50K/yr n8n license and 2026 RCE."
         }
       ],
@@ -342,6 +382,7 @@
         "Python",
         "TypeScript",
         "C# / .NET",
+        "Claude Code Harness",
         "Elasticsearch",
         "Azure AI Foundry",
         "MCP (OAuth 2.1)",
@@ -359,16 +400,18 @@
       "role": "Software Engineer II",
       "period": "07/2022 – 06/2023",
       "location": "Gurgaon, India",
-      "summary": "Built backend APIs and Hadoop process monitoring tools for institutional investment workflows on the Aladdin platform.",
+      "summary": "Built backend services and automated monitoring tools for institutional investment teams on the Aladdin platform.",
       "highlights": [
         {
-          "domain": "Hadoop Process Monitoring",
-          "metric": "-30% Manual Workload",
+          "domain": "Automated Pipeline Monitoring",
+          "metric": "-30% Manual Work",
+          "lead": "Saved four engineering and operations teams ~30% of manual monitoring effort with an automated job-health web app.",
           "text": "Cut manual workload ~30% for four teams by building a Flask application for Hadoop process monitoring."
         },
         {
-          "domain": "Database Server Consolidation",
-          "metric": "-25% Retrieval Time",
+          "domain": "Database Consolidation & API Speedup",
+          "metric": "-25% Lookup Time",
+          "lead": "Cut data lookup times by 25% by unifying four heavily loaded database servers behind clean, modular APIs.",
           "text": "Reduced information retrieval time 25% by consolidating four high-traffic database servers behind modular APIs."
         }
       ],
@@ -380,16 +423,18 @@
       "role": "Full Stack Developer",
       "period": "06/2020 – 06/2022",
       "location": "Gurgaon, India",
-      "summary": "Designed unified Apache Cassandra data models and refined distributed Hadoop trade-processing pipelines.",
+      "summary": "Consolidated 100+ investment data feeds and improved reliability and speed across distributed trade-processing pipelines.",
       "highlights": [
         {
-          "domain": "Unified Apache Cassandra Data Model",
-          "metric": "-40% Data Redundancy",
+          "domain": "Unified Investment Data Store (100+ Sources)",
+          "metric": "-40% Duplicate Data",
+          "lead": "Eliminated ~40% of duplicate storage by consolidating investment data from over 100 upstream feeds into a single data model.",
           "text": "Reduced data redundancy ~40% by designing a unified Apache Cassandra data model that consolidated investment data from 100+ sources."
         },
         {
-          "domain": "Trade-Data Pipelines & eFront Migration",
-          "metric": "+30% Speed & Accuracy · 0 Loss",
+          "domain": "Faster Trade Processing & Zero-Loss Migration",
+          "metric": "+30% Speed · Zero Loss",
+          "lead": "Sped up trade-data processing by 30% and completed the eFront platform migration with zero lost records.",
           "text": "Improved trade-data processing speed and accuracy 30% by refining Hadoop pipelines; achieved zero data loss in the eFront migration by designing fail-safes."
         }
       ],
@@ -401,11 +446,12 @@
       "role": "Intern",
       "period": "01/2020 – 06/2020",
       "location": "Gurgaon, India",
-      "summary": "Revamped a ~500 TB big-data platform and built a pipeline-monitoring application.",
+      "summary": "Modernized a ~500 TB wealth-analytics data platform and shipped real-time pipeline health dashboards.",
       "highlights": [
         {
-          "domain": "500 TB Platform & Pipeline Monitoring",
+          "domain": "500 TB Data Platform Modernization",
           "metric": "~5x Availability · -20% Downtime",
+          "lead": "Cut production pipeline downtime by 20% and made data ~5x more available across a ~500 TB analytics platform.",
           "text": "Reduced Hadoop production downtime 20% by building a pipeline-monitoring app (Flask, Angular); improved data availability ~5x by revamping a ~500 TB big-data platform with Python."
         }
       ],
@@ -417,11 +463,12 @@
       "role": "Data Science Intern",
       "period": "05/2019 – 07/2019",
       "location": "Hyderabad, India",
-      "summary": "Built a Django analytics service generating on-demand research insights for investment assessment.",
+      "summary": "Built an on-demand market-research analytics service to help analysts evaluate technology investments.",
       "highlights": [
         {
-          "domain": "On-Demand Tech Theme Analytics",
-          "metric": "Django REST Analytics",
+          "domain": "Self-Serve Investment Research Analytics",
+          "metric": "On-Demand Insights",
+          "lead": "Enabled analysts to generate instant trend charts and theme summaries for any technology sector via a self-serve web API.",
           "text": "Gave clients on-demand research insight for any tech theme by building a Django service with APIs that generate trend charts, word clouds, and analytics for investment assessment."
         }
       ],
@@ -460,43 +507,43 @@
   ],
   "ui": {
     "skipToContent": "Skip to main content",
-    "commandPaletteLabel": "Open command palette",
-    "commandPalettePlaceholder": "Jump to case study, essay, section, or run an action...",
+    "commandPaletteLabel": "Open quick navigation",
+    "commandPalettePlaceholder": "Search case studies, articles, pages, or switch view mode...",
     "themeToggleLabel": "Toggle color theme",
     "copyEmailLabel": "Copy email address",
     "copiedEmailFeedback": "Copied harsha6107@gmail.com",
-    "selectedWorkIndex": "STAGE 02 / WORLD SELECT",
-    "selectedWorkTitle": "Production Case Studies",
-    "selectedWorkSub": "5 cleared production worlds: legacy failure modes, dungeon constraints, SVG schematics, and measured outcomes.",
-    "viewAllProjects": "All 5 world stages",
-    "readCaseStudy": "Enter case study",
-    "latentSpaceIndex": "STAGE 03 / OVERWORLD MAP",
-    "latentSpaceTitle": "Overworld 2D Map of Systems & Capabilities",
-    "latentSpaceSub": "18 projects, field logs, and core capabilities mapped across 4 Overworld biomes. Hover or focus any stage tile to trace k=3 cosine warp paths; click a tile to enter.",
-    "writingIndex": "STAGE 05 / STRATEGY SCROLLS",
-    "writingTitle": "Engineering Field Manuals",
-    "writingSub": "Concise architecture notes on Elasticsearch part-number ranking, MCP write guards, Snowflake CDC cost cuts, and LLM eval loops.",
-    "viewAllWriting": "All scrolls & RSS",
-    "aboutIndex": "STAGE 06 / LORE & TRIFORCE",
-    "aboutTitle": "Engineering Trajectory",
-    "contactIndex": "CONTINUE / DIRECT COMMS",
+    "selectedWorkIndex": "02 / CASE STUDIES",
+    "selectedWorkTitle": "Selected Production Systems",
+    "selectedWorkSub": "Plain-English business impact up front—click 'Under the Hood' on any card or switch to Deep Dive in the top bar for full architecture, diagrams, and metrics.",
+    "viewAllProjects": "View all 6 case studies",
+    "readCaseStudy": "Read case study",
+    "latentSpaceIndex": "03 / SYSTEM MAP",
+    "latentSpaceTitle": "How My Projects & Skills Connect",
+    "latentSpaceSub": "Search, AI agents, cloud data pipelines, and ML models work together as one platform. Hover or click any item below to see what it delivered and the three most closely related pieces of work.",
+    "writingIndex": "05 / TECHNICAL WRITING",
+    "writingTitle": "How We Solved It: Engineering Articles",
+    "writingSub": "Short, practical breakdowns of real production problems—from fixing messy part-number search and cutting cloud bills by 95% to keeping AI agents safe.",
+    "viewAllWriting": "All articles & RSS",
+    "aboutIndex": "06 / BACKGROUND & PRINCIPLES",
+    "aboutTitle": "Background & How I Work",
+    "contactIndex": "GET IN TOUCH",
     "contactTitle": "Let's Connect",
-    "contactSub": "Building or scaling search, agentic AI, MCP infrastructure, or high-throughput data systems? Drop a note—my inbox is always open for thoughtful engineering conversations.",
-    "footerColophon": "Typeset in self-hosted Space Grotesk, Silkscreen & JetBrains Mono. Crafted with Astro, strict TypeScript, and tactile 16-bit design tokens.",
-    "notFoundCode": "ERR_404_LOST_WOODS",
-    "notFoundTitle": "Stage not found.",
-    "notFoundBody": "You wandered off the Overworld path. Use the Warp Whistle (⌘K) or return to the main map.",
-    "notFoundCta": "Warp home",
-    "telemetryProofLabel": "Enter stage",
+    "contactSub": "Hiring or building across search, enterprise AI agents, or data platforms? Reach out anytime—happy to chat through problems, trade-offs, and results.",
+    "footerColophon": "Typeset in Space Grotesk, Silkscreen & JetBrains Mono. Built with Astro and TypeScript.",
+    "notFoundCode": "HTTP 404",
+    "notFoundTitle": "Page not found.",
+    "notFoundBody": "That link doesn't exist. Jump to a case study below or press ⌘K to search the site.",
+    "notFoundCta": "Back to Home",
+    "telemetryProofLabel": "Read case study",
     "sourceLabel": "Source",
-    "audienceLabel": "Quest mode",
-    "audienceRecruiter": "Summary (60s)",
-    "audienceEngineer": "Engineer (Full)",
-    "deepDiveTitle": "That's the 60-second quest summary.",
-    "deepDiveBody": "Dungeon constraints, the architecture schematic, implementation notes, and retrospective relics are behind the Boss Door in Summary mode.",
-    "deepDiveCta": "Unlock full engineering deep dive",
-    "shortcutsTitle": "Arcade & keyboard controls",
-    "shortcutsHint": "Press ? for controls",
+    "audienceLabel": "Detail level",
+    "audienceRecruiter": "Executive",
+    "audienceEngineer": "Deep Dive",
+    "deepDiveTitle": "Want the full engineering breakdown?",
+    "deepDiveBody": "Switch to Technical Deep Dive to see production constraints, the system architecture diagram, edge-case fixes, and lessons learned.",
+    "deepDiveCta": "Show Technical Deep Dive",
+    "shortcutsTitle": "Keyboard shortcuts",
+    "shortcutsHint": "Press ? for shortcuts",
     "shortcutsClose": "ESC"
   }
 }

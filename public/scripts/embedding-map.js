@@ -89,8 +89,8 @@ export function initEmbeddingMap(root) {
       if (span) {
         span.textContent =
           active.kind === 'essay'
-            ? 'Read Field Manual Essay'
-            : 'Enter Stage Specification';
+            ? 'Read Article'
+            : 'Open Case Study';
       }
     }
 

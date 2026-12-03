@@ -1,0 +1,121 @@
+---
+title: "Company-Wide AI Adoption, Agent Harness & High-Velocity Execution"
+shortTitle: "AI Adoption & Agent Harness"
+slug: "ai-adoption-agent-harness"
+index: "05"
+organization: "eParts Services · Company-Wide & Engineering"
+period: "03/2025 – Present"
+role: "Senior ML Engineer · Company AI Framework Lead"
+featured: true
+order: 5
+domainLabel: "AI Enablement, Agent Harness & Execution"
+headlineMetric: "0→96% AI Commits · 9 Functions Enabled · 39 Projects Led"
+summary: "Led engineering's rollout to AI-assisted development (0% to 96% of commits and 0 to 13 of 15 active engineers in 9 months) by authoring and overhauling the team's shared agent harness—then led the company-wide AI framework across 9 departments while leading 39 projects as the #1 committer of 17 engineers."
+executiveProblem: "Rolling out AI across a company stalls without two things: trustworthy, low-noise developer tooling in engineering, and practical, role-specific confidence for non-engineering teams—all while keeping day-to-day product delivery moving at full speed."
+executiveHow: "Built and audited our engineering agent harness (cutting session token overhead 60% after analyzing 263 past PR incidents), then ran a 7-day discovery-to-launch sprint followed by 15 enablement sessions across 9 business functions—automating real workflows live in the room and rolling out foundational training (Claude 101)."
+executiveImpact: "Claude co-authored commits rose from 0% to 96% across 13 of 15 active engineers (with 15 engineers contributing to the harness); 9 departments adopted role-specific AI workflows; and I sustained #1 of 17 commit output (22.3% of main-repo commits) across 39 led projects (up to 8 active at once)."
+technicalSummary: "Authored the repo's Claude Code harness (14 subagents, 14 of 24 skills, 13 slash commands, 2 hooks, 13 nested CLAUDE.md files, validator script, and unified AGENTS.md serving Claude Code, Cursor, Codex, and Copilot). Audited 3 months of PRs (263 preventable incidents) and fact-checked 456 doc claims (59 errors fixed; 38 top findings adversarially verified: 33 confirmed, 5 corrected, 0 refuted), removing a 1,838-line legacy rules file, unlocking 13 undiscoverable skills, and cutting backend session context ~60% (~15k → ~6k tokens; -17k tokens/request in Cursor). Led 15 company-wide AI sessions (5 hands-on) across 9 functions and 39 Linear projects (8 concurrent at peak; 1,008 non-merge commits across 6 repos; up to 18 PRs merged/week)."
+problem: "Early AI coding configurations suffered from bloated rules (a 1,838-line legacy file loading ~15k backend tokens and ~17k Cursor tokens per request), 13 undiscoverable skills, non-firing hooks, and 59 documentation inaccuracies—while outside engineering, 9 business functions lacked role-specific workflows and hands-on confidence."
+constraints:
+  - "Cut per-session context bloat across Claude Code, Cursor, Codex, and Copilot while preventing recurring PR defects identified across 3 months of git history."
+  - "Move from executive kickoff to a company-wide AI framework presentation in 7 days across 9 business and technical functions."
+  - "Teach non-engineering teams (Finance, Sales, Support, Catalog, Ops) practical, verifiable workflows, cost controls, and foundational courses without top-down mandates."
+  - "Sustain delivery across 5 simultaneous engineering fronts (AI assistant & MCP, CDC data platform, 26M-SKU search, company knowledge, and an external university ML team)."
+approachSummary: "Audited 3 months of PRs (263 preventable incidents) and fact-checked 456 agent-doc claims to overhaul the shared harness—unifying Claude Code, Cursor, Codex, and Copilot on a single AGENTS.md, cutting session context ~60% (~15k → ~6k tokens), fixing broken hooks/skills, and adding a CI validator. In parallel, ran 11 discovery meetings in 3 working days, presented the company-wide AI roadmap and Claude 101 training path on day 7, and delivered 15 enablement sessions (5 hands-on) automating real departmental workflows."
+metrics:
+  - value: "0→96%"
+    label: "AI-Assisted Commits"
+    detail: "0/12 to 13/15 active engineers in 9 months"
+  - value: "-60%"
+    label: "Harness Context Load"
+    detail: "~15k → ~6k tokens after 263-incident PR audit"
+  - value: "9 Depts"
+    label: "Company Enablement"
+    detail: "15 sessions (5 hands-on) + Claude 101 rollout"
+  - value: "39 Led"
+    label: "Projects (#1 of 17)"
+    detail: "8 active at peak · 22.3% of main-repo commits"
+stack:
+  - "Claude Code Harness"
+  - "AGENTS.md & CLAUDE.md"
+  - "Subagents, Skills & Hooks"
+  - "Cursor / Codex / Copilot"
+  - "Workflow Automation"
+  - "Org-Wide AI Enablement"
+diagramId: "ai-adoption-harness"
+diagramTitle: "Fig 5.1 — Unified Engineering Agent Harness, Adoption Curve & 9-Function Enablement Loop"
+diagramCaption: "Shared AGENTS.md + validated skills/hooks cut context ~60%, supporting 0→96% AI-assisted commits alongside 15 enablement sessions across 9 functions."
+retrospective:
+  - title: "The real adoption barrier is confidence, not technology"
+    detail: "Across 15 enablement sessions spanning 9 functions, slide decks alone didn't change habits—building live workflows in the room (monthly Finance invoicing, a 1-word CRM skill for Sales/Support, live Catalog skill verification) and pairing them with foundational courses (Claude 101) unlocked real adoption."
+  - title: "Audit real PR incidents and token budgets—don't just pile on rules"
+    detail: "Auditing 3 months of PRs (263 preventable incidents) and fact-checking 456 doc claims (59 errors fixed) let us delete a 1,838-line legacy rules file, cut backend session context ~60% (~15k → ~6k tokens), unlock 13 hidden skills, and bring 15 other engineers into maintaining the harness."
+  - title: "High-leverage tooling compounds individual execution across domains"
+    detail: "Working through the same harness and subagent workflows enabled leading 39 Linear projects (8 active simultaneously at peak) across AI products, streaming CDC, 26M-part search, and external ML teams—ranking #1 of 17 committers (22.3% of main-repo commits, up to 18 PRs merged/week)."
+links:
+  - label: "Read Article: 0→96% AI Commits & 9-Dept Enablement"
+    href: "/writing/company-wide-ai-adoption-and-agent-harness"
+  - label: "Read Case Study: Safe Enterprise AI & MCP"
+    href: "/projects/agentic-ai-mcp-platform"
+embedding:
+  x: 73
+  y: 19
+  cluster: "agents"
+  vector: [0.24, 0.94, 0.28, 0.22]
+---
+
+## 1. Engineering Rollout: 0% → 96% AI-Assisted Commits
+
+Between January and November 2026, our engineering team moved from manual workflows to agentic development across the main repository (commits excluding merges and bots):
+
+| Month | Non-Merge Commits | Co-Authored w/ Claude | Share | Active Engineers | Using Claude |
+|---|---|---|---|---|---|
+| 2026-01 | 778 | 0 | 0% | 12 | 0 |
+| 2026-03 | 619 | 7 | 1% | 10 | 1 |
+| 2026-05 | 377 | 12 | 3% | 10 | 3 |
+| 2026-06 | 582 | 137 | 24% | 11 | 6 |
+| 2026-07 | 431 | 103 | 24% | 10 | 7 |
+| 2026-08 | 415 | 174 | 42% | 12 | 8 |
+| 2026-09 | 572 | 402 | 70% | 12 | 11 |
+| 2026-10 | 644 | 500 | 78% | 15 | 14 |
+| 2026-11 | 302 | 290 | **96%** | 15 | **13** |
+
+> **Team attribution note:** Adoption was a genuine team shift—one colleague made the first Claude-assisted commit a month before mine (`03/2026` vs. `04/2026`), and team usage reached 70% before my October harness overhaul landed. My role was leading the shared harness, developer guide, QA review commands, and systematic October overhaul that standardized how the team works (16 of 20 historical committers have used it, and **15 other engineers** have contributed directly to harness files).
+
+## 2. Authoring & Overhauling the Shared Agent Harness
+
+Counting from git history (file authorship across the repository), I created the core harness infrastructure used across the engineering team and was credited by name at a company all-hands for building the team's skills:
+
+- **14 of 14 subagents** and **13 of 14 slash commands** (used by developers in QA reviews even prior to the overhaul).
+- **14 of 24 skills** (colleagues subsequently authored 10 additional domain skills on top of the pattern).
+- **2 of 2 hooks**, **13 of 15 nested `CLAUDE.md` context files**, root `AGENTS.md`, `settings.json`, and the **harness validator script** (66 harness commits by me; next most active contributor: 16).
+
+### The October 2026 Audit & Overhaul
+
+Rather than adding more prompt rules, I audited **3 months of pull requests** and every claim in our agent documentation:
+
+1. **Incident-Driven Design**: Identified **263 real PR incidents** that better harness guardrails and validators could have prevented.
+2. **Fact-Checking & Adversarial Verification**: Verified **456 technical claims** across agent docs, fixing **59 errors** (adversarial review of the 38 top audit findings: **33 confirmed, 5 corrected, 0 refuted**).
+3. **-60% Context Overhead**: Removed a **1,838-line** legacy rules file, dropping backend session startup context from **~15k to ~6k tokens (-60%)** and shedding **~17k tokens** that Cursor had been loading on every single request.
+4. **Cross-Tool Unification & Reliability**: Made **13 previously undiscoverable skills** load properly in Claude Code, rewrote hooks that had never fired, added an automated validator, and unified **Claude Code, Cursor, Codex, and Copilot** behind one shared `AGENTS.md`.
+
+## 3. Company-Wide AI Enablement Across 9 Functions
+
+Leadership asked me to lead the **company AI framework initiative** beyond engineering:
+
+- **7-Day Discovery-to-All-Hands Sprint**: Ran **11 discovery meetings in 3 working days** with a 4-person cross-functional pilot group and delivered the company-wide framework presentation in **7 days**, recommending foundational courses (including Anthropic's free **Claude 101** course) for everyone in the organization.
+- **15 Enablement Sessions Across 9 Functions** (`08/2026 – 11/2026`, including **5 hands-on teaching sessions**): Reached **customer support / help desk, catalog, sales, finance / accounting / HR, business operations & executive team, integrations, architecture, engineering, and leadership**.
+- **Live Workflow Automations Built in the Room**:
+  - **Finance**: Automated a monthly invoicing workflow end to end—Claude generates the invoice document, drafts the email, and runs as a scheduled monthly task.
+  - **Sales & Support**: Turned a repetitive 3-prompt workflow into a shared **one-word skill** connected directly to the CRM.
+  - **Catalog**: Built a catalog skill live during the session and taught the team how to verify skills and scheduled tasks by having Claude re-run checks.
+  - **Foundational Habits**: Taught model selection and token-cost discipline, effort levels, chat vs. agent modes, connectors, scheduled tasks, and one-chat-per-task hygiene.
+- **Core Takeaway**: *The barrier to company-wide AI adoption wasn't the technology—it was confidence, and building real workflows hands-on in each team's daily tools fixed it.*
+
+## 4. Sustaining High-Velocity Execution Across 5 Engineering Fronts
+
+Throughout the enablement rollout, I maintained full hands-on ownership across **AI products (42-tool assistant + 36-tool MCP server), streaming Kafka-to-Snowflake CDC, 26M-part Elasticsearch search, company knowledge retrieval, and an external university ML team**:
+
+- **39 Linear Projects Led** (20 completed; 43 total including member projects), peaking at **8 led projects running concurrently** (`10/2026`), including **16 AI projects** and ownership of the 15-project company AI-ideas initiative (**170 issues completed**; **36 in 10/2026 alone**).
+- **#1 of 17 Engineers by Commit Volume** in the main repo since `06/2026` (**22.3% of all commits** — 659 of 2,959) and **1,008 non-merge commits** across 6 repositories (`04/2025 – 12/2026`, 83% co-authored with Claude).
+- **Sustained PR & External Delivery Tempo**: **80 PRs opened, 68 merged, and 22 peer PRs reviewed** (`08/2026 – 11/2026`), peaking at **18 PRs merged in a single week** (17 in another), while coordinating directly with **~30 people across 8 external organizations** (enterprise customers, partners, vendors, and a Carnegie Mellon ML team).

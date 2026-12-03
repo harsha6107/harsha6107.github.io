@@ -16,13 +16,13 @@ const projects = await getSortedProjects();
     <div class="container">
       <div class="section-header no-print">
         <div>
-          <span class="section-index">SAVE FILE // OFFICIAL SPECIFICATION</span>
+          <span class="section-index">CURRICULUM VITAE · PRINTABLE RÉSUMÉ</span>
           <h1 style="margin-top: var(--space-2);">Résumé</h1>
         </div>
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-3);">
           <a href={site.links.resumePdf} class="btn btn-primary" download>
             <RetroSprite name="cartridge" size={15} />
-            <span>Download Save File (PDF)</span>
+            <span>Download Résumé (PDF)</span>
             <span aria-hidden="true" class="mono">↓</span>
           </a>
           <button
@@ -30,7 +30,7 @@ const projects = await getSortedProjects();
             class="btn"
             onclick="window.print()"
           >
-            <span>Print Specification</span>
+            <span>Print Page</span>
             <span aria-hidden="true" class="kbd-badge">⌘P</span>
           </button>
         </div>
@@ -102,7 +102,8 @@ const projects = await getSortedProjects();
                   {exp.highlights.map((h) => (
                     <li style="font-size: var(--text-sm); max-width: 88ch;">
                       <strong style="color: var(--text-primary);">{h.domain} ({h.metric}): </strong>
-                      <span>{h.text}</span>
+                      <span class="res-lead">{h.lead}</span>
+                      <span class="res-full">{h.text}</span>
                     </li>
                   ))}
                 </ul>
@@ -212,5 +213,22 @@ const projects = await getSortedProjects();
     font-size: 0.72rem;
     color: var(--accent);
     margin-bottom: var(--space-3);
+  }
+
+  :global(html[data-audience="executive"]) .res-full {
+    display: none;
+  }
+
+  :global(html[data-audience="engineer"]) .res-lead {
+    display: none;
+  }
+
+  @media print {
+    :global(html[data-audience="executive"]) .res-full {
+      display: inline;
+    }
+    :global(html[data-audience="executive"]) .res-lead {
+      display: none;
+    }
   }
 </style>

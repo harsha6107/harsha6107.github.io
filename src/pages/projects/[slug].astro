@@ -40,28 +40,28 @@ const site = await getSiteData();
       <div class="case-topbar">
         <!-- Breadcrumb -->
         <nav aria-label="Breadcrumb" class="pixel" style="font-size: 0.68rem; color: var(--text-muted);">
-          <a href="/">OVERWORLD</a>
+          <a href="/">HOME</a>
           <span aria-hidden="true"> / </span>
-          <a href="/projects">WORLDS</a>
+          <a href="/projects">CASE STUDIES</a>
           <span aria-hidden="true"> / </span>
-          <span style="color: var(--accent);">STAGE {data.index}</span>
+          <span style="color: var(--accent);">CASE {data.index}</span>
         </nav>
 
-        <!-- Zelda Quest Mode Lens (Recruiter 60s Summary vs Engineer Full Dungeon) -->
+        <!-- Detail Level Toggle (Executive Summary vs Technical Deep Dive) -->
         <div class="audience-toggle pixel" role="group" aria-label={site.ui.audienceLabel}>
-          <span class="audience-label" aria-hidden="true">QUEST MODE:</span>
+          <span class="audience-label" aria-hidden="true">VIEW:</span>
           <div class="audience-seg">
-            <button type="button" data-audience-set="recruiter" aria-pressed="false">
+            <button type="button" data-audience-set="executive" aria-pressed="true">
               {site.ui.audienceRecruiter}
             </button>
-            <button type="button" data-audience-set="engineer" aria-pressed="true">
+            <button type="button" data-audience-set="engineer" aria-pressed="false">
               {site.ui.audienceEngineer}
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Case Study Stage Cartridge Header (Morphs from ProjectCard via shared view-transition-name) -->
+      <!-- Case Study Header -->
       <header
         class="cartridge-card stage-hero"
         style={`view-transition-name: project-card-${data.slug};`}
@@ -69,7 +69,7 @@ const site = await getSiteData();
         <div class="stage-hero-bar pixel">
           <span style="display: inline-flex; align-items: center; gap: 8px;">
             <RetroSprite name="triforce" size={16} />
-            <span>STAGE {data.index} // PRODUCTION SPECIFICATION</span>
+            <span>CASE STUDY {data.index} · {data.domainLabel.toUpperCase()}</span>
           </span>
           <span class="mono" style="font-size: var(--text-xs); color: var(--text-muted);">
             {data.organization} · {data.period}
@@ -91,14 +91,14 @@ const site = await getSiteData();
           </h1>
 
           <p class="pixel" style="margin-top: var(--space-2); font-size: 0.72rem; color: var(--accent);">
-            PLAYER CLASS: {data.role.toUpperCase()}
+            ROLE: {data.role.toUpperCase()}
           </p>
 
           <p style="margin-top: var(--space-4); font-size: var(--text-lg); color: var(--text-primary); max-width: 68ch;">
             {data.summary}
           </p>
 
-          <!-- Measured Results Scoreboard -->
+          <!-- Key Outcomes Scoreboard -->
           <div class="metrics-panel" style="margin-top: var(--space-6);" aria-label="Measured system outcomes">
             {data.metrics.map((m) => (
               <div class="metric-item">
@@ -137,36 +137,46 @@ const site = await getSiteData();
         </div>
       </header>
 
-      <!-- Structured Problem & Approach -->
+      <!-- 3-Part Executive Brief (Always Visible First) -->
       <div class="spec-grid" style="margin-top: var(--space-7);">
         <section class="spec-box cartridge-card scroll-reveal" aria-labelledby="spec-problem">
-          <span class="section-index">BOSS ENCOUNTER // LEGACY BOTTLENECK</span>
+          <span class="section-index">01 / THE CHALLENGE</span>
           <h2 id="spec-problem" style="font-size: var(--text-lg); margin-top: var(--space-3);">
-            Why the Legacy System Failed
+            What Was Broken &amp; Why It Mattered
           </h2>
           <p style="margin-top: var(--space-3); font-size: var(--text-sm);">
-            {data.problem}
+            {data.executiveProblem}
           </p>
         </section>
 
         <section class="spec-box cartridge-card scroll-reveal" aria-labelledby="spec-approach">
-          <span class="section-index">WINNING STRATEGY // ARCHITECTURE</span>
+          <span class="section-index">02 / HOW WE SOLVED IT</span>
           <h2 id="spec-approach" style="font-size: var(--text-lg); margin-top: var(--space-3);">
-            Core Engineering Solution
+            Plain-English Engineering Approach
           </h2>
           <p style="margin-top: var(--space-3); font-size: var(--text-sm);">
-            {data.approachSummary}
+            {data.executiveHow}
+          </p>
+        </section>
+
+        <section class="spec-box cartridge-card scroll-reveal" aria-labelledby="spec-impact">
+          <span class="section-index">03 / BUSINESS IMPACT</span>
+          <h2 id="spec-impact" style="font-size: var(--text-lg); margin-top: var(--space-3);">
+            What Changed in Production
+          </h2>
+          <p style="margin-top: var(--space-3); font-size: var(--text-sm);">
+            {data.executiveImpact}
           </p>
         </section>
       </div>
 
-      <!-- Zelda Boss Key Gate when Recruiter Mode is active -->
+      <!-- Technical Deep Dive Prompt when Executive Mode is active -->
       <div class="deep-dive-gate cartridge-card" style="margin-top: var(--space-5);">
         <div style="display: flex; align-items: flex-start; gap: var(--space-3);">
           <RetroSprite name="boss-key" size={26} />
           <div>
             <p class="deep-dive-title pixel" style="font-size: 0.8rem;">
-              BOSS DOOR LOCKED · {site.ui.deepDiveTitle.toUpperCase()}
+              TECHNICAL DEEP DIVE · {site.ui.deepDiveTitle.toUpperCase()}
             </p>
             <p style="font-size: var(--text-sm); margin-top: var(--space-1);">
               {site.ui.deepDiveBody}
@@ -182,10 +192,13 @@ const site = await getSiteData();
 
       <div id="deep-dive" class="deep-dive" tabindex="-1">
         <section class="spec-box cartridge-card scroll-reveal" style="margin-top: var(--space-5);" aria-labelledby="spec-constraints">
-          <span class="section-index">DUNGEON RULES // INVARIANTS</span>
+          <span class="section-index">TECHNICAL OVERVIEW &amp; CONSTRAINTS</span>
           <h2 id="spec-constraints" style="font-size: var(--text-lg); margin-top: var(--space-3);">
-            Non-Negotiable Production Constraints
+            Engineering Specification &amp; Production Requirements
           </h2>
+          <p style="margin-top: var(--space-3); font-size: var(--text-sm); color: var(--text-primary);">
+            {data.technicalSummary}
+          </p>
           <ul style="margin-top: var(--space-3); padding-left: var(--space-5); display: grid; gap: var(--space-2);">
             {data.constraints.map((c) => (
               <li style="font-size: var(--text-sm); max-width: 75ch;">{c}</li>
@@ -195,9 +208,9 @@ const site = await getSiteData();
 
         <!-- SVG Architecture Schematic -->
         <section style="margin-top: var(--space-7);" aria-labelledby="spec-diagram">
-          <span class="section-index">DUNGEON MAP // SYSTEM SCHEMATIC</span>
+          <span class="section-index">SYSTEM ARCHITECTURE</span>
           <h2 id="spec-diagram" style="font-size: var(--text-xl); margin-top: var(--space-2);">
-            Architecture &amp; Data Flow
+            Architecture &amp; Data Flow Diagram
           </h2>
           <ArchitectureDiagram
             diagramId={data.diagramId}
@@ -211,18 +224,18 @@ const site = await getSiteData();
           <Content />
         </div>
 
-        <!-- Retrospective / Relics Acquired -->
+        <!-- Lessons Learned & Safeguards -->
         <section class="spec-box cartridge-card scroll-reveal" style="margin-top: var(--space-8);" aria-labelledby="spec-retro">
-          <span class="section-index">STAGE CLEAR // RETROSPECTIVE LOOT</span>
+          <span class="section-index">LESSONS LEARNED</span>
           <h2 id="spec-retro" style="font-size: var(--text-xl); margin-top: var(--space-3);">
-            Engineering Lessons &amp; Hardened Guards
+            Key Engineering Takeaways &amp; Safeguards
           </h2>
           <div class="retro-grid" style="margin-top: var(--space-4);">
             {data.retrospective.map((item, idx) => (
               <div class="retro-card">
                 <span class="pixel" style="font-size: 0.66rem; color: var(--accent); display: inline-flex; align-items: center; gap: 6px;">
                   <RetroSprite name="super-star" size={13} />
-                  <span>RELIC 0{idx + 1}</span>
+                  <span>TAKEAWAY 0{idx + 1}</span>
                 </span>
                 <h3 style="font-size: var(--text-base); margin-top: var(--space-2);">
                   {item.title}
@@ -236,7 +249,7 @@ const site = await getSiteData();
         </section>
       </div>
 
-      <!-- Prev / Next Stage Warp -->
+      <!-- Prev / Next Case Study Pagination -->
       <nav
         aria-label="Case study pagination"
         style="margin-top: var(--space-8); padding-top: var(--space-6); border-top: 2px solid var(--border-subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4);"
@@ -244,18 +257,18 @@ const site = await getSiteData();
         {prevProject ? (
           <a href={`/projects/${prevProject.data.slug}`} class="btn">
             <span aria-hidden="true" class="mono">←</span>
-            <span>STAGE {prevProject.data.index}: {prevProject.data.shortTitle}</span>
+            <span>Case {prevProject.data.index}: {prevProject.data.shortTitle}</span>
           </a>
         ) : <span />}
 
         {nextProject ? (
           <a href={`/projects/${nextProject.data.slug}`} class="btn btn-primary">
-            <span>NEXT STAGE {nextProject.data.index}: {nextProject.data.shortTitle}</span>
+            <span>Next Case {nextProject.data.index}: {nextProject.data.shortTitle}</span>
             <span aria-hidden="true" class="mono">→</span>
           </a>
         ) : (
           <a href="/projects" class="btn btn-primary">
-            <span>Return to World Select</span>
+            <span>All Case Studies</span>
             <span aria-hidden="true" class="mono">→</span>
           </a>
         )}
@@ -272,55 +285,6 @@ const site = await getSiteData();
     justify-content: space-between;
     gap: var(--space-3);
     margin-bottom: var(--space-5);
-  }
-
-  .audience-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: 0.68rem;
-  }
-
-  .audience-label {
-    color: var(--text-muted);
-  }
-
-  .audience-seg {
-    display: inline-flex;
-    padding: 2px;
-    border-radius: var(--radius-xs);
-    background-color: var(--bg-subtle);
-    border: 2px solid var(--border-strong);
-    box-shadow: 2px 2px 0 var(--shadow-color);
-  }
-
-  .audience-seg button {
-    min-height: 28px;
-    padding: 0.2rem 0.65rem;
-    border: none;
-    border-radius: var(--radius-xs);
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    font-family: var(--font-pixel);
-    font-size: 0.66rem;
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out);
-  }
-
-  .audience-seg button:hover {
-    color: var(--text-primary);
-  }
-
-  .audience-seg button[aria-pressed="true"] {
-    background-color: var(--accent);
-    color: #fffdf7;
-    font-weight: 700;
-  }
-
-  :global(html[data-theme="dark"]) .audience-seg button[aria-pressed="true"] {
-    color: #0b0e1a;
   }
 
   .stage-hero {
@@ -358,11 +322,11 @@ const site = await getSiteData();
     color: var(--accent-ink);
   }
 
-  :global(html[data-audience="recruiter"]) .deep-dive {
+  :global(html[data-audience="executive"]) .deep-dive {
     display: none;
   }
 
-  :global(html[data-audience="recruiter"]) .deep-dive-gate {
+  :global(html[data-audience="executive"]) .deep-dive-gate {
     display: flex;
   }
 

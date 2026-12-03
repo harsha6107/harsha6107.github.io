@@ -1,6 +1,12 @@
 ---
 interface Props {
-  diagramId: 'catalog-search' | 'agentic-mcp' | 'cdc-snowflake' | 'rag-etim' | 'iot-asr';
+  diagramId:
+    | 'catalog-search'
+    | 'agentic-mcp'
+    | 'cdc-snowflake'
+    | 'rag-etim'
+    | 'ai-adoption-harness'
+    | 'iot-asr';
   title: string;
   caption: string;
 }
@@ -10,8 +16,8 @@ const { diagramId, title, caption } = Astro.props;
 
 <figure class="arch-frame scroll-reveal">
   <div class="arch-topbar pixel" aria-hidden="true">
-    <span>◆ DUNGEON BLUEPRINT // SYSTEM DATAFLOW</span>
-    <span>SCALE 1:1 · VERIFIED</span>
+    <span>◆ ARCHITECTURE SCHEMATIC · SYSTEM DATAFLOW</span>
+    <span>PRODUCTION VERIFIED</span>
   </div>
   {diagramId === 'catalog-search' && (
     <svg
@@ -354,6 +360,81 @@ const { diagramId, title, caption } = Astro.props;
       <text x="478" y="186" fill="var(--accent)" font-size="11" font-weight="700">Whisper-Based ASR System</text>
       <text x="478" y="206" fill="var(--text-primary)" font-size="10" font-weight="600">+30% Accented Speech Accuracy · -25% Error Rate</text>
       <text x="478" y="224" fill="var(--text-muted)" font-size="9">Measured against traditional baseline models across 1M voice samples</text>
+    </svg>
+  )}
+
+  {diagramId === 'ai-adoption-harness' && (
+    <svg
+      viewBox="0 0 880 320"
+      role="img"
+      aria-labelledby="diag-harness-title diag-harness-desc"
+      style="width: 100%; height: auto; min-width: 580px; font-family: var(--font-mono);"
+    >
+      <title id="diag-harness-title">{title}</title>
+      <desc id="diag-harness-desc">{caption}</desc>
+      <defs>
+        <marker id="arrow-har" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+
+      <!-- Column 1: Agent Harness Architecture -->
+      <rect x="16" y="24" width="268" height="272" rx="2" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.5" />
+      <text x="30" y="48" fill="var(--accent)" font-size="10" font-weight="700">01 / UNIFIED AGENT HARNESS</text>
+      <text x="30" y="70" fill="var(--text-primary)" font-size="11.5" font-weight="600">Claude Code · Cursor · Codex · Copilot</text>
+
+      <rect x="30" y="84" width="240" height="84" rx="2" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+      <text x="42" y="104" fill="var(--text-primary)" font-size="10" font-weight="700">Authored Core Components</text>
+      <text x="42" y="122" fill="var(--text-secondary)" font-size="9.5">• 14 Subagents · 13 Slash Commands</text>
+      <text x="42" y="138" fill="var(--text-secondary)" font-size="9.5">• 14 Skills (24 total w/ team)</text>
+      <text x="42" y="154" fill="var(--text-secondary)" font-size="9.5">• 13 CLAUDE.md + Hooks + Validator</text>
+
+      <rect x="30" y="180" width="240" height="100" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+      <text x="42" y="200" fill="var(--accent)" font-size="10" font-weight="700">10/2026 Audit &amp; Overhaul</text>
+      <text x="42" y="218" fill="var(--text-secondary)" font-size="9.5">• 263 preventable PR incidents found</text>
+      <text x="42" y="234" fill="var(--text-secondary)" font-size="9.5">• 456 doc claims checked (59 fixed)</text>
+      <text x="42" y="250" fill="var(--text-primary)" font-size="9.5" font-weight="600">• -60% Context (~15k → ~6k tokens)</text>
+      <text x="42" y="266" fill="var(--text-muted)" font-size="9">• Removed 1,838-line legacy rules</text>
+
+      <path d="M 284 160 L 314 160" stroke="var(--accent)" stroke-width="1.75" marker-end="url(#arrow-har)" />
+
+      <!-- Column 2: Engineering Rollout & Execution Scope -->
+      <rect x="318" y="24" width="256" height="272" rx="2" fill="var(--bg-subtle)" stroke="var(--border-strong)" stroke-width="1.5" />
+      <text x="332" y="48" fill="var(--accent)" font-size="10" font-weight="700">02 / TEAM ADOPTION &amp; TEMPO</text>
+      <text x="332" y="70" fill="var(--text-primary)" font-size="11.5" font-weight="600">Engineering Rollout (9 Months)</text>
+
+      <rect x="332" y="84" width="228" height="84" rx="2" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+      <text x="344" y="104" fill="var(--accent)" font-size="10.5" font-weight="700">0% → 96% AI-Assisted Commits</text>
+      <text x="344" y="122" fill="var(--text-secondary)" font-size="9.5">• 0/12 → 13/15 active engineers</text>
+      <text x="344" y="138" fill="var(--text-secondary)" font-size="9.5">• 15 other engineers commit to harness</text>
+      <text x="344" y="154" fill="var(--text-muted)" font-size="9">• All-hands recognition for skills</text>
+
+      <rect x="332" y="180" width="228" height="100" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+      <text x="344" y="200" fill="var(--text-primary)" font-size="10" font-weight="700">Individual Execution Scope</text>
+      <text x="344" y="218" fill="var(--text-primary)" font-size="9.5" font-weight="600">• 39 Projects Led (8 active at peak)</text>
+      <text x="344" y="234" fill="var(--text-secondary)" font-size="9.5">• #1 of 17 Committers (22.3% share)</text>
+      <text x="344" y="250" fill="var(--text-secondary)" font-size="9.5">• 1,008 commits · up to 18 PRs/wk</text>
+      <text x="344" y="266" fill="var(--text-muted)" font-size="9">• ~30 contacts across 8 external orgs</text>
+
+      <path d="M 574 160 L 604 160" stroke="var(--accent)" stroke-width="1.75" marker-end="url(#arrow-har)" />
+
+      <!-- Column 3: Company-Wide AI Enablement -->
+      <rect x="608" y="24" width="256" height="272" rx="2" fill="var(--bg-subtle)" stroke="var(--accent)" stroke-width="1.75" />
+      <text x="622" y="48" fill="var(--accent)" font-size="10" font-weight="700">03 / 9-FUNCTION ENABLEMENT</text>
+      <text x="622" y="70" fill="var(--text-primary)" font-size="11.5" font-weight="600">Company AI Framework Lead</text>
+
+      <rect x="622" y="84" width="228" height="74" rx="2" fill="var(--bg-surface)" stroke="var(--border-subtle)" />
+      <text x="634" y="104" fill="var(--text-primary)" font-size="10" font-weight="700">7-Day Discovery-to-Launch</text>
+      <text x="634" y="122" fill="var(--text-secondary)" font-size="9.5">• 11 discovery meetings in 3 days</text>
+      <text x="634" y="138" fill="var(--text-secondary)" font-size="9.5">• 15 sessions (5 hands-on) · 9 depts</text>
+
+      <rect x="622" y="170" width="228" height="110" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+      <text x="634" y="190" fill="var(--accent)" font-size="10" font-weight="700">Live Role Automations &amp; Courses</text>
+      <text x="634" y="208" fill="var(--text-secondary)" font-size="9.5">• Finance: scheduled monthly invoicing</text>
+      <text x="634" y="224" fill="var(--text-secondary)" font-size="9.5">• Sales/Support: 1-word CRM skill</text>
+      <text x="634" y="240" fill="var(--text-secondary)" font-size="9.5">• Catalog: live skill + task checks</text>
+      <text x="634" y="256" fill="var(--text-primary)" font-size="9.5" font-weight="600">• Company-wide Claude 101 rollout</text>
+      <text x="634" y="271" fill="var(--text-muted)" font-size="8.6">Key finding: confidence &gt; tooling</text>
     </svg>
   )}
 

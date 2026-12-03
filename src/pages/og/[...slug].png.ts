@@ -32,16 +32,16 @@ export const getStaticPaths: GetStaticPaths = async () => {
     {
       params: { slug: 'default' },
       props: {
-        eyebrow: `P1 // ${site.name.toUpperCase()}`,
+        eyebrow: `${site.name.toUpperCase()} · ${site.role.toUpperCase()}`,
         title: site.positioningHeadline,
-        badge: '26M SKUs | 25/25 Eval | -95% Spend',
+        badge: '26M Parts | 25/25 AI Eval | -95% Cloud Spend',
         footer: 'harsha6107.github.io',
       },
     },
     ...projects.map((p) => ({
       params: { slug: `projects/${p.data.slug}` },
       props: {
-        eyebrow: `WORLD STAGE ${p.data.index} // ${p.data.organization.toUpperCase()}`,
+        eyebrow: `CASE STUDY ${p.data.index} · ${p.data.organization.toUpperCase()}`,
         title: p.data.title,
         badge: p.data.headlineMetric,
         footer: `${site.name} | ${p.data.role}`,
@@ -50,7 +50,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
     ...posts.map((post) => ({
       params: { slug: `writing/${post.data.slug}` },
       props: {
-        eyebrow: `STRATEGY SCROLL // ${post.data.category.toUpperCase()}`,
+        eyebrow: `ENGINEERING ARTICLE · ${post.data.category.toUpperCase()}`,
         title: post.data.title,
         badge: `${post.data.readingTime} | ${post.data.tags.slice(0, 2).join(' + ')}`,
         footer: `${site.name} | harsha6107.github.io`,

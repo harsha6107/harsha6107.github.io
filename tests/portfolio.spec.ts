@@ -6,7 +6,9 @@ const ROUTES = [
   '/projects',
   '/projects/catalog-search-26m',
   '/projects/agentic-ai-mcp-platform',
+  '/projects/ai-adoption-agent-harness',
   '/writing',
+  '/writing/company-wide-ai-adoption-and-agent-harness',
   '/writing/part-number-search-at-26m-scale',
   '/about',
   '/resume',
@@ -124,15 +126,24 @@ test.describe('Interactive Features: Theme Toggle, Command Palette & Embedding M
     await expect(page.locator('[data-sd-corridor]')).toHaveAttribute('style', /--pac-pct:\s*70%/);
   });
 
-  test('Recruiter / Engineer toggle folds and unfolds the case-study deep dive', async ({
+  test('Executive / Deep Dive toggle defaults to Executive and expands Under-the-Hood drawers and case-study deep dives', async ({
     page,
   }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-audience', 'executive');
+    const firstDrawer = page.locator('details[data-tech-drawer]').first();
+    await expect(firstDrawer).not.toHaveJSProperty('open', true);
+
+    await page.locator('header [data-audience-set="engineer"]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-audience', 'engineer');
+    await expect(firstDrawer).toHaveJSProperty('open', true);
+
+    await page.locator('header [data-audience-set="executive"]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-audience', 'executive');
+    await expect(firstDrawer).not.toHaveJSProperty('open', true);
+
     await page.goto('/projects/catalog-search-26m');
     const deepDive = page.locator('#deep-dive');
-    await expect(deepDive).toBeVisible();
-
-    await page.locator('[data-audience-set="recruiter"]').click();
-    await expect(page.locator('html')).toHaveAttribute('data-audience', 'recruiter');
     await expect(deepDive).toBeHidden();
 
     await page.locator('[data-deep-dive-open]').click();

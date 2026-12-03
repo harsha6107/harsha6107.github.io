@@ -582,8 +582,59 @@
   .nav-actions {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.35rem;
     flex-wrap: wrap;
+  }
+
+  .audience-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-pixel);
+    font-size: 0.66rem;
+  }
+
+  .audience-label {
+    color: var(--text-muted);
+  }
+
+  .audience-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-subtle);
+    border: 2px solid var(--border-strong);
+    box-shadow: 2px 2px 0 var(--shadow-color);
+  }
+
+  .audience-seg button {
+    min-height: 26px;
+    padding: 0.18rem 0.55rem;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: var(--font-pixel);
+    font-size: 0.62rem;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .audience-seg button:hover {
+    color: var(--text-primary);
+  }
+
+  .audience-seg button[aria-pressed="true"] {
+    background-color: var(--accent);
+    color: #fffdf7;
+    font-weight: 700;
+  }
+
+  html[data-theme="dark"] .audience-seg button[aria-pressed="true"] {
+    color: #0b0e1a;
   }
 
   @media (max-width: 48rem) {
@@ -595,7 +646,8 @@
     }
     .nav-actions {
       order: 2;
-      margin-left: auto;
+      width: 100%;
+      justify-content: space-between;
     }
     .site-header nav {
       order: 3;
@@ -608,8 +660,8 @@
       width: 100%;
     }
     .nav-link {
-      padding: 0.25rem 0.4rem;
-      font-size: 0.66rem;
+      padding: 0.25rem 0.35rem;
+      font-size: 0.64rem;
     }
   }
 
@@ -906,6 +958,86 @@
     font-size: var(--text-xs);
     color: var(--text-muted);
     line-height: 1.32;
+  }
+
+  /* Executive Summary Bullets & Expandable Under-the-Hood Technical Drawers */
+  .exec-brief-list {
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-subtle);
+    border-left: 4px solid var(--accent);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .exec-brief-list li {
+    max-width: none;
+    line-height: 1.5;
+  }
+
+  .exec-brief-list strong {
+    color: var(--text-primary);
+  }
+
+  .tech-drawer {
+    border: 1.5px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-subtle);
+    overflow: hidden;
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .tech-drawer:hover,
+  .tech-drawer[open] {
+    border-color: var(--border-strong);
+  }
+
+  .tech-drawer > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    font-family: var(--font-pixel);
+    font-size: 0.66rem;
+    color: var(--text-primary);
+    user-select: none;
+  }
+
+  .tech-drawer > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .tech-drawer-chevron {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .tech-drawer[open] .tech-drawer-chevron {
+    transform: rotate(90deg);
+  }
+
+  .tech-drawer-body {
+    padding: 0.75rem;
+    border-top: 1.5px dashed var(--border-subtle);
+    background-color: var(--bg-surface);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  html[data-audience="executive"] .deep-dive-only {
+    display: none !important;
   }
 
   /* Prose styling for Case Studies & Field Manuals */

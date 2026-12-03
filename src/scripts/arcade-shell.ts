@@ -316,7 +316,7 @@ const init = (): void => {
       tetrisRoot.querySelectorAll<HTMLElement>('[data-piece-btn]').forEach((b) => {
         b.setAttribute('aria-pressed', String(b.getAttribute('data-piece-btn') === code));
       });
-      if (badgeEl) badgeEl.textContent = `TETROMINO // ${code}-BLOCK`;
+      if (badgeEl) badgeEl.textContent = `CAPABILITY // ${code}-BLOCK`;
       if (metricEl) metricEl.textContent = spec.metric;
       if (titleEl) titleEl.textContent = spec.name;
       if (summaryEl) summaryEl.textContent = spec.summary;
@@ -344,8 +344,8 @@ const init = (): void => {
           tetrisRoot.querySelectorAll<HTMLElement>('[data-gap]').forEach((g) => {
             g.innerHTML = '<span class="pixel">I</span>';
           });
-          if (bannerEl) bannerEl.textContent = '★ TETRIS! ZERO-GAP PIPELINE LOCKED';
-          if (dropLabel) dropLabel.textContent = '↺ RESET MATRIX WELL';
+          if (bannerEl) bannerEl.textContent = '★ STACK COMPLETE · ZERO DATA LOSS';
+          if (dropLabel) dropLabel.textContent = '↺ RESET STACK';
           if (linesEl) linesEl.textContent = '0440';
           playSfx('tetris');
           unlockRelic('tetris');
@@ -354,8 +354,8 @@ const init = (): void => {
           tetrisRoot.querySelectorAll<HTMLElement>('[data-gap]').forEach((g) => {
             g.innerHTML = '<span class="pixel">·</span>';
           });
-          if (bannerEl) bannerEl.textContent = 'READY: 4-CELL GAP DETECTED';
-          if (dropLabel) dropLabel.textContent = '▼ HARD DROP I-PIECE';
+          if (bannerEl) bannerEl.textContent = 'CLICK ANY BLOCK TO INSPECT';
+          if (dropLabel) dropLabel.textContent = '▼ COMPLETE THE STACK';
           if (linesEl) linesEl.textContent = '0436';
         }
       });
@@ -438,6 +438,8 @@ const init = (): void => {
     closePalette();
     if (action === 'toggle-theme') {
       toggleTheme();
+    } else if (action === 'toggle-audience') {
+      toggleAudience();
     } else if (action === 'toggle-sfx') {
       toggleSfx();
     } else if (action === 'open-quest') {
@@ -468,32 +470,42 @@ const init = (): void => {
     item.addEventListener('click', () => executeItem(item));
   }
 
-  // --- Quest Mode Lens: Recruiter (60s Summary) vs Engineer (Full Dungeon) ---
+  // --- Detail Level Lens: Executive (Plain-English) vs Engineer (Technical Deep Dive) ---
   const syncAudience = (): void => {
-    const current = root.getAttribute('data-audience') === 'recruiter' ? 'recruiter' : 'engineer';
+    const current = root.getAttribute('data-audience') === 'engineer' ? 'engineer' : 'executive';
     document.querySelectorAll<HTMLElement>('[data-audience-set]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-audience-set') === current));
+    });
+    document.querySelectorAll<HTMLDetailsElement>('details[data-tech-drawer]').forEach((d) => {
+      d.open = current === 'engineer';
     });
   };
 
   const setAudience = (next: string): void => {
-    root.setAttribute('data-audience', next);
+    const resolved = next === 'engineer' ? 'engineer' : 'executive';
+    root.setAttribute('data-audience', resolved);
     try {
-      localStorage.setItem('audience', next);
+      localStorage.setItem('audience', resolved);
     } catch {}
     syncAudience();
+    if (resolved === 'engineer') unlockRelic('triforce');
     playSfx('select');
+  };
+
+  const toggleAudience = (): void => {
+    const next = root.getAttribute('data-audience') === 'engineer' ? 'executive' : 'engineer';
+    setAudience(next);
+    showToast(next === 'engineer' ? 'View: Technical Deep Dive' : 'View: Executive Brief');
   };
 
   document.querySelectorAll<HTMLElement>('[data-audience-set]').forEach((b) => {
     b.addEventListener('click', () =>
-      setAudience(b.getAttribute('data-audience-set') || 'engineer'),
+      setAudience(b.getAttribute('data-audience-set') || 'executive'),
     );
   });
   document.querySelectorAll<HTMLElement>('[data-deep-dive-open]').forEach((b) => {
     b.addEventListener('click', () => {
       setAudience('engineer');
-      unlockRelic('triforce');
       const target = document.getElementById('deep-dive');
       if (target) {
         target.scrollIntoView({ block: 'start' });
@@ -501,9 +513,7 @@ const init = (): void => {
       }
     });
   });
-  if (root.getAttribute('data-audience') === 'recruiter') {
-    syncAudience();
-  }
+  syncAudience();
 
   // --- Keyboard Shortcuts + Konami Code (↑↑↓↓←→←→BA) ---
   const GO: Record<string, string> = {
@@ -600,6 +610,8 @@ const init = (): void => {
       goTimer = setTimeout(() => {
         goPending = false;
       }, 1200);
+    } else if (key === 'v') {
+      toggleAudience();
     } else if (key === 't') {
       toggleTheme();
     } else if (key === 'm') {

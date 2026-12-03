@@ -39,31 +39,24 @@ type Item = {
 
 const items: Item[] = [
   {
-    id: 'act-quest',
-    group: 'Arcade Controls',
-    label: 'Open Explorer Quest Log (5 Retro Relics)',
-    sub: 'Track discovered artifacts & warp to stages',
-    action: 'open-quest',
-  },
-  {
-    id: 'act-sfx',
-    group: 'Arcade Controls',
-    label: 'Toggle 8-Bit Chiptune SFX',
-    sub: 'WebAudio square-wave coin, pellet & secret chimes',
-    action: 'toggle-sfx',
-    kbd: 'M',
+    id: 'act-audience',
+    group: 'Quick Actions',
+    label: 'Switch View: Executive Brief / Technical Deep Dive',
+    sub: 'Toggle plain-English summaries vs. full architecture & specs',
+    action: 'toggle-audience',
+    kbd: 'V',
   },
   {
     id: 'act-theme',
-    group: 'Arcade Controls',
-    label: 'Switch World Theme (Midnight Arcade / Famicom Manual)',
-    sub: 'Toggle dark CRT cabinet vs. warm parchment guide',
+    group: 'Quick Actions',
+    label: 'Switch Color Theme (Dark / Light)',
+    sub: 'Toggle midnight dark theme vs. warm light theme',
     action: 'toggle-theme',
     kbd: 'T',
   },
   {
     id: 'act-email',
-    group: 'Arcade Controls',
+    group: 'Quick Actions',
     label: `Copy Email (${email})`,
     sub: 'Copy direct address to clipboard',
     action: 'copy-email',
@@ -72,22 +65,37 @@ const items: Item[] = [
   },
   {
     id: 'act-resume',
-    group: 'Arcade Controls',
-    label: 'Download Save File (Résumé PDF)',
+    group: 'Quick Actions',
+    label: 'Download Résumé (PDF)',
     sub: 'Harsha_Tummala.pdf',
     href: resumePdfUrl,
   },
   {
+    id: 'act-quest',
+    group: 'Quick Actions',
+    label: 'Interactive Demos Progress (5 Badges)',
+    sub: 'Jump to interactive demos across the site',
+    action: 'open-quest',
+  },
+  {
+    id: 'act-sfx',
+    group: 'Quick Actions',
+    label: 'Toggle 8-Bit Sound Effects',
+    sub: 'Optional retro click & achievement chimes',
+    action: 'toggle-sfx',
+    kbd: 'M',
+  },
+  {
     id: 'act-shortcuts',
-    group: 'Arcade Controls',
+    group: 'Quick Actions',
     label: shortcutsLabel,
-    sub: 'G H · G W · G N · G A · G R · T · M · C · / · ↑↑↓↓←→←→BA',
+    sub: 'V · G H · G W · G N · G A · G R · T · M · C · /',
     action: 'shortcuts',
     kbd: '?',
   },
   ...extras.map((x) => ({
     id: x.id,
-    group: 'Secret Codes',
+    group: 'System Snapshots',
     label: x.label,
     sub: x.sub,
     action: x.action,
@@ -95,63 +103,63 @@ const items: Item[] = [
   })),
   {
     id: 'nav-home',
-    group: 'Warp Zones',
-    label: 'Home — World Select, Pac-Search, Overworld & Tetris Stack',
+    group: 'Pages',
+    label: 'Home — Overview, Interactive Search Demo & System Map',
     sub: '/',
     href: '/',
   },
   {
     id: 'nav-projects',
-    group: 'Warp Zones',
-    label: 'Work — All 5 Production World Stages (Case Studies)',
+    group: 'Pages',
+    label: `Case Studies — All ${projects.length} Production Systems`,
     sub: '/projects',
     href: '/projects',
   },
   {
     id: 'nav-writing',
-    group: 'Warp Zones',
-    label: 'Writing — Strategy Scrolls & Architecture Notes',
+    group: 'Pages',
+    label: 'Writing — Technical Articles & Lessons Learned',
     sub: '/writing',
     href: '/writing',
   },
   {
     id: 'nav-about',
-    group: 'Warp Zones',
-    label: 'About — Player 1 Character Sheet & Quest Timeline',
+    group: 'Pages',
+    label: 'About — Background, Career Timeline & Skills',
     sub: '/about',
     href: '/about',
   },
   {
     id: 'nav-resume-page',
-    group: 'Warp Zones',
-    label: 'Résumé — Official Cartridge Specification',
+    group: 'Pages',
+    label: 'Résumé — Full Experience & Printable CV',
     sub: '/resume',
     href: '/resume',
   },
   ...projects.map((p) => ({
     id: `proj-${p.data.slug}`,
-    group: 'World Stages (Case Studies)',
+    group: 'Case Studies',
     label: `${p.data.index}. ${p.data.title}`,
     sub: p.data.headlineMetric,
     href: `/projects/${p.data.slug}`,
   })),
   ...posts.map((post) => ({
     id: `post-${post.data.slug}`,
-    group: 'Field Manuals (Technical Writing)',
+    group: 'Engineering Articles',
     label: post.data.title,
     sub: `${post.data.category} · ${post.data.readingTime}`,
     href: `/writing/${post.data.slug}`,
   })),
   {
     id: 'ext-github',
-    group: 'External Guilds',
+    group: 'Profiles',
     label: 'GitHub — @harsha6107',
     sub: githubUrl,
     href: githubUrl,
   },
   {
     id: 'ext-linkedin',
-    group: 'External Guilds',
+    group: 'Profiles',
     label: 'LinkedIn — Harsha Tummala',
     sub: linkedinUrl,
     href: linkedinUrl,
@@ -162,11 +170,11 @@ const items: Item[] = [
 <dialog
   id="cmd-palette"
   class="cmd-dialog"
-  aria-label="Warp Whistle Command Palette"
+  aria-label="Quick Navigation Menu"
 >
   <div class="cmd-surface">
     <div class="cmd-banner pixel">
-      <span><RetroSprite name="super-star" size={14} /> WARP WHISTLE // SELECT DESTINATION</span>
+      <span><RetroSprite name="super-star" size={14} /> QUICK NAVIGATION &amp; ACTIONS</span>
       <span>⌘K</span>
     </div>
 
@@ -199,7 +207,7 @@ const items: Item[] = [
       id="cmd-listbox"
       class="cmd-list"
       role="listbox"
-      aria-label="Warp destinations and arcade commands"
+      aria-label="Pages, case studies, and quick actions"
     >
       {items.map((item, idx) => (
         <li

@@ -1,0 +1,53 @@
+---
+title: "From 0% to 96% AI-Assisted Commits: Agent Harnesses & Company-Wide Enablement"
+slug: "company-wide-ai-adoption-and-agent-harness"
+pubDate: 2026-11-18
+readingTime: "5 min read"
+category: "AI Enablement & Tooling"
+summary: "What actually worked when leading AI adoption across engineering and 9 business departments: auditing 263 PR incidents to cut agent context 60%, promoting foundational courses (Claude 101), and fixing the confidence gap with hands-on workflow sessions."
+tags:
+  - "AI Enablement"
+  - "Claude Code"
+  - "Agent Harness"
+  - "Engineering Leadership"
+featured: true
+order: 0
+embedding:
+  x: 73
+  y: 38
+  cluster: "agents"
+  vector: [0.20, 0.93, 0.25, 0.20]
+---
+
+Between February and November 2026, Claude co-authored commits in our main engineering repository rose from **0% to 96%** (and active engineers using Claude grew from **0 of 12 to 13 of 15**). Over the same stretch, leadership asked me to lead our **company-wide AI framework initiative**, running **15 enablement sessions across 9 functions**.
+
+Doing both while leading **39 Linear projects** (up to **8 running at once**, ranking **#1 of 17 committers** at **22.3%** of main-repo commits) forced clear lessons on what actually moves an organization from AI curiosity to daily execution.
+
+## 1. In Engineering, Less Context Beat More Rules
+
+Early on, I authored our repository's shared **Claude Code agent harness**—**14 subagents, 14 skills, 13 slash commands, 2 hooks, and 13 nested `CLAUDE.md` files**—so engineers could share repeatable review, debugging, and architecture workflows (a colleague later added 10 more skills, and **15 other engineers** have since committed to harness files).
+
+By October 2026, though, accumulated rules had become noisy. Instead of guessing what to tweak, I audited **3 months of pull requests** and every claim in our agent docs:
+
+- **263 preventable PR incidents** identified across 3 months of history.
+- **456 documentation claims** fact-checked, with **59 errors fixed** (adversarial check of the 38 top audit findings: 33 confirmed, 5 corrected, 0 refuted).
+- Deleted a **1,838-line** legacy rules file—cutting backend session context from **~15k to ~6k tokens (-60%)** and removing **~17k tokens** Cursor had been loading on every request.
+- Fixed **13 skills** that had never been discoverable, rewrote hooks that had never fired, added an automated validator script, and unified **Claude Code, Cursor, Codex, and Copilot** behind a single root `AGENTS.md`.
+
+*(Important attribution note: adoption was a shared team trajectory—one teammate landed the first Claude commit a month before mine, and usage hit 70% before the October overhaul. The harness standardized quality, review habits, and token efficiency as adoption scaled to 96%.)*
+
+## 2. Across the Business, the Bottleneck Was Confidence—Not Tooling
+
+When leadership asked me to lead the company AI framework, we went from kickoff to a company-wide presentation in **7 days** (running **11 discovery interviews in 3 working days** with a 4-person cross-functional pilot).
+
+Across **15 enablement sessions** (including **5 hands-on builds**) spanning **support, catalog, sales, finance/accounting/HR, business ops, integrations, architecture, engineering, and leadership**, two things mattered most:
+
+1. **A Shared Baseline Course Path**: In the company-wide rollout, I pointed everyone to free, approachable foundations—specifically Anthropic's **Claude 101**—so non-technical colleagues shared the same vocabulary around models, effort levels, token cost, chat vs. agent modes, connectors, and one-chat-per-task habits.
+2. **Building Real Role Workflows Live in the Room**:
+   - **Finance**: Automated monthly invoicing end to end—generating the document, drafting the email, and scheduling it as a recurring monthly task.
+   - **Sales & Support**: Collapsed a 3-prompt routine into a shared **one-word skill** wired to the CRM.
+   - **Catalog**: Built a catalog skill live together and taught how to verify skills and scheduled tasks by having Claude re-run validation checks.
+
+## Takeaway for Engineering Leaders
+
+Mandates and slide decks don't create durable AI adoption. Give engineering a **lean, validated agent harness** grounded in real PR failure modes, give every department a **clear starter course** plus **hands-on sessions on their own messy workflows**, and let teams experience quick, verifiable wins firsthand.

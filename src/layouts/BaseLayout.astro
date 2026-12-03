@@ -36,36 +36,36 @@ const currentPath = Astro.url.pathname;
 const relicsList = [
   {
     id: 'coin',
-    title: 'Mystery ? Coin (Super Mario)',
-    hint: 'Hit the [?] Mystery Block on the Player 1 Hero Card.',
+    title: 'Quick Fact Block',
+    hint: 'Click the [?] Block on the hero card to reveal a behind-the-scenes win.',
     href: '/#hero-heading',
     sprite: 'question-block' as const,
   },
   {
     id: 'pacman',
-    title: 'Power Pellet (Pac-Man)',
-    hint: 'Chomp a part-number query or pellet in the 26M SKU Maze.',
+    title: 'Part-Number Search Demo',
+    hint: 'Test a sample part number or typo in the interactive search demo.',
     href: '/#search-demo',
     sprite: 'pacman' as const,
   },
   {
     id: 'overworld',
-    title: 'Star Road Compass (Super Mario World)',
-    hint: 'Explore any stage node on the 2D Overworld Map.',
+    title: 'Connected Systems Map',
+    hint: 'Hover or click any project or capability on the interactive system map.',
     href: '/#latent-space',
     sprite: 'super-star' as const,
   },
   {
     id: 'tetris',
-    title: '4-Line Clear (Tetris)',
-    hint: 'Hard-drop the I-piece into the Interlocking Stack Well.',
+    title: 'End-to-End Stack Matrix',
+    hint: 'Drop the top bar into the interactive capabilities matrix.',
     href: '/#tetris-stack',
     sprite: 'tetromino-i' as const,
   },
   {
     id: 'triforce',
-    title: 'Triforce of Wisdom (Legend of Zelda)',
-    hint: 'Enter any Case Study Dungeon—or key in ↑↑↓↓←→←→BA.',
+    title: 'Technical Deep Dive',
+    hint: 'Expand Technical Deep Dive on a case study—or enter ↑↑↓↓←→←→BA.',
     href: '/projects/catalog-search-26m',
     sprite: 'triforce' as const,
   },
@@ -100,7 +100,7 @@ const personJsonLd = {
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+  <html lang="en" data-theme="dark" data-audience="executive">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -148,11 +148,21 @@ const personJsonLd = {
           const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
           const resolved = saved === 'light' || saved === 'dark' ? saved : prefersLight ? 'light' : 'dark';
           root.setAttribute('data-theme', resolved);
-          if (localStorage.getItem('audience') === 'recruiter') {
-            root.setAttribute('data-audience', 'recruiter');
+          const aud = localStorage.getItem('audience') === 'engineer' ? 'engineer' : 'executive';
+          root.setAttribute('data-audience', aud);
+          if (aud === 'engineer') {
+            document.addEventListener('DOMContentLoaded', () => {
+              document.querySelectorAll('[data-audience-set]').forEach((b) => {
+                b.setAttribute('aria-pressed', String(b.getAttribute('data-audience-set') === 'engineer'));
+              });
+              document.querySelectorAll('details[data-tech-drawer]').forEach((d) => {
+                d.open = true;
+              });
+            });
           }
         } catch {
           root.setAttribute('data-theme', 'dark');
+          root.setAttribute('data-audience', 'executive');
         }
       })();
     </script>
@@ -175,7 +185,7 @@ const personJsonLd = {
           <span class="brand-monogram" aria-hidden="true">{site.monogram}</span>
           <span class="brand-meta">
             <span class="brand-name">{site.name}</span>
-            <span class="brand-role">1UP · LV.05 {site.role.toUpperCase()}</span>
+            <span class="brand-role">{site.role.toUpperCase()} · SEARCH, AI &amp; DATA</span>
           </span>
         </a>
 
@@ -201,23 +211,39 @@ const personJsonLd = {
         </nav>
 
         <div class="nav-actions">
+          <div
+            class="audience-toggle"
+            role="group"
+            aria-label={site.ui.audienceLabel}
+            title="Switch between plain-English Executive view and full Technical Deep Dive (press V)"
+          >
+            <div class="audience-seg">
+              <button type="button" data-audience-set="executive" aria-pressed="true">
+                {site.ui.audienceRecruiter}
+              </button>
+              <button type="button" data-audience-set="engineer" aria-pressed="false">
+                {site.ui.audienceEngineer}
+              </button>
+            </div>
+          </div>
+
           <button
             type="button"
             id="quest-trigger"
             class="btn btn-icon quest-btn"
-            title="Explorer Quest Log — Discover 5 Retro Relics"
+            title="Interactive Demos Explored (0/5)"
           >
             <RetroSprite name="super-star" size={14} />
-            <span class="sr-only">Explorer Quest Log </span>
+            <span class="sr-only">Interactive Demos Explored </span>
             <span data-relic-count>0/5</span>
           </button>
 
           <button
             type="button"
             id="sfx-toggle"
-            class="btn btn-icon"
+            class="btn btn-icon sfx-btn"
             aria-pressed="false"
-            title="Toggle 8-Bit Chiptune SFX (M)"
+            title="Toggle 8-Bit Sound Effects (M)"
           >
             <span class="sr-only">8-Bit Sound </span>
             <span data-sfx-label>♪ OFF</span>
@@ -227,7 +253,7 @@ const personJsonLd = {
             type="button"
             id="cmd-trigger"
             class="btn btn-icon"
-            title="Warp Whistle Command Palette (⌘K / Ctrl+K)"
+            title="Quick Navigation (⌘K / Ctrl+K)"
           >
             <span class="sr-only">{site.ui.commandPaletteLabel} </span>
             <span aria-hidden="true">⌘K</span>
@@ -260,7 +286,7 @@ const personJsonLd = {
               <span style="color: var(--accent);">· {site.role}</span>
             </p>
             <p style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 6px; max-width: 72ch;">
-              Crafted with Space Grotesk, Silkscreen &amp; JetBrains Mono. Inspired by Pac-Man, Super Mario World, Tetris &amp; The Legend of Zelda—zero AI slopstack, 100% real production metrics.
+              Plain-English summaries up front, full production engineering details one click away. Crafted with Astro, Space Grotesk, Silkscreen &amp; JetBrains Mono.
             </p>
           </div>
 
@@ -291,10 +317,10 @@ const personJsonLd = {
         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3);">
           <button type="button" class="shortcuts-hint pixel" data-open-shortcuts>
             <kbd class="kbd-badge">?</kbd>
-            <span>{site.ui.shortcutsHint} · SECRET CODE: ↑↑↓↓←→←→BA</span>
+            <span>{site.ui.shortcutsHint} · Press V for Deep Dive</span>
           </button>
           <span class="pixel" style="font-size: 0.65rem; color: var(--text-muted);">
-            CREDIT 01 · PRESS START TO EXPLORE
+            EXECUTIVE BRIEF BY DEFAULT · DEEP DIVE READY
           </span>
         </div>
       </div>
@@ -308,13 +334,13 @@ const personJsonLd = {
       hidden
     ></div>
 
-    <!-- Explorer Quest Log Dialog (5 Collectible Retro Relics) -->
+    <!-- Interactive Demos Progress Dialog (5 Collectible Retro Badges) -->
     <dialog id="quest-dialog" class="quest-dialog" aria-labelledby="quest-title">
       <div class="quest-head">
         <div style="display: flex; align-items: center; gap: 8px;">
           <RetroSprite name="triforce" size={18} />
           <h2 id="quest-title" class="pixel" style="font-size: var(--text-base);">
-            EXPLORER QUEST LOG
+            INTERACTIVE DEMOS EXPLORED
           </h2>
         </div>
         <button type="button" class="btn btn-icon" data-close-quest>
@@ -323,7 +349,7 @@ const personJsonLd = {
       </div>
 
       <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: var(--space-4);">
-        Explore interactive systems across this portfolio to collect all 5 retro artifacts. Progress saves locally in your cartridge slot.
+        Try each interactive demo across the site to unlock all 5 retro badges. Progress saves automatically in your browser.
       </p>
 
       <ul class="quest-list">
@@ -344,7 +370,7 @@ const personJsonLd = {
               </p>
             </div>
             <a href={r.href} class="btn btn-icon" data-quest-warp>
-              WARP →
+              GO →
             </a>
           </li>
         ))}
@@ -404,6 +430,12 @@ const personJsonLd = {
         background-color: var(--accent-subtle);
         color: var(--accent-ink);
         border-color: var(--border-strong);
+      }
+
+      @media (max-width: 34rem) {
+        .sfx-btn {
+          display: none;
+        }
       }
 
       .copy-toast {

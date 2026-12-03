@@ -63,26 +63,26 @@ const config = JSON.stringify({
 <section id="search-demo" class="section" aria-labelledby="sd-heading">
   <div class="container sd-layout">
     <div class="sd-intro">
-      <span class="section-index">STAGE 01 // PAC-SEARCH MAZE</span>
+      <span class="section-index">{demo.index}</span>
       <h2 id="sd-heading" style="margin-top: var(--space-2);">{demo.title}</h2>
       <p style="margin-top: var(--space-3);">{demo.sub}</p>
 
-      <div class="ghost-legend" role="group" aria-label="4-Ghost Part-Number Ranking Legend">
+      <div class="ghost-legend" role="group" aria-label="4-step part-number matching explanation">
         <div class="gl-row">
           <RetroSprite name="pacman" size={16} />
-          <span><strong>Exact:</strong> Direct part-number chomp</span>
+          <span><strong>1. Exact:</strong> Matches the exact catalog number (<code>6204-2RS/C3</code>)</span>
         </div>
         <div class="gl-row">
           <RetroSprite name="ghost-red" size={16} />
-          <span><strong>Blinky (Normalized):</strong> Strips <code>/</code> &amp; <code>-</code> (~77% of SKUs)</span>
+          <span><strong>2. Cleaned:</strong> Strips <code>/</code> &amp; <code>-</code> so <code>62042rsc3</code> still hits (~77% of SKUs)</span>
         </div>
         <div class="gl-row">
           <RetroSprite name="ghost-cyan" size={16} />
-          <span><strong>Inky (Prefix):</strong> Slash-aware prefix corridor</span>
+          <span><strong>3. Prefix:</strong> Matches partial numbers (<code>6204</code>) ranked by order volume</span>
         </div>
         <div class="gl-row">
           <RetroSprite name="ghost-pink" size={16} />
-          <span><strong>Pinky (Fuzzy):</strong> Levenshtein typo ambush</span>
+          <span><strong>4. Typo Fix:</strong> Recovers swapped digits like <code>6240-2rs</code> → <code>6204-2RS/C3</code></span>
         </div>
       </div>
 
@@ -100,9 +100,9 @@ const config = JSON.stringify({
       data-config={config}
     >
       <div class="sd-marquee pixel">
-        <span><RetroSprite name="pacman" size={15} /> HIGH-SPEED SKU MAZE · 26M ENGINE</span>
+        <span><RetroSprite name="pacman" size={15} /> LIVE RANKING DEMO · 24 SAMPLE PARTS</span>
         <span class="sd-marquee-tag" data-sd-winner-badge>
-          TOP GATE: {top ? demo.tiers[top.tier].toUpperCase() : 'READY'}
+          MATCHED BY: {top ? demo.tiers[top.tier].toUpperCase() : 'READY'}
         </span>
       </div>
 
@@ -126,7 +126,7 @@ const config = JSON.stringify({
       </div>
 
       <div class="sd-samples">
-        <span class="pixel sd-samples-label">{demo.samplesLabel} PELLETS:</span>
+        <span class="pixel sd-samples-label">{demo.samplesLabel.toUpperCase()}:</span>
         {demo.samples.map((sample) => (
           <button
             type="button"

@@ -9,40 +9,48 @@ import { getSiteData, getSortedProjects, getSortedWriting } from '../utils/conte
 
 const site = await getSiteData();
 const allProjects = await getSortedProjects();
-const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 4);
+const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 5);
 const posts = await getSortedWriting();
 
 const mysteryFacts = [
-  'SECRET #1: Built a native ~$40/mo transactional-outbox workflow engine—avoiding a ~$50K/yr n8n license and a 2026 RCE.',
-  'SECRET #2: Cut Elasticsearch facet aggregations from 100,000 → 500 buckets (-99.5%) while fixing 6 silent sync defects across 26M SKUs.',
-  'SECRET #3: Deduplicated ~400K product attachment rows down to ~29K unique files before indexing 28 GB (~35K docs) into Azure AI Search (~98% success).',
-  'SECRET #4: Shipped a stateless 36-tool OAuth 2.1 MCP server (156 tests, endpoint-matched permissions, audited user-confirmed writes) for Claude, ChatGPT & VS Code.',
-  'SECRET #5: Streamed 436 SQL Server tables to 2 Snowflakes (2 consumers on shared AKS Kafka) + 74 tables from a 2nd DB via a 3rd consumer, cutting compute spend ~95%.',
-  'SECRET #6: Scaled Adrich IoT at Carnegie Mellon 250x (20K → 5M embedded chips) while cutting assembly costs 60%.',
+  'SECRET #1: Built an in-house workflow engine for ~$40/mo—avoiding a ~$50K/yr third-party n8n license and a 2026 security vulnerability.',
+  'SECRET #2: Audited 3 months of PRs (263 preventable incidents) to overhaul our agent harness—cutting session context 60% (~15k → ~6k tokens).',
+  'SECRET #3: Led 39 Linear projects (8 active at once at peak) as #1 of 17 committers (22.3% of main-repo commits, up to 18 PRs merged/week).',
+  'SECRET #4: Ran 15 AI enablement sessions across 9 departments (7-day kickoff-to-launch) and took the free Claude 101 course company-wide.',
+  'SECRET #5: Fixed 6 silent data-drop bugs across 26M parts and cut per-search filter work by 99.5% (100,000 → 500 buckets).',
+  'SECRET #6: Connected Peregrin safely to Claude, ChatGPT & VS Code via a 36-tool OAuth 2.1 MCP server backed by 156 automated tests.',
+  'SECRET #7: Streamed 510 live database tables (436 + 74) into 2 Snowflake warehouses while cutting cloud compute spend by ~95%.',
+  'SECRET #8: Led a Carnegie Mellon team scaling Adrich’s smart-packaging IoT platform 250x (20K → 5M chips) while cutting assembly costs 60%.',
 ];
 
 const scoreMeta: {
   tag: string;
-  sprite: 'pacman' | 'triforce' | 'warp-pipe' | 'tetromino-t';
+  sprite: 'pacman' | 'triforce' | 'warp-pipe' | 'tetromino-t' | 'super-star';
 }[] = [
-  { tag: '1UP · PAC-SEARCH', sprite: 'pacman' },
-  { tag: 'QUEST · AI & MCP', sprite: 'triforce' },
-  { tag: 'WARP · CDC SPEND', sprite: 'warp-pipe' },
-  { tag: 'CLEAR · SPEC RAG', sprite: 'tetromino-t' },
+  { tag: 'SEARCH & RETRIEVAL', sprite: 'pacman' },
+  { tag: 'ENTERPRISE AI & MCP', sprite: 'triforce' },
+  { tag: 'CLOUD DATA & COST', sprite: 'warp-pipe' },
+  { tag: 'DOCUMENT AI & ML', sprite: 'tetromino-t' },
+  { tag: 'AI ADOPTION & SCOPE', sprite: 'super-star' },
 ];
 
-const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER // HARD METRICS'];
+const triforceNames = [
+  'DATA QUALITY FIRST',
+  'SAFE & APPROVED AI',
+  'CONFIDENCE DRIVES ADOPTION',
+  'MEASURED BUSINESS IMPACT',
+];
 ---
 
 <BaseLayout
   description={site.positioningHeadline}
   ogImage="/og/default.png"
 >
-  <!-- PLAYER 1 SELECT & QUEST BRIEFING HERO -->
+  <!-- EXECUTIVE OVERVIEW HERO -->
   <section class="section hero-section" aria-labelledby="hero-heading">
     <div class="container">
       <div class="hero-grid">
-        <!-- Left Column: Positioning & Tactile Controls -->
+        <!-- Left Column: Plain-English Positioning & Direct Actions -->
         <div class="hero-copy">
           <div class="quest-status-box">
             <RetroSprite name="rupee" size={16} />
@@ -63,12 +71,12 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
 
           <div class="hero-cta-row">
             <a href="#selected-work" class="btn btn-primary">
-              <span class="pixel" style="font-size: 0.75rem;">▶ START: EXPLORE WORLDS</span>
+              <span class="pixel" style="font-size: 0.75rem;">▶ EXPLORE CASE STUDIES</span>
               <span aria-hidden="true" class="mono">↓</span>
             </a>
             <a href={site.links.resumePdf} class="btn" download>
               <RetroSprite name="cartridge" size={15} />
-              <span>Save File (PDF)</span>
+              <span>Download Résumé (PDF)</span>
             </a>
             <button
               type="button"
@@ -82,11 +90,11 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
           </div>
         </div>
 
-        <!-- Right Column: Player 1 Cartridge Sheet + Interactive Super Mario [?] Block -->
-        <aside class="p1-card cartridge-card" aria-label="Player 1 engineering character card">
+        <!-- Right Column: At-a-Glance Impact Card + Interactive [?] Fact Block -->
+        <aside class="p1-card cartridge-card" aria-label="Executive impact summary card">
           <div class="p1-topbar pixel">
-            <span>PLAYER 1 · SAVE SLOT A</span>
-            <div class="p1-hearts" role="img" aria-label="5 of 5 heart containers">
+            <span>AT A GLANCE · SCOPE &amp; IMPACT</span>
+            <div class="p1-hearts" role="img" aria-label="5 core pillars">
               <RetroSprite name="heart" size={14} />
               <RetroSprite name="heart" size={14} />
               <RetroSprite name="heart" size={14} />
@@ -98,7 +106,7 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
           <div class="p1-identity">
             <div>
               <p class="pixel" style="font-size: 0.68rem; color: var(--accent);">
-                LV.05 · {site.role.toUpperCase()}
+                {site.role.toUpperCase()}
               </p>
               <p style="font-size: var(--text-lg); font-weight: 700; color: var(--text-primary); margin-top: 2px;">
                 {site.name}
@@ -108,28 +116,32 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
               </p>
             </div>
 
-            <div class="p1-coins pixel" title="Coins earned from hitting the Mystery Block">
+            <div class="p1-coins pixel" title="Quick wins revealed from the [?] Block">
               <RetroSprite name="coin" size={16} />
               <span>×<span data-coin-counter>00</span></span>
             </div>
           </div>
 
-          <ul class="p1-loadout" aria-label="Equipped production systems">
+          <ul class="p1-loadout" aria-label="Key production systems and leadership scope">
+            <li>
+              <RetroSprite name="super-star" size={15} />
+              <span><strong>AI Adoption &amp; Harness:</strong> 0→96% AI commits · 9 depts enabled</span>
+            </li>
+            <li>
+              <RetroSprite name="coin" size={15} />
+              <span><strong>Execution Velocity:</strong> 39 projects led (8 at once) · #1 of 17 committers</span>
+            </li>
             <li>
               <RetroSprite name="pacman" size={15} />
-              <span><strong>Pac-Ranker:</strong> 26M SKUs · 4-Tier Match</span>
+              <span><strong>Catalog Search:</strong> 26M parts searchable, even with slashes or typos</span>
             </li>
             <li>
               <RetroSprite name="triforce" size={15} />
-              <span><strong>ReBAC Shield:</strong> 42 Foundry + 36 MCP Tools</span>
+              <span><strong>Safe AI Agents:</strong> 78 tools across app, Claude, ChatGPT &amp; VS Code</span>
             </li>
             <li>
               <RetroSprite name="warp-pipe" size={15} />
-              <span><strong>Warp CDC:</strong> 436+74 Tables · -95% Spend</span>
-            </li>
-            <li>
-              <RetroSprite name="tetromino-t" size={15} />
-              <span><strong>Polyomino ML:</strong> ~35K RAG Docs · 21 ms ETIM</span>
+              <span><strong>Cloud Data &amp; Doc AI:</strong> 510 live tables (-95% cost) · ~35K manuals</span>
             </li>
           </ul>
 
@@ -139,22 +151,22 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
               class="mystery-trigger"
               data-mystery-block
               data-facts={JSON.stringify(mysteryFacts)}
-              aria-label="Hit the Mystery Question Block to dispense a production engineering secret"
+              aria-label="Fact [?]: Click to reveal a quick production win"
             >
               <RetroSprite name="question-block" size={28} />
-              <span class="pixel">HIT [?]</span>
+              <span class="pixel">FACT [?]</span>
             </button>
             <p class="mystery-readout mono" data-mystery-fact aria-live="polite">
-              Hit the [?] Block to pop a coin &amp; reveal hidden production architecture notes.
+              Click the [?] Block for a quick behind-the-scenes engineering &amp; cost win.
             </p>
           </div>
         </aside>
       </div>
 
-      <!-- 4-GAME ARCADE HIGH-SCORE TELEMETRY STRIP -->
-      <ul class="telemetry-strip" aria-label="Production engineering high scores">
+      <!-- HEADLINE METRICS STRIP -->
+      <ul class="telemetry-strip" aria-label="Headline production outcomes">
         {site.heroStats.map((stat, idx) => {
-          const meta = scoreMeta[idx] ?? { tag: `STAGE 0${idx + 1}`, sprite: 'super-star' as const };
+          const meta = scoreMeta[idx] ?? { tag: `OUTCOME 0${idx + 1}`, sprite: 'super-star' as const };
           return (
             <li class="telemetry-item">
               <a href={stat.href} class="telemetry-cell">
@@ -176,15 +188,15 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
     </div>
   </section>
 
-  <!-- STAGE 01: PAC-MAN PART-NUMBER MAZE -->
+  <!-- 01: INTERACTIVE PART-NUMBER SEARCH DEMO -->
   <SearchDemo demo={site.searchDemo} />
 
-  <!-- STAGE 02: SUPER MARIO WORLD CASE STUDY CARTRIDGES -->
+  <!-- 02: SELECTED PRODUCTION CASE STUDIES -->
   <section id="selected-work" class="section" aria-labelledby="work-heading">
     <div class="container cq-grid">
       <div class="section-header">
         <div>
-          <span class="section-index">STAGE 02 // WORLD SELECT (CASE STUDIES)</span>
+          <span class="section-index">{site.ui.selectedWorkIndex}</span>
           <h2 id="work-heading" style="margin-top: var(--space-2);">
             {site.ui.selectedWorkTitle}
           </h2>
@@ -209,7 +221,7 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
     </div>
   </section>
 
-  <!-- STAGE 03: SUPER MARIO WORLD 2D UMAP OVERWORLD MAP -->
+  <!-- 03: INTERACTIVE SYSTEM CONNECTION MAP -->
   <EmbeddingMap
     projects={allProjects}
     posts={posts}
@@ -219,15 +231,15 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
     subtitle={site.ui.latentSpaceSub}
   />
 
-  <!-- STAGE 04: TETRIS INTERLOCKING CAPABILITY WELL -->
+  <!-- 04: END-TO-END CAPABILITIES STACK -->
   <TetrisStack />
 
-  <!-- STAGE 05: STRATEGY SCROLLS / TECHNICAL WRITING -->
+  <!-- 05: TECHNICAL WRITING -->
   <section id="writing" class="section scroll-reveal" aria-labelledby="writing-heading">
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="section-index">STAGE 05 // STRATEGY GUIDES &amp; FIELD LOGS</span>
+          <span class="section-index">{site.ui.writingIndex}</span>
           <h2 id="writing-heading" style="margin-top: var(--space-2);">
             {site.ui.writingTitle}
           </h2>
@@ -246,7 +258,7 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
             <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap;">
               <span class="pixel" style="font-size: 0.68rem; color: var(--accent); display: inline-flex; align-items: center; gap: 6px;">
                 <RetroSprite name="scroll" size={14} />
-                <span>LOG 0{idx + 1} · {post.data.category.toUpperCase()}</span>
+                <span>ARTICLE 0{idx + 1} · {post.data.category.toUpperCase()}</span>
               </span>
               <time
                 datetime={post.data.pubDate.toISOString()}
@@ -282,18 +294,18 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
     </div>
   </section>
 
-  <!-- STAGE 06: ZELDA TRIFORCE OF PRODUCTION SYSTEMS -->
+  <!-- 06: BACKGROUND & ENGINEERING PRINCIPLES -->
   <section id="about-preview" class="section scroll-reveal" aria-labelledby="about-heading">
     <div class="container">
       <div class="section-header">
         <div>
-          <span class="section-index">STAGE 06 // LORE &amp; THE TRIFORCE TENETS</span>
+          <span class="section-index">{site.ui.aboutIndex}</span>
           <h2 id="about-heading" style="margin-top: var(--space-2);">
             {site.ui.aboutTitle}
           </h2>
         </div>
         <a href="/about" class="btn">
-          <span>Character Sheet &amp; Quest Timeline</span>
+          <span>Full Background &amp; Timeline</span>
           <span aria-hidden="true" class="mono">→</span>
         </a>
       </div>
@@ -308,10 +320,10 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
             </svg>
             <div>
               <span class="pixel" style="font-size: 0.7rem; color: var(--accent);">
-                ORIGIN &amp; GUILD RECORD
+                CAREER SNAPSHOT
               </span>
               <p class="mono" style="font-size: var(--text-xs); color: var(--text-muted); margin-top: 2px;">
-                CMU MSE · BlackRock Aladdin · eParts Peregrin
+                CMU MSE · BlackRock Aladdin · eParts Services
               </p>
             </div>
           </div>
@@ -325,8 +337,8 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
           </div>
 
           <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5);">
-            <a href="/about" class="btn btn-primary">Player Lore &amp; Timeline</a>
-            <a href="/resume" class="btn">Official Save File (Résumé)</a>
+            <a href="/about" class="btn btn-primary">About &amp; Experience</a>
+            <a href="/resume" class="btn">View Résumé</a>
           </div>
         </div>
 
@@ -335,7 +347,7 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
             <div class="principle-item cartridge-card">
               <span class="pixel" style="font-size: 0.68rem; color: var(--accent); display: inline-flex; align-items: center; gap: 6px;">
                 <RetroSprite name="triforce" size={14} />
-                <span>TRIFORCE {p.index} · {triforceNames[idx] ?? 'TENET'}</span>
+                <span>PRINCIPLE {p.index} · {triforceNames[idx] ?? 'TENET'}</span>
               </span>
               <h3 style="font-size: var(--text-base); margin-top: var(--space-2);">
                 {p.title}
@@ -350,13 +362,13 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
     </div>
   </section>
 
-  <!-- CONTINUE SCREEN / DIRECT COMMS -->
+  <!-- DIRECT CONTACT -->
   <section id="contact" class="section scroll-reveal" style="border-bottom: none;" aria-labelledby="contact-heading">
     <div class="container">
       <div class="cartridge-card continue-card">
         <div class="continue-top pixel">
-          <span><RetroSprite name="coin" size={15} /> READY PLAYER TWO? // DIRECT COMMS</span>
-          <span>CREDITS: ∞</span>
+          <span><RetroSprite name="coin" size={15} /> {site.ui.contactIndex}</span>
+          <span>OPEN TO CONVERSATIONS</span>
         </div>
 
         <h2 id="contact-heading" style="margin-top: var(--space-3);">
@@ -586,7 +598,7 @@ const triforceNames = ['WISDOM // DATA FIRST', 'COURAGE // SAFE AGENTS', 'POWER 
   .telemetry-strip {
     margin-top: var(--space-7);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.25rem), 1fr));
     gap: var(--space-4);
     list-style: none;
   }

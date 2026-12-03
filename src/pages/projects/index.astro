@@ -17,7 +17,7 @@ const projects = await getSortedProjects();
     <div class="container cq-grid">
       <div class="section-header">
         <div>
-          <span class="section-index">WORLD SELECT // ALL 5 PRODUCTION STAGES</span>
+          <span class="section-index">CASE STUDIES · ALL {projects.length} PRODUCTION SYSTEMS</span>
           <h1 style="margin-top: var(--space-2);">{site.ui.selectedWorkTitle}</h1>
           <p style="margin-top: var(--space-3); font-size: var(--text-lg);">
             {site.ui.selectedWorkSub}
@@ -26,7 +26,7 @@ const projects = await getSortedProjects();
 
         <div class="world-tally pixel">
           <RetroSprite name="super-star" size={16} />
-          <span>5 / 5 STAGES CLEARED</span>
+          <span>{projects.length} PRODUCTION CASE STUDIES</span>
         </div>
       </div>
 

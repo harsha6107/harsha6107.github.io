@@ -15,20 +15,19 @@ const HeadingTag = headingLevel;
 const stageThemes: Record<
   string,
   {
-    world: string;
     sprite: 'pacman' | 'triforce' | 'warp-pipe' | 'tetromino-t' | 'super-star';
     stripeClass: string;
   }
 > = {
-  '01': { world: 'WORLD 1-1', sprite: 'pacman', stripeClass: 'pak-stripe--gold' },
-  '02': { world: 'WORLD 1-2', sprite: 'triforce', stripeClass: 'pak-stripe--green' },
-  '03': { world: 'WORLD 2-1', sprite: 'warp-pipe', stripeClass: 'pak-stripe--cyan' },
-  '04': { world: 'WORLD 2-2', sprite: 'tetromino-t', stripeClass: 'pak-stripe--red' },
-  '05': { world: 'STAR-1', sprite: 'super-star', stripeClass: 'pak-stripe--orange' },
+  '01': { sprite: 'pacman', stripeClass: 'pak-stripe--gold' },
+  '02': { sprite: 'triforce', stripeClass: 'pak-stripe--green' },
+  '03': { sprite: 'warp-pipe', stripeClass: 'pak-stripe--cyan' },
+  '04': { sprite: 'tetromino-t', stripeClass: 'pak-stripe--red' },
+  '05': { sprite: 'super-star', stripeClass: 'pak-stripe--gold' },
+  '06': { sprite: 'super-star', stripeClass: 'pak-stripe--orange' },
 };
 
 const theme = stageThemes[data.index] ?? {
-  world: `STAGE ${data.index}`,
   sprite: 'cartridge' as const,
   stripeClass: 'pak-stripe--gold',
 };
@@ -41,7 +40,7 @@ const theme = stageThemes[data.index] ?? {
   <div class:list={['pak-header', theme.stripeClass]}>
     <div class="pak-world pixel">
       <RetroSprite name={theme.sprite} size={16} />
-      <span>{theme.world} // STAGE CLEAR ★</span>
+      <span>CASE STUDY {data.index} · {data.domainLabel.toUpperCase()}</span>
     </div>
     <span class="pak-org mono">{data.organization} · {data.period}</span>
   </div>
@@ -68,21 +67,35 @@ const theme = stageThemes[data.index] ?? {
         </a>
       </HeadingTag>
 
-      <p class="pixel" style="font-size: 0.7rem; color: var(--text-muted);">
-        CLASS: {data.role.toUpperCase()}
-      </p>
-
-      <p style="color: var(--text-secondary); font-size: var(--text-base);">
+      <p style="color: var(--text-primary); font-size: var(--text-base); line-height: 1.62;">
         {data.summary}
       </p>
 
-      <ul class="tag-list" aria-label="Technology stack" style="margin-top: var(--space-1);">
-        {data.stack.map((tech) => (
-          <li class="tag">{tech}</li>
-        ))}
+      <ul class="exec-brief-list" aria-label={`Leadership brief for ${data.shortTitle}`}>
+        <li>
+          <strong>The challenge:</strong> {data.executiveProblem}
+        </li>
+        <li>
+          <strong>How we solved it:</strong> {data.executiveHow}
+        </li>
       </ul>
 
-      <div style="margin-top: var(--space-2);">
+      <details class="tech-drawer" data-tech-drawer>
+        <summary>
+          <span>UNDER THE HOOD · ARCHITECTURE &amp; TECH STACK</span>
+          <span class="tech-drawer-chevron" aria-hidden="true">▸</span>
+        </summary>
+        <div class="tech-drawer-body">
+          <p>{data.technicalSummary}</p>
+          <ul class="tag-list" aria-label="Technology stack">
+            {data.stack.map((tech) => (
+              <li class="tag">{tech}</li>
+            ))}
+          </ul>
+        </div>
+      </details>
+
+      <div style="margin-top: var(--space-1);">
         <a
           href={`/projects/${data.slug}`}
           class="btn btn-primary"
@@ -96,8 +109,8 @@ const theme = stageThemes[data.index] ?? {
 
     <div style="display: flex; flex-direction: column; gap: var(--space-3);">
       <div class="pak-tally-head pixel">
-        <span>STAGE SCOREBOARD</span>
-        <span>VERIFIED</span>
+        <span>KEY OUTCOMES</span>
+        <span>PRODUCTION</span>
       </div>
       <div class="metrics-panel" aria-label={`Key metrics for ${data.shortTitle}`}>
         {data.metrics.map((m) => (

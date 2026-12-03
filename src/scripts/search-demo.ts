@@ -114,7 +114,7 @@ export function initSearchDemo(root: HTMLElement): void {
     total.textContent = `${result.total} ${config.hitsLabel} · ${result.scanned} ${config.scannedLabel}`;
 
     if (winnerBadge) {
-      winnerBadge.textContent = `TOP GATE: ${top ? config.tiers[top.tier].toUpperCase() : 'NO MATCH'}`;
+      winnerBadge.textContent = `MATCHED BY: ${top ? config.tiers[top.tier].toUpperCase() : 'NO MATCH'}`;
     }
     if (corridor) {
       corridor.style.setProperty('--pac-pct', `${top ? TIER_PCT[top.tier] : 4}%`);
