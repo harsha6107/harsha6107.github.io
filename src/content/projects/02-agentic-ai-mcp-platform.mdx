@@ -1,5 +1,5 @@
 ---
-title: "Safe Enterprise AI Assistant & Claude / ChatGPT Connector (MCP)"
+title: "Building a Permission-Safe AI Assistant & Claude / ChatGPT Connector (MCP)"
 shortTitle: "Agentic AI & MCP Server"
 slug: "agentic-ai-mcp-platform"
 index: "02"
@@ -8,12 +8,12 @@ period: "03/2025 – Present"
 role: "Senior ML Engineer · Agentic AI & MCP"
 featured: true
 order: 2
-domainLabel: "Enterprise AI Agents & Security"
-headlineMetric: "25/25 Benchmark · 78 Safe AI Tools · Human-Approved Writes"
-summary: "Shipped an in-app AI procurement assistant (42 tools) and an external connector (36 tools) for Claude, ChatGPT, and VS Code—scoring 25/25 on launch evaluations with strict per-customer access controls and mandatory human approval before any change."
-executiveProblem: "Procurement buyers wanted AI to search parts, check orders, compare supplier prices, and update project lists—both inside our app and from Claude, ChatGPT, or VS Code—without risking cross-customer data leaks, hallucinated edits, or stale context bugs."
-executiveHow: "Benchmarked four AI frameworks to pick the most reliable fit, checked workspace permissions on every tool call, required a 5-minute user-approved confirmation token before any write, made the active screen override old chat memory, and reviewed ~100 anonymized conversations per cycle."
-executiveImpact: "Launched to production users and customer beta with a 25/25 benchmark score, 156 automated security and contract tests on the external connector, zero cross-workspace leaks, and automated weekly quality gates on every AI code change."
+domainLabel: "Permission-Safe AI & MCP"
+headlineMetric: "25/25 Benchmark · 78 AI Tools · Human-Approved Writes"
+summary: "Built a 42-tool in-app procurement assistant and a stateless 36-tool OAuth 2.1 connector for Claude, ChatGPT, and VS Code—enforcing workspace permissions, human confirmation on every write, and fixes for real context-override bugs."
+executiveProblem: "Putting an LLM on top of multi-tenant procurement data exposes subtle failure modes fast: older chat memory overriding the project currently open on a buyer's screen, 'my orders' returning workspace-wide POs, uploaded BOM spreadsheets risking prompt injection, or external AI clients acting without workspace checks."
+executiveHow: "Benchmarked four agent frameworks before choosing Azure AI Foundry, checked workspace permissions on every tool call, required a signed 5-minute user-confirmed token before any edit, made the open page outrank chat memory, kept spreadsheets behind a read-only row-search tool, and reviewed ~100 anonymized chats per cycle."
+executiveImpact: "Shipped to production users and customer beta at 25/25 on our golden benchmark, backed the Claude/ChatGPT/VS Code MCP connector with 156 automated tests, closed a cross-workspace access gap, and gated every agent PR on weekly automated evals."
 technicalSummary: "Benchmarked Azure AI Foundry against LangGraph, CrewAI, and AutoGen; built 42 strict function-calling tools with Permit relationship-based access control (ReBAC) and signed 5-minute action tokens for human-in-the-loop writes. Shipped a stateless 36-tool OAuth 2.1 MCP server (156 tests), a TypeScript Chrome/Edge supplier browser agent, read-only CSV/XLSX row search, and a continuous eval pipeline (~100 redacted traces/cycle, failure taxonomy, LLM rubric judge, weekly CI PR gate)."
 problem: "Buyers needed to search catalogs, inspect orders, research supplier pricing, and update projects through an in-app assistant and external AI clients (Claude, ChatGPT, VS Code) without cross-workspace authorization leaks, unconfirmed writes, or conversation-memory bugs."
 constraints:

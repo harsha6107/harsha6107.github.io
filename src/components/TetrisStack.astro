@@ -18,27 +18,27 @@ const pieces: PieceSpec[] = [
     name: '26M-Part Catalog Search & Sync',
     metric: '26M Parts · Zero Drops · -99.5% Filter Work',
     summary:
-      'Eliminated 6 silent data-drop bugs so all 26M parts stay searchable with 15-minute updates, while matching slash-heavy part numbers (~77% of SKUs) even with typos and cutting search filter work from 100K to 500 buckets.',
+      'Tracked down 6 quiet bulk-sync bugs so all 26M parts stay searchable with 15-minute updates, built 4-step matching for slash-heavy part numbers (~77% of SKUs) and typos, and cut per-search filter buckets from 100K to 500.',
     tags: ['Elasticsearch', 'C# / .NET', 'PostgreSQL', 'Search Relevance'],
     href: '/projects/catalog-search-26m',
   },
   {
     id: 'T',
     code: 'T',
-    name: '78-Tool Safe AI Assistant & MCP Server',
+    name: '78-Tool Permission-Safe AI & MCP Server',
     metric: '25/25 Benchmark · 42 App + 36 MCP Tools',
     summary:
-      'Shipped a 42-tool in-app assistant on Azure AI Foundry and a 36-tool OAuth 2.1 MCP server (156 tests) for Claude, ChatGPT, and VS Code—enforcing workspace access checks, active-screen priority, and 5-minute approval tokens on edits.',
+      'Built a 42-tool in-app assistant on Azure AI Foundry and a stateless 36-tool OAuth 2.1 MCP server (156 tests) for Claude, ChatGPT, and VS Code—enforcing workspace access checks, open-screen priority, and 5-minute write confirmations.',
     tags: ['Azure AI Foundry', 'MCP (OAuth 2.1)', 'Access Control (ReBAC)', 'AI Evals'],
     href: '/projects/agentic-ai-mcp-platform',
   },
   {
     id: 'L',
     code: 'L',
-    name: 'Agent Harness & 9-Department AI Enablement',
+    name: 'Shared Agent Harness & 9-Department Enablement',
     metric: '0→96% AI Commits · -60% Context · 9 Functions',
     summary:
-      'Authored the team’s shared agent harness (14 subagents, 14 skills, 13 commands, hooks & validator) and audited 263 PR incidents to cut session context 60%—then led 15 enablement sessions across 9 departments and took Claude 101 company-wide.',
+      'Authored our repo’s shared agent harness (14 subagents, 14 skills, 13 commands, hooks & validator) and audited 263 PR incidents to strip 60% of noisy startup context—then ran 15 sessions across 9 departments alongside a Claude 101 rollout.',
     tags: ['Claude Code Harness', 'AGENTS.md', 'Org Enablement', 'Workflow Automation'],
     href: '/projects/ai-adoption-agent-harness',
   },
@@ -48,7 +48,7 @@ const pieces: PieceSpec[] = [
     name: 'Live Snowflake CDC & 95% Cost Cut',
     metric: '-95% Cloud Spend · 510 Tables Synced',
     summary:
-      'Streamed 510 live SQL Server tables (436 + 74) across two Snowflake warehouses—replacing 24/7 row-by-row updates with scheduled hourly batch merges (-95% spend), ending multi-day outage gaps, and launching Siemens’s 2.1M-row feed.',
+      'Streamed 510 live SQL Server tables (436 + 74) across two Snowflake warehouses—replacing 24/7 per-row merges with scheduled ~1-hour batch runs (-95% spend), ending multi-day restart blind spots, and taking Siemens live safely.',
     tags: ['Debezium', 'Apache Kafka', 'Snowflake', 'Kubernetes (AKS)'],
     href: '/projects/cdc-snowflake-pipeline',
   },
@@ -58,7 +58,7 @@ const pieces: PieceSpec[] = [
     name: '35K Technical Manuals in AI Search (RAG)',
     metric: '~35K PDFs · ~98% Indexed · -93% Duplicates',
     summary:
-      'Collapsed ~400K duplicate database links down to ~29K unique files to make 28 GB of product specs and install guides answerable by AI, alongside an internal company search engine across docs, tickets, and notes.',
+      'Collapsed ~400K duplicate database links down to ~29K unique files before migrating 28 GB of product specs and install guides into Azure AI Search, alongside a ~$15–30/mo internal knowledge search layer across company docs and tickets.',
     tags: ['Azure AI Search', 'Snowflake Cortex', 'Azure Blob', 'Document AI'],
     href: '/projects/industrial-rag-etim-classification',
   },
@@ -68,18 +68,18 @@ const pieces: PieceSpec[] = [
     name: '21 ms Part Categorization & Speech AI',
     metric: '21 ms Classify · +30% Accented Speech',
     summary:
-      'Directed a Carnegie Mellon team shipping ~92% accurate part categorization across 382 industry classes in 21 ms (with human review for uncertain cases), and improved accented speech recognition +30% across 1M voice samples.',
+      'Guided a Carnegie Mellon team delivering ~92% accurate part categorization across 382 ETIM classes in 21 ms (routing uncertain predictions to human review), and improved accented speech recognition +30% across 1M voice samples.',
     tags: ['OCR & Classification', 'OpenAI Whisper', 'MLflow', 'Python'],
     href: '/projects/industrial-rag-etim-classification',
   },
   {
     id: 'O',
     code: 'O',
-    name: 'High-Velocity Scope (39 Projects) & Platform Services',
-    metric: '39 Projects Led · #1 of 17 Committers · ~$40/mo Engine',
+    name: 'Cross-System Scope (39 Projects) & Platform Services',
+    metric: '39 Projects Led · 8 Concurrent · ~$40/mo Engine',
     summary:
-      'Led 39 Linear projects (8 active concurrently at peak; 22.3% of main-repo commits, up to 18 PRs merged/week), built a ~$40/mo workflow engine that avoided a ~$50K/yr license, and scaled Adrich IoT 250x (20K → 5M chips).',
-    tags: ['Project Leadership', '.NET Microservices', 'Azure Service Bus', '250x IoT Scale'],
+      'Led 39 projects across 5 system areas (up to 8 active at once, coordinating ~30 people across 8 external orgs), built a ~$40/mo in-house workflow engine instead of a ~$50K/yr license, and scaled Adrich IoT from 20K to 5M chips.',
+    tags: ['Project Ownership', '.NET Microservices', 'Azure Service Bus', '250x IoT Scale'],
     href: '/projects/ai-adoption-agent-harness',
   },
 ];
@@ -108,7 +108,7 @@ const initialPiece = pieces[0]!;
           End-to-End ML &amp; Systems Stack
         </h2>
         <p style="margin-top: var(--space-2);">
-          Great AI products rely on clean data pipelines, permissions, and backend reliability underneath. Click any block to see what I delivered in each area—or drop the top bar to complete the stack.
+          Reliable AI features depend on unglamorous work underneath: clean data syncs, real permission checks, and predictable cloud costs. Select any block to inspect that layer—or drop the top bar to complete the stack.
         </p>
       </div>
 

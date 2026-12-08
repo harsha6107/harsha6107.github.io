@@ -13,14 +13,14 @@ const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 5);
 const posts = await getSortedWriting();
 
 const mysteryFacts = [
-  'SECRET #1: Built an in-house workflow engine for ~$40/mo—avoiding a ~$50K/yr third-party n8n license and a 2026 security vulnerability.',
-  'SECRET #2: Audited 3 months of PRs (263 preventable incidents) to overhaul our agent harness—cutting session context 60% (~15k → ~6k tokens).',
-  'SECRET #3: Led 39 Linear projects (8 active at once at peak) as #1 of 17 committers (22.3% of main-repo commits, up to 18 PRs merged/week).',
-  'SECRET #4: Ran 15 AI enablement sessions across 9 departments (7-day kickoff-to-launch) and took the free Claude 101 course company-wide.',
-  'SECRET #5: Fixed 6 silent data-drop bugs across 26M parts and cut per-search filter work by 99.5% (100,000 → 500 buckets).',
-  'SECRET #6: Connected Peregrin safely to Claude, ChatGPT & VS Code via a 36-tool OAuth 2.1 MCP server backed by 156 automated tests.',
-  'SECRET #7: Streamed 510 live database tables (436 + 74) into 2 Snowflake warehouses while cutting cloud compute spend by ~95%.',
-  'SECRET #8: Led a Carnegie Mellon team scaling Adrich’s smart-packaging IoT platform 250x (20K → 5M chips) while cutting assembly costs 60%.',
+  'SECRET #1: Rather than buying a ~$50K/yr n8n license, we built a ~$40/mo transactional-outbox workflow engine in .NET—which also sidestepped a 2026 RCE.',
+  'SECRET #2: Auditing 263 past PR incidents let us delete a 1,838-line legacy rules file from our agent harness—cutting startup context 60% (~15k → ~6k tokens).',
+  'SECRET #3: Across 15 AI sessions in 9 departments, the real blocker was never interest—it was confidence, fixed by building workflows live in each team’s tools.',
+  'SECRET #4: Before tuning search ranking on 26M parts, we first had to fix 6 quiet bulk-sync bugs (including one job sending 70K+ SKUs in a single call).',
+  'SECRET #5: After chat memory caused a prod bug adding items to the wrong project, we made the buyer’s currently open screen always outrank older chat history.',
+  'SECRET #6: Moving 510 live tables from 24/7 per-row merges to scheduled ~1-hour batch runs let our Snowflake warehouses sleep—cutting ingestion spend ~95%.',
+  'SECRET #7: Collapsing ~400K duplicate database links down to ~29K unique PDFs cut over 90% of wasted migration work before indexing ~35K manuals for AI search.',
+  'SECRET #8: Leading 39 projects across 5 system areas meant working directly with ~30 people across 8 outside customer, partner, vendor, and CMU ML teams.',
 ];
 
 const scoreMeta: {
@@ -28,17 +28,17 @@ const scoreMeta: {
   sprite: 'pacman' | 'triforce' | 'warp-pipe' | 'tetromino-t' | 'super-star';
 }[] = [
   { tag: 'SEARCH & RETRIEVAL', sprite: 'pacman' },
-  { tag: 'ENTERPRISE AI & MCP', sprite: 'triforce' },
+  { tag: 'PERMISSION-SAFE AI', sprite: 'triforce' },
   { tag: 'CLOUD DATA & COST', sprite: 'warp-pipe' },
   { tag: 'DOCUMENT AI & ML', sprite: 'tetromino-t' },
   { tag: 'AI ADOPTION & SCOPE', sprite: 'super-star' },
 ];
 
 const triforceNames = [
-  'DATA QUALITY FIRST',
-  'SAFE & APPROVED AI',
-  'CONFIDENCE DRIVES ADOPTION',
-  'MEASURED BUSINESS IMPACT',
+  'CLEAN DATA PATHS FIRST',
+  'PERMISSIONS & HUMAN APPROVAL',
+  'CONFIDENCE OVER MANDATES',
+  'MEASURED IN REAL OUTCOMES',
 ];
 ---
 
@@ -91,9 +91,9 @@ const triforceNames = [
         </div>
 
         <!-- Right Column: At-a-Glance Impact Card + Interactive [?] Fact Block -->
-        <aside class="p1-card cartridge-card" aria-label="Executive impact summary card">
+        <aside class="p1-card cartridge-card" aria-label="At-a-glance scope and production summary">
           <div class="p1-topbar pixel">
-            <span>AT A GLANCE · SCOPE &amp; IMPACT</span>
+            <span>AT A GLANCE · CURRENT SCOPE</span>
             <div class="p1-hearts" role="img" aria-label="5 core pillars">
               <RetroSprite name="heart" size={14} />
               <RetroSprite name="heart" size={14} />
@@ -116,7 +116,7 @@ const triforceNames = [
               </p>
             </div>
 
-            <div class="p1-coins pixel" title="Quick wins revealed from the [?] Block">
+            <div class="p1-coins pixel" title="Production lessons revealed from the [?] Block">
               <RetroSprite name="coin" size={16} />
               <span>×<span data-coin-counter>00</span></span>
             </div>
@@ -125,11 +125,11 @@ const triforceNames = [
           <ul class="p1-loadout" aria-label="Key production systems and leadership scope">
             <li>
               <RetroSprite name="super-star" size={15} />
-              <span><strong>AI Adoption &amp; Harness:</strong> 0→96% AI commits · 9 depts enabled</span>
+              <span><strong>AI Adoption &amp; Harness:</strong> 0→96% team AI commits · 9 depts enabled</span>
             </li>
             <li>
               <RetroSprite name="coin" size={15} />
-              <span><strong>Execution Velocity:</strong> 39 projects led (8 at once) · #1 of 17 committers</span>
+              <span><strong>Cross-System Scope:</strong> 39 projects led (up to 8 at once) · 5 areas</span>
             </li>
             <li>
               <RetroSprite name="pacman" size={15} />
@@ -137,7 +137,7 @@ const triforceNames = [
             </li>
             <li>
               <RetroSprite name="triforce" size={15} />
-              <span><strong>Safe AI Agents:</strong> 78 tools across app, Claude, ChatGPT &amp; VS Code</span>
+              <span><strong>Permission-Safe AI:</strong> 78 tools across app, Claude, ChatGPT &amp; VS Code</span>
             </li>
             <li>
               <RetroSprite name="warp-pipe" size={15} />
@@ -151,13 +151,13 @@ const triforceNames = [
               class="mystery-trigger"
               data-mystery-block
               data-facts={JSON.stringify(mysteryFacts)}
-              aria-label="Fact [?]: Click to reveal a quick production win"
+              aria-label="Fact [?]: Click to reveal a behind-the-scenes engineering note"
             >
               <RetroSprite name="question-block" size={28} />
               <span class="pixel">FACT [?]</span>
             </button>
             <p class="mystery-readout mono" data-mystery-fact aria-live="polite">
-              Click the [?] Block for a quick behind-the-scenes engineering &amp; cost win.
+              Click the [?] Block for a concrete behind-the-scenes lesson from production.
             </p>
           </div>
         </aside>

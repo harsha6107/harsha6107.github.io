@@ -9,11 +9,11 @@ role: "Senior ML Engineer"
 featured: true
 order: 3
 domainLabel: "Cloud Data Platforms & Cost"
-headlineMetric: "-95% Cloud Spend · 510 Tables Synced · Zero-Leak Siemens Feed"
-summary: "Re-architected live database replication across 510 production tables (436 + 74) into two Snowflake data warehouses—cutting cloud compute costs by ~95%, ending multi-day outage gaps, and launching a secure 2.1M-row data feed for Siemens."
-executiveProblem: "Updating Snowflake one row at a time kept cloud warehouses running 24/7 (~48 credits/day), server restarts silently stalled data syncs for days, and onboarding Siemens required sharing 74 live tables (~2.1M rows) with zero risk of exposing internal pricing."
-executiveHow: "Buffered live database change streams in Kafka and merged 500K+ rows in scheduled ~1-hour batches so warehouses automatically sleep in between—backed by self-healing connectors, 15-minute lag alerts, and strict read-only partner views with pricing removed."
-executiveImpact: "Cut Snowflake ingestion spend by ~95%, eliminated multi-day data blind spots across 2 Snowflake instances, took Siemens live with verified zero pricing exposure, and added dynamic data masking across 18 sensitive SQL Server tables."
+headlineMetric: "-95% Cloud Spend · 510 CDC Tables · Zero-Leak Siemens Feed"
+summary: "Rebuilt live database replication across 510 SQL Server tables (436 + 74) fanning into two Snowflake warehouses—cutting ingestion compute costs by ~95%, ending multi-day restart blind spots, and taking Siemens live on a 2.1M-row partner feed."
+executiveProblem: "Merging database changes into Snowflake one row at a time kept our cloud warehouses awake 24/7 (~48 credits/day), routine AKS or SQL Server restarts left Debezium connectors quietly wedged for days, and onboarding Siemens meant sharing 74 live tables (~2.1M rows) with zero chance of exposing internal pricing."
+executiveHow: "Buffered change streams in Kafka and merged 500K+ rows in scheduled ~1-hour batch drains so warehouses auto-suspend in between—paired with connector auto-restarts, fail-closed deploys, a 15-minute lag watchdog, and a negative-tested read-only partner role with pricing columns withheld."
+executiveImpact: "Cut Snowflake ingestion spend by ~95%, ended multi-day sync gaps across all three consumer pipelines, launched Siemens's 74-table live feed with verified zero pricing exposure, and added dynamic data masking across 18 sensitive SQL Server tables."
 technicalSummary: "Led the Debezium + Strimzi Kafka CDC platform on AKS (Terraform, Helm, GitHub Actions) fanning 436 SQL Server tables to 2 Snowflake instances via 2 consumers plus 74 tables from a second DB into 1 of the 2 Snowflakes via a 3rd consumer (cut over 04/2026). Replaced ~48-credit/day per-record MERGEs with batched MERGEs (500K+ rows/run in ~1 hour) + warehouse auto-suspend (-95% spend), added auto-restart and a 15-min lag/DLQ watchdog, and negative-tested the Siemens read-only share."
 problem: "Per-record Snowflake MERGEs burned ~48 credits/day of always-on compute across 436 SQL Server tables fanning out into 2 Snowflake instances, AKS and SQL Server restarts caused multi-day CDC sync gaps, and a second database's 74 tables (~2.1M rows) needed a separate consumer into one of the 2 Snowflakes plus a zero-pricing-leak CDC feed for Siemens."
 constraints:
