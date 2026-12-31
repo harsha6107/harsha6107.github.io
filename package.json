@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.5",
     "@fontsource-variable/atkinson-hyperlegible-mono": "^6.0.0",
     "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
