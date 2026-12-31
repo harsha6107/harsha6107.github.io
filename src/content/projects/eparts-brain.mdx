@@ -1,0 +1,36 @@
+---
+title: "eParts Brain, one search for company knowledge"
+summary: "A search layer that lets people and AI agents find past decisions across meeting notes, tickets, code and documents, without seeing more than they should."
+role: "Architect"
+period: "2026"
+status: "Tested and running"
+order: 7
+figure: brain
+stack: ["Snowflake", "Cortex Search", "Model Context Protocol", "Granola", "Linear", "GitHub", "Confluence"]
+---
+
+eParts Brain is tested and running.
+
+## The problem
+
+The reason behind a decision is usually written down somewhere. It might be in meeting notes, a ticket, a pull request or a wiki page. Finding it means knowing which tool to open, and an AI agent has the same problem.
+
+## How it works
+
+**One place to search.** Content from Granola, Linear, GitHub and Confluence is copied into Snowflake, where it can be searched together.
+
+**Only copy what changed.** Each document gets a fingerprint. If the fingerprint matches the last run, the document is skipped, which keeps each run small and cheap.
+
+**Scan before storing.** Passwords and keys end up in tickets and notes. Every document is scanned for secrets on the way in, before anything can search it.
+
+**Search by meaning and by exact words.** Snowflake's Cortex Search combines both. A question can be phrased loosely, while a ticket number still has to match exactly.
+
+**Access by role.** What you can find depends on who you are. The rule applies in the search layer, so an agent asking on your behalf gets the same limits.
+
+**One door for agents.** Claude and other AI tools connect through a managed MCP server instead of a separate integration for each source.
+
+**Measure the search itself.** The design includes a weekly check: for a set of known questions, does the right document appear in the top five results?
+
+## Why build it this way
+
+We already ran Snowflake, so the design adds no new database to look after. Using a managed search service and a managed MCP server leaves the parts that are specific to us: what goes in, what stays out, and who can see it.

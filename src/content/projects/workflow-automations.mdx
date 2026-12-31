@@ -1,0 +1,42 @@
+---
+title: "Workflow automation builder"
+summary: "A visual builder that lets workspace admins automate procurement steps, such as asking a manager to approve a large order."
+role: "Lead and author"
+period: "November 2026 to present"
+status: "Ready for release"
+order: 8
+figure: automation
+stack: ["C# / .NET", "PostgreSQL", "Vue 3 / Nuxt 4", "Vue Flow", "Auth0"]
+---
+
+The builder is ready for release. Customers do not have it yet.
+
+## The problem
+
+Every customer has its own rules for approvals, reminders and updates. Building each one into the product does not scale.
+
+## The concept
+
+Give admins a small set of blocks and let them write the rule themselves. An automation starts with something that happened, checks a condition, and then acts, asks a person, or waits.
+
+The hard part is the waiting. A manager may take three days to answer, and the server will restart in that time. So each run saves its place after every step and picks up from there.
+
+## What I built
+
+- **A drag-and-drop canvas** with triggers, conditions, waits, approvals and loops, plus starter templates.
+- **An engine that survives restarts.** A run can wait days for a person or an event and then continue.
+- **Reliable triggers.** Product events are recorded in the same transaction as the change that caused them, so an automation can't miss one or react to something that never happened.
+- **Clear permissions.** An automation runs with the rights of the person who published it, and pauses if they lose them.
+- **Limits by design.** Caps on loops, runs per hour and webhook calls.
+
+## Where AI fits
+
+Describe what you want, and the assistant can draft the flow on the canvas. Only a person can turn it on. Once it is running it follows the steps exactly, so the same order always gets the same treatment.
+
+## Where it stands
+
+Core templates run end to end, including a live run triggered by a supplier rejecting an order. The next step is releasing it to customers.
+
+## What I learned
+
+Unit tests passed while the real editor was broken. Opening it in a browser showed a blank canvas, missing connections and a publish error. I now check every interface change in a real browser.

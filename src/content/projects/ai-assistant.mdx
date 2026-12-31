@@ -1,0 +1,40 @@
+---
+title: "AI assistant for procurement"
+summary: "An assistant that finds parts, answers questions about projects and orders, reads product documents, and makes changes only after the user approves them."
+role: "Lead and main author"
+period: "November 2025 to present"
+status: "Live for selected customers"
+order: 1
+figure: approval
+stack: ["C# / .NET", "Azure AI Foundry", "OpenAI SDK", "PostgreSQL", "SignalR", "Vue 3 / Nuxt 4", "LaunchDarkly"]
+---
+
+## The problem
+
+Buyers move between a large catalog, projects, requisitions and purchase orders. A chat assistant can shorten that work, but only if it respects each user's permissions and never changes an order by accident.
+
+## What I built
+
+- **First version, November 2025.** Product search and add-to-project from chat, with rate limits and awareness of the page the user has open. An agent that reads product manuals followed in December.
+- **Broader coverage, May 2026.** Around 20 more tools across projects, requisitions and orders. After the October overhaul the assistant had more than 40.
+- **Confirmed writes, October 2026.** Every change is shown as a preview first. Confirming it uses a signed token that expires after five minutes and works once.
+- **Durable state.** Conversations, quotas and pending actions moved to PostgreSQL, so the assistant works across several server instances.
+- **An evaluation set.** Real requests paired with the tool calls they should produce. The launch model passed every case, and the set has since roughly doubled.
+- **Answer feedback.** Thumbs up or down with a reason, stored for review.
+- **Questions about files.** Users can attach a CSV or Excel file and compare it with a project. This is released but not yet switched on for customers.
+
+## Decisions
+
+**Removing a feature.** The chat could import a bill of materials, but it guessed the target project from the conversation and could pick the wrong one. I removed it and pointed users to the upload wizard, which asks.
+
+**The open page beats memory.** When a user said "this project", the assistant sometimes used an earlier one. A rule in the prompt still failed about 1 run in 10, and rewording it made things worse. What worked was a short note after the user's message that names the open project by its id.
+
+**"My orders" means mine.** I moved that rule out of the prompt and into the order query itself.
+
+## Result
+
+The current version has been in production since October 2026, switched on per customer. The first customer feedback, in November 2026, was positive. I wrote most of the backend.
+
+## What I would do differently
+
+Build the evaluation set before adding tools. Each new tool changed how the model chose between the others, and I could only see that once the set existed.

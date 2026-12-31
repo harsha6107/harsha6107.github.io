@@ -1,0 +1,53 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getSortedWriting } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const posts = await getSortedWriting();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'writing'>;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.summary}
+  ogImage={`/og/writing/${post.id}.png`}
+  articleDate={data.pubDate}
+>
+  <article class="wrap">
+    <header class="page-head">
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+      <p class="soft date">
+        <time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time>{data.updatedDate && (
+          <>, corrected <time datetime={data.updatedDate.toISOString()}>{formatDate(data.updatedDate)}</time></>
+        )}
+      </p>
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="back"><a href="/writing">All writing</a></p>
+  </article>
+</BaseLayout>
+
+<style>
+  h1 {
+    max-width: 20ch;
+  }
+
+  .page-head .date {
+    font-size: 1em;
+  }
+
+  .back {
+    margin-block: clamp(3rem, 6vw, 5rem) var(--section);
+  }
+</style>

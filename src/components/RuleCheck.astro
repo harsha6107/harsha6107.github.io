@@ -1,0 +1,103 @@
+---
+const roles = ['Viewer', 'Editor', 'Admin'];
+const tools = [
+  { tool: 'search_catalog', endpoint: 'GET /catalog/search', role: 'Viewer' },
+  { tool: 'add_project_item', endpoint: 'POST /projects/{id}/items', role: 'Editor' },
+  { tool: 'approve_requisition', endpoint: 'POST /requisitions/{id}/approve', role: 'Admin' },
+];
+---
+
+<figure data-rules>
+  <div class="panel">
+    <p class="state" data-state role="status">Service started. All three tools agree with the API.</p>
+    <ul class="tools">
+      {tools.map((t) => (
+        <li data-tool data-rule={t.role}>
+          <div><code>{t.tool}</code><span class="soft">{t.endpoint} needs {t.role}</span></div>
+          <label>
+            <span>Tool asks for</span>
+            <select data-select aria-label={`Access rule for ${t.tool}`}>
+              {roles.map((r) => <option selected={r === t.role}>{r}</option>)}
+            </select>
+          </label>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <figcaption class="figure-note">
+    Change a tool's access rule so it disagrees with the API. Tool and endpoint names are examples.
+  </figcaption>
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-rules]')) {
+    const state = root.querySelector<HTMLElement>('[data-state]')!;
+    const tools = [...root.querySelectorAll<HTMLElement>('[data-tool]')];
+    root.addEventListener('change', () => {
+      const wrong = tools.filter((tool) => {
+        const off = tool.querySelector<HTMLSelectElement>('select')!.value !== tool.dataset.rule;
+        tool.toggleAttribute('data-off', off);
+        return off;
+      });
+      const names = wrong.map((tool) => tool.querySelector('code')!.textContent).join(' and ');
+      state.textContent = wrong.length
+        ? `Service refused to start. ${names} ${wrong.length > 1 ? 'do' : 'does'} not match the API.`
+        : 'Service started. All three tools agree with the API.';
+    });
+  }
+</script>
+
+<style>
+  .state {
+    min-height: 2.8em;
+    font-size: 1.2em;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .tools {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-block: 0.875rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  code {
+    display: block;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+
+  li[data-off] code {
+    width: fit-content;
+    background: var(--ink);
+    color: var(--panel);
+    box-shadow: 0 0 0 0.25rem var(--ink);
+  }
+
+  li .soft {
+    font-size: 0.9em;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  select {
+    min-height: 2.75rem;
+    padding: 0.25rem 0.75rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--round);
+    background: var(--ground);
+  }
+</style>

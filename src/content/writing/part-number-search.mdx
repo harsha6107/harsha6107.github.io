@@ -1,0 +1,47 @@
+---
+title: "Why the right part number finds nothing"
+pubDate: 2026-11-14
+updatedDate: 2026-12-30
+summary: "About three quarters of the part numbers in our catalog contain a slash. Here is why that broke search, and what fixed it."
+---
+
+A buyer who needs a sealed ball bearing might type `6204-2RS/C3`, `6204 2RS C3` or `62042rsc3`. All three mean the same part. A text search engine doesn't know that.
+
+About three quarters of the part numbers in the catalog I work on contain a slash. Many others contain dots, brackets or quotes. Our search ignored dashes, underscores and spaces, and nothing else. If you left out the slash, the part you wanted could stay hidden.
+
+## Ignore all of it
+
+The fix was to stop keeping a list of punctuation to ignore. Part-number matching now drops every character that isn't a letter or a digit, both in the index and in the query. In Elasticsearch terms:
+
+```json
+{
+  "char_filter": {
+    "strip_punctuation": {
+      "type": "pattern_replace",
+      "pattern": "[^a-zA-Z0-9]",
+      "replacement": ""
+    }
+  },
+  "analyzer": {
+    "part_number": {
+      "tokenizer": "keyword",
+      "char_filter": ["strip_punctuation"],
+      "filter": ["lowercase"]
+    }
+  }
+}
+```
+
+That is a simplified version, not our production mapping. It sits inside a tiered query that a colleague wrote first, which prefers an exact match over a loose one.
+
+## Then check that the part is there
+
+Good matching can't find a product that never reached the index. Our large syncs were dropping some. Some batches were too big for Elasticsearch, and some lookups were too long for SQL Server.
+
+Each bulk write is now limited by both document count and total size, whichever comes first, with a few parallel writers and retries that back off. You need both limits, because product documents vary a lot in size.
+
+## What I'd do sooner
+
+Compare the number of products in the source with the number in the index after every sync. Nothing failed loudly when products went missing. A count would have told us much earlier.
+
+There is a small version of the matcher to play with in the [case study](/projects/catalog-search).

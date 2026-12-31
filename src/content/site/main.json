@@ -1,0 +1,451 @@
+{
+  "name": "Harsha Tummala",
+  "fullName": "Harsha Reddy Tummala",
+  "role": "Senior ML Engineer",
+  "description": "Harsha Tummala is a Senior ML Engineer who builds search, AI tools and data pipelines for industrial parts.",
+  "email": "harsha6107@gmail.com",
+  "phone": "+1 412-586-8800",
+  "links": {
+    "github": "https://github.com/harsha6107",
+    "linkedin": "https://linkedin.com/in/harsha-tummala",
+    "website": "https://harsha6107.github.io",
+    "resumePdf": "/resume/Harsha_Tummala.pdf",
+    "source": "https://github.com/harsha6107/harsha6107.github.io"
+  },
+  "nav": [
+    {
+      "label": "Work",
+      "href": "/projects"
+    },
+    {
+      "label": "Writing",
+      "href": "/writing"
+    },
+    {
+      "label": "Open source",
+      "href": "/open-source"
+    },
+    {
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "label": "Résumé",
+      "href": "/resume"
+    }
+  ],
+  "parts": [
+    {
+      "sku": "6204-2RS/C3",
+      "name": "Deep groove ball bearing, 20×47×14 mm, sealed, C3",
+      "pop": 98
+    },
+    {
+      "sku": "6204-2RS",
+      "name": "Deep groove ball bearing, 20×47×14 mm, sealed",
+      "pop": 91
+    },
+    {
+      "sku": "6204-ZZ",
+      "name": "Deep groove ball bearing, 20×47×14 mm, shielded",
+      "pop": 80
+    },
+    {
+      "sku": "6204-ZZ/C3",
+      "name": "Deep groove ball bearing, 20×47×14 mm, shielded, C3",
+      "pop": 74
+    },
+    {
+      "sku": "62042RS-NR",
+      "name": "Deep groove ball bearing, sealed, snap ring",
+      "pop": 22
+    },
+    {
+      "sku": "6205-2RS/C3",
+      "name": "Deep groove ball bearing, 25×52×15 mm, sealed, C3",
+      "pop": 88
+    },
+    {
+      "sku": "6203-2RS/C3",
+      "name": "Deep groove ball bearing, 17×40×12 mm, sealed, C3",
+      "pop": 69
+    },
+    {
+      "sku": "6304-2RS/C3",
+      "name": "Deep groove ball bearing, 20×52×15 mm, sealed, C3",
+      "pop": 57
+    },
+    {
+      "sku": "22213-E1/C3",
+      "name": "Spherical roller bearing, 65 mm bore, C3",
+      "pop": 47
+    },
+    {
+      "sku": "NJ-206/E",
+      "name": "Cylindrical roller bearing, 30 mm bore",
+      "pop": 40
+    },
+    {
+      "sku": "UCP205-16",
+      "name": "Pillow block bearing, 1 in bore",
+      "pop": 70
+    },
+    {
+      "sku": "LC1D09/BD",
+      "name": "Contactor, 9 A, 24 V DC coil",
+      "pop": 85
+    },
+    {
+      "sku": "LC1D12/BD",
+      "name": "Contactor, 12 A, 24 V DC coil",
+      "pop": 77
+    },
+    {
+      "sku": "LC1D18/P7",
+      "name": "Contactor, 18 A, 230 V AC coil",
+      "pop": 63
+    },
+    {
+      "sku": "M8X1.25X30/A2",
+      "name": "Hex bolt, M8×1.25×30, stainless A2",
+      "pop": 72
+    },
+    {
+      "sku": "M8X1.25X25/A2",
+      "name": "Hex bolt, M8×1.25×25, stainless A2",
+      "pop": 66
+    },
+    {
+      "sku": "M10X1.5X40/8.8",
+      "name": "Hex bolt, M10×1.5×40, grade 8.8",
+      "pop": 58
+    },
+    {
+      "sku": "1/2-13X2/GR5",
+      "name": "Hex cap screw, 1/2-13 × 2 in, grade 5",
+      "pop": 61
+    },
+    {
+      "sku": "3/8-16X1/GR8",
+      "name": "Hex cap screw, 3/8-16 × 1 in, grade 8",
+      "pop": 54
+    },
+    {
+      "sku": "B-48/V",
+      "name": "Classical V-belt, B section, 48 in",
+      "pop": 45
+    },
+    {
+      "sku": "2-214/V75",
+      "name": "O-ring, size 2-214, Viton 75A",
+      "pop": 50
+    },
+    {
+      "sku": "PT-1/4/NPT",
+      "name": "Pipe tee, 1/4 in NPT, brass",
+      "pop": 39
+    },
+    {
+      "sku": "EL90-1/2/SS",
+      "name": "90° elbow, 1/2 in, stainless",
+      "pop": 33
+    },
+    {
+      "sku": "HF-1/4/NPTF",
+      "name": "Hydraulic fitting, 1/4 in NPT female",
+      "pop": 28
+    }
+  ],
+  "commitShare": [
+    {
+      "month": "Feb",
+      "at": 0,
+      "share": 0,
+      "label": "0%"
+    },
+    {
+      "month": "Jun",
+      "at": 4,
+      "share": 20,
+      "label": "20%"
+    },
+    {
+      "month": "Sep",
+      "at": 7,
+      "share": 70,
+      "label": "70%"
+    },
+    {
+      "month": "Nov",
+      "at": 9,
+      "share": 90,
+      "label": "90%"
+    },
+    {
+      "month": "Dec",
+      "at": 10,
+      "share": 95,
+      "label": "95%+"
+    }
+  ],
+  "skills": [
+    {
+      "area": "AI assistants and tools",
+      "items": "Function calling, human-confirmed writes, permission checks, evaluation sets, MCP, OAuth, Azure AI Foundry"
+    },
+    {
+      "area": "AI adoption",
+      "items": "Company AI framework, hands-on training, coding-agent harnesses, Claude Code, shared skills"
+    },
+    {
+      "area": "Search and catalog data",
+      "items": "Elasticsearch, part-number matching, large bulk syncs, Azure AI Search"
+    },
+    {
+      "area": "Data pipelines",
+      "items": "SQL Server change data capture, Debezium, Kafka on Kubernetes, Snowflake, Terraform, Helm"
+    },
+    {
+      "area": "Product engineering",
+      "items": ".NET 10, Vue 3 / Nuxt 4, PostgreSQL, SignalR, Azure Container Apps, Functions and Service Bus, Bicep"
+    },
+    {
+      "area": "Languages",
+      "items": "Python, TypeScript, C#, SQL, Java, C++"
+    }
+  ],
+  "experience": [
+    {
+      "company": "eParts Services",
+      "role": "Senior ML Engineer",
+      "period": "March 2025 to present",
+      "location": "United States",
+      "about": "AI features, search and data pipelines for Peregrin, a multi-tenant procurement platform for industrial parts distributors.",
+      "points": [
+        "Built the AI assistant in the procurement platform, with more than 40 tools, per-user permission checks and user-confirmed writes. Live for selected customers.",
+        "Created the assistant's evaluation set, which the launch model passed in full and which has since roughly doubled.",
+        "Designed and built an MCP server of more than 30 tools with OAuth sign-in, single-use write approvals and more than 150 tests, designed to connect Claude, ChatGPT and VS Code to the platform. Running in staging.",
+        "Made syncing reliable for a catalog of more than 20 million parts by limiting batch size, chunking lookups and adding retries.",
+        "Made part-number search ignore punctuation, in a catalog where about three quarters of part numbers contain a slash.",
+        "Led change data capture from SQL Server to two Snowflake accounts, covering more than 400 tables, with self-restarting connectors and lag alerts.",
+        "Launched a live Snowflake feed for an enterprise partner: about 70 tables and 2 million rows, matched exactly to the source at go-live.",
+        "Led the company AI framework: recommended courses such as Claude 101 and ran hands-on sessions with business and technical teams so people use AI in an informed way.",
+        "Built the shared coding-agent harness, then rewrote it after auditing more than 250 past incidents, with a CI check that keeps it accurate and small.",
+        "Designed eParts Brain, now running: a permission-aware search layer over meeting notes, tickets, code and documents for people and AI agents.",
+        "Built a visual workflow automation builder with approvals and runs that survive restarts. Ready for release.",
+        "Audited two months of merged work for problems between features and fixed more than 15 tracked bugs.",
+        "Led more than 35 projects, more than 20 of them completed, including a year-long Carnegie Mellon student project on part classification."
+      ]
+    },
+    {
+      "company": "BlackRock",
+      "role": "Software Engineer II",
+      "period": "July 2022 to June 2023",
+      "location": "Gurgaon, India",
+      "about": "Aladdin Product Group",
+      "points": [
+        "Cut manual monitoring work by about 30% for four teams by building a Flask application that tracks Hadoop processes.",
+        "Reduced information retrieval time by 25% by consolidating four high-traffic database servers behind modular APIs."
+      ]
+    },
+    {
+      "company": "BlackRock",
+      "role": "Full Stack Developer",
+      "period": "June 2020 to June 2022",
+      "location": "Gurgaon, India",
+      "about": "Aladdin Product Group",
+      "points": [
+        "Reduced data redundancy by about 40% with a unified Apache Cassandra model for investment data from more than 100 sources.",
+        "Improved the speed and accuracy of trade-data processing by 30%, and designed fail-safes that kept the eFront migration free of data loss."
+      ]
+    },
+    {
+      "company": "BlackRock",
+      "role": "Intern",
+      "period": "January to June 2020",
+      "location": "Gurgaon, India",
+      "about": "Aladdin Wealth Tech",
+      "points": [
+        "Reduced Hadoop production downtime by 20% with a pipeline-monitoring app, and helped modernize a data platform of about 500 TB."
+      ]
+    },
+    {
+      "company": "Virtusa",
+      "role": "Data Science Intern",
+      "period": "May to July 2019",
+      "location": "Hyderabad, India",
+      "about": "Technology research and investment analytics",
+      "points": [
+        "Built a Django service that generates trend charts and summaries for any technology theme on demand."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "Carnegie Mellon University",
+      "degree": "Master of Software Engineering",
+      "period": "December 2024",
+      "notes": "Team lead for the Adrich client studio project. Teaching assistant for Prompt Engineering and for Requirements for Software Engineering."
+    },
+    {
+      "school": "Manipal Institute of Technology",
+      "degree": "Bachelor's degree in Computer Science and Engineering",
+      "period": "June 2020",
+      "notes": ""
+    }
+  ],
+  "timeline": [
+    {
+      "year": "2026",
+      "entries": [
+        [
+          "December",
+          "Data privacy changes to the partner feed, the Build stage of the AI development lifecycle, unified notifications, and a first open source package"
+        ],
+        [
+          "November",
+          "Partner Snowflake feed live, workflow automation builder"
+        ],
+        [
+          "October",
+          "Assistant overhaul, supplier part-number search, sourcing release, MCP server, integration audit, harness rewrite"
+        ],
+        [
+          "September",
+          "Catalog data-quality fixes, assistant switched on per customer"
+        ],
+        [
+          "August",
+          "Supplier sourcing: saved sessions, access checks and support for several users at once. Company AI sessions began"
+        ],
+        [
+          "July",
+          "Scheduled Snowflake loads, status history for future ML, and the start of the real-time notification bell"
+        ],
+        [
+          "June",
+          "Live stock, product documents, alternate suppliers, punctuation-free part search"
+        ],
+        [
+          "May",
+          "Product associations, around 20 new assistant tools, catalog sync reliability"
+        ],
+        [
+          "March to April",
+          "Took the Snowflake pipeline to production: more than 400 tables, two accounts"
+        ],
+        [
+          "February",
+          "Completed phase 1 of the AI assistant"
+        ],
+        [
+          "January",
+          "Bill-of-materials upload fixes, and started leading the Carnegie Mellon project"
+        ]
+      ]
+    },
+    {
+      "year": "2025",
+      "entries": [
+        [
+          "December",
+          "Added answers from product documents to the assistant"
+        ],
+        [
+          "November",
+          "First version of the AI assistant: product search and add-to-project"
+        ],
+        [
+          "October",
+          "Designed the notifications architecture and built the first email service"
+        ],
+        [
+          "September",
+          "Improved legacy catalog search, completed a schema migration project"
+        ],
+        [
+          "June to October",
+          "Product mapping for the catalog integration service"
+        ],
+        [
+          "April to June",
+          "Fixed how UPS shipments are matched to orders, including a race condition"
+        ],
+        [
+          "March",
+          "Joined eParts Services as Senior ML Engineer"
+        ]
+      ]
+    }
+  ],
+  "contributions": [
+    {
+      "project": "agentest",
+      "repo": "srpadmanabhuni/agentest",
+      "about": "Checks for AI agents, run on recorded traces",
+      "pulls": [
+        [
+          720,
+          "Fixed a check that rejected correct amounts written with a currency symbol"
+        ],
+        [
+          1054,
+          "Added passing and failing test examples for a check"
+        ],
+        [
+          1062,
+          "Added passing and failing test examples for another check"
+        ]
+      ]
+    },
+    {
+      "project": "rhinotape",
+      "repo": "Hoaiduc195/rhinotape",
+      "about": "Records and replays calls to language models",
+      "pulls": [
+        [
+          240,
+          "Fixed usage totals for multi-turn Gemini Live sessions"
+        ],
+        [
+          241,
+          "Sped up sharding by using file sizes instead of parsing each file"
+        ],
+        [
+          244,
+          "Added a signing command and signature checks"
+        ]
+      ]
+    },
+    {
+      "project": "win-dev-doctor",
+      "repo": "reillywalter/win-dev-doctor",
+      "about": "Diagnoses developer setups on Windows",
+      "pulls": [
+        [
+          627,
+          "Documented the threat model"
+        ],
+        [
+          628,
+          "Documented the MCP tools"
+        ],
+        [
+          629,
+          "Added a check that mypy is available"
+        ]
+      ]
+    },
+    {
+      "project": "up-for-grabs.net",
+      "repo": "up-for-grabs/up-for-grabs.net",
+      "about": "Lists projects that welcome new contributors",
+      "pulls": [
+        [
+          6737,
+          "Listed my own package for new contributors"
+        ]
+      ]
+    }
+  ]
+}

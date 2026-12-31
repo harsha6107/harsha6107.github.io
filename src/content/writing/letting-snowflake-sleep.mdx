@@ -1,0 +1,48 @@
+---
+title: "Letting Snowflake sleep"
+pubDate: 2026-11-14
+updatedDate: 2026-12-30
+summary: "Writing every change as it arrives keeps a warehouse awake all day. Batching the writes lets it suspend."
+---
+
+Our change data capture pipeline copies more than 400 SQL Server tables into two Snowflake accounts. Debezium reads the changes, Kafka holds them, and a consumer writes them to Snowflake.
+
+At first the consumer wrote changes as they arrived. In a busy database something is always arriving, so the warehouse never had a quiet moment to suspend. Snowflake bills for the time a warehouse is running, however little it is doing.
+
+## Collect, then apply
+
+The pipeline now lets changes collect and applies them in scheduled batches. A batch can hold several versions of one row, so the merge keeps only the newest:
+
+```sql
+MERGE INTO orders AS target
+USING (
+  SELECT *
+  FROM order_changes
+  QUALIFY ROW_NUMBER() OVER (
+    PARTITION BY order_id
+    ORDER BY source_lsn DESC
+  ) = 1
+) AS change
+ON target.order_id = change.order_id
+WHEN MATCHED AND change.op = 'd' THEN DELETE
+WHEN MATCHED THEN UPDATE SET
+  target.status = change.status,
+  target.committed_at = change.committed_at
+WHEN NOT MATCHED AND change.op <> 'd' THEN
+  INSERT (order_id, status, committed_at)
+  VALUES (change.order_id, change.status, change.committed_at);
+```
+
+That is the pattern, simplified. Between runs the warehouse has nothing to do and can suspend.
+
+## The price is freshness
+
+Data is now as old as the last run. If a dashboard needs figures from a minute ago, this is the wrong design.
+
+## Watch the quiet failures
+
+A pipeline that runs on a schedule can stop without anyone noticing. Failed connectors now restart themselves. A watchdog alerts on lag and on records that could not be loaded, and production deployments stop when a safety check fails.
+
+## What I got wrong
+
+I set a savings target, shipped the change and left the measurement for later. Take the "before" number as part of the release. It's much harder to defend a saving you never measured.

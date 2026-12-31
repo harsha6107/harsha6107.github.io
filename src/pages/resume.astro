@@ -1,0 +1,226 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData } from '../utils/content';
+
+const site = await getSiteData();
+---
+
+<BaseLayout title="Résumé" description={`Résumé of ${site.name}, ${site.role}.`}>
+  <div class="wrap sheet">
+    <header>
+      <div>
+        <h1>{site.fullName}</h1>
+        <p class="role">{site.role}</p>
+      </div>
+      <p class="contact">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`tel:${site.phone.replace(/[^+\d]/g, '')}`}>{site.phone}</a>
+        <a href={site.links.linkedin}>linkedin.com/in/harsha-tummala</a>
+        <a href={site.links.website}>harsha6107.github.io</a>
+      </p>
+    </header>
+    <p class="no-print download"><a class="button" href={site.links.resumePdf} download>Download the PDF</a></p>
+
+    <section aria-labelledby="experience">
+      <h2 id="experience">Experience</h2>
+      {site.experience.map((job) => (
+        <div class="job">
+          <div class="where">
+            <h3>{job.company}</h3>
+            <p>{job.role}</p>
+            <p class="soft">{job.period}<br />{job.location}</p>
+          </div>
+          <div>
+            <p>{job.about}</p>
+            <ul>{job.points.map((point) => <li>{point}</li>)}</ul>
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="open">
+      <h2 id="open">Open source</h2>
+      <p class="plain">
+        Published <a href="https://github.com/harsha6107/mcp-hitl-guard">mcp-hitl-guard</a>, a Python package
+        for human approval and access scoping in MCP servers, and merged 10 pull requests in four other
+        projects.
+      </p>
+    </section>
+
+    <section aria-labelledby="education">
+      <h2 id="education">Education</h2>
+      {site.education.map((e) => (
+        <div class="job">
+          <div class="where"><h3>{e.school}</h3><p class="soft">{e.period}</p></div>
+          <div><p>{e.degree}</p>{e.notes && <p class="soft">{e.notes}</p>}</div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">Skills</h2>
+      <dl>
+        {site.skills.map((s) => (
+          <div class="job"><dt>{s.area}</dt><dd>{s.items}</dd></div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .sheet {
+    padding-block: clamp(3rem, 7vw, 6rem) var(--section);
+  }
+
+  .sheet > * {
+    max-width: 68rem;
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem var(--gap);
+  }
+
+  .role {
+    margin-top: 0.5rem;
+    font-size: 1.2em;
+  }
+
+  .contact {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .contact a {
+    padding-block: 0.125rem;
+  }
+
+  .download {
+    margin-top: 2rem;
+  }
+
+  section {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .plain {
+    max-width: 66ch;
+    margin-top: 1rem;
+  }
+
+  .job {
+    display: grid;
+    gap: 0.5rem var(--gap);
+    margin-top: 1.5rem;
+  }
+
+  dl .job {
+    margin-top: 0.75rem;
+  }
+
+  dt,
+  .where p:not(.soft) {
+    font-weight: 600;
+  }
+
+  ul {
+    margin-top: 0.625rem;
+    padding-left: 1.1em;
+  }
+
+  li {
+    max-width: 72ch;
+  }
+
+  li + li {
+    margin-top: 0.375rem;
+  }
+
+  @media (min-width: 48rem) {
+    .job {
+      grid-template-columns: 15rem 1fr;
+    }
+  }
+
+  @media print {
+    .sheet {
+      padding: 0;
+      font-size: 9.6pt;
+      line-height: 1.36;
+    }
+
+    h1 {
+      font-size: 21pt;
+    }
+
+    h2 {
+      font-size: 13pt;
+      padding-bottom: 2pt;
+      border-bottom: 1pt solid var(--line);
+    }
+
+    h3 {
+      font-size: 10.5pt;
+    }
+
+    .role {
+      margin-top: 2pt;
+    }
+
+    .contact {
+      grid-template-columns: auto auto;
+      gap: 0 14pt;
+    }
+
+    section {
+      margin-top: 13pt;
+    }
+
+    .job {
+      grid-template-columns: 34mm 1fr;
+      gap: 0 6mm;
+      margin-top: 7pt;
+    }
+
+    .where {
+      break-inside: avoid;
+    }
+
+    dl .job,
+    .plain {
+      margin-top: 4pt;
+    }
+
+    ul {
+      margin-top: 2pt;
+    }
+
+    .sheet > *,
+    li,
+    .plain {
+      max-width: none;
+    }
+
+    .job,
+    li,
+    .plain {
+      break-inside: avoid;
+    }
+
+    h2 {
+      break-after: avoid;
+    }
+
+    li + li {
+      margin-top: 1.5pt;
+    }
+
+    a {
+      text-decoration: none;
+    }
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+title: "Rewriting our agent instructions from past mistakes"
+pubDate: 2026-12-03
+updatedDate: 2026-12-30
+summary: "Our coding-agent instructions grew with every correction until they were part of the problem. An audit showed what to keep."
+---
+
+When a coding agent makes a mistake, the natural response is to add a line to its instructions. We did that for months. The file became long, partly out of date, and expensive to load at the start of every session.
+
+In October 2026 I rewrote it. I started with evidence: more than 250 past incidents that better instructions could have prevented.
+
+## Stale instructions are worse than none
+
+Instructions name files, commands and functions, and code moves. An agent told to use a helper that no longer exists will go looking for it, or invent it.
+
+I added a checker that finds references to files and code that are gone. It runs on every pull request in about 10 seconds, so whoever moves the code finds out straight away.
+
+## Give the file a budget
+
+The same check limits how much text loads in every session. Adding something now means deciding whether it belongs, where it goes, and what to remove to make room.
+
+I wish I had set that limit on the first day. Stopping growth is much easier than pruning.
+
+## What it did and didn't do
+
+The share of commits on our main branch co-authored with Claude went from none in February 2026 to nearly all of them in December. That was the whole team's work, and it was already around 70% before the rewrite. The harness gave people shared habits and cleaner instructions while that happened. It didn't cause it alone.
+
+The [case study](/projects/ai-adoption-agent-harness) shows how the pieces fit together.

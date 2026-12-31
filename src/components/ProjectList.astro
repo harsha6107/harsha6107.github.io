@@ -1,0 +1,67 @@
+---
+import { getSortedProjects } from '../utils/content';
+
+interface Props {
+  heading?: 'h2' | 'h3';
+}
+const { heading: Heading = 'h2' } = Astro.props;
+const projects = await getSortedProjects();
+---
+
+<ul class="list">
+  {projects.map(({ id, data }) => (
+    <li>
+      <Heading><a href={`/projects/${id}`}>{data.title}</a></Heading>
+      <p>{data.summary}</p>
+      <p class="soft">{data.status}<br />{data.period}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  li {
+    position: relative;
+    display: grid;
+    gap: 0.5rem var(--gap);
+    padding-block: clamp(1.25rem, 2.2vw, 1.875rem);
+    border-top: 1px solid var(--line);
+  }
+
+  li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  h2,
+  h3 {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+
+  a {
+    text-decoration-color: transparent;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  li:hover a {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+
+  .soft {
+    font-size: 0.94em;
+  }
+
+  @media (min-width: 62rem) {
+    li {
+      grid-template-columns: 4fr 5fr 3fr;
+    }
+  }
+</style>

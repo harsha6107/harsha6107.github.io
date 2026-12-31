@@ -1,0 +1,83 @@
+---
+const steps = [
+  { id: 'trigger', name: 'When', what: 'An order is submitted' },
+  { id: 'check', name: 'If', what: 'The total is over $5,000' },
+  { id: 'ask', name: 'Ask', what: 'A manager approves or rejects' },
+  { id: 'act', name: 'Then', what: 'Send the order, or return it' },
+];
+---
+
+<figure data-automation>
+  <ol class="flow">
+    {steps.map((s) => (
+      <li data-step={s.id}><strong>{s.name}</strong><span>{s.what}</span></li>
+    ))}
+  </ol>
+  <p class="state" role="status" data-state>Submit an order to start the automation.</p>
+  <div class="actions" data-start>
+    <button type="button" class="button" data-do="large">Submit a $12,000 order</button>
+    <button type="button" class="button quiet" data-do="small">Submit an $800 order</button>
+  </div>
+  <div class="actions" data-waiting hidden>
+    <button type="button" class="button" data-do="approve">Approve</button>
+    <button type="button" class="button quiet" data-do="reject">Reject</button>
+    <button type="button" class="button quiet" data-do="restart">Restart the server</button>
+  </div>
+  <figcaption class="figure-note">
+    A model of the concept, running in your browser. The amounts are examples.
+  </figcaption>
+</figure>
+
+<script>
+  type Move = { on: string[]; text: string; waiting?: boolean };
+  const moves: Record<string, Move> = {
+    large: {
+      on: ['trigger', 'check', 'ask'],
+      text: 'Over the limit, so the run is waiting for a manager. Try restarting the server.',
+      waiting: true,
+    },
+    small: {
+      on: ['trigger', 'act'],
+      text: 'Under the limit, so nobody was asked and the order was sent.',
+    },
+    approve: {
+      on: ['trigger', 'check', 'ask', 'act'],
+      text: 'Approved. The order was sent.',
+    },
+    reject: {
+      on: ['trigger', 'check', 'ask', 'act'],
+      text: 'Rejected. The order went back to the buyer.',
+    },
+    restart: {
+      on: ['trigger', 'check', 'ask'],
+      text: 'The server restarted. The run had saved its place, so it is still waiting for the manager.',
+      waiting: true,
+    },
+  };
+  for (const root of document.querySelectorAll<HTMLElement>('[data-automation]')) {
+    const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const start = find('start');
+    const waiting = find('waiting');
+    root.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-do]');
+      const move = button && moves[button.dataset.do!];
+      if (!move) return;
+      for (const step of root.querySelectorAll<HTMLElement>('[data-step]')) {
+        step.toggleAttribute('data-on', move.on.includes(step.dataset.step!));
+      }
+      find('state').textContent = move.text;
+      const moved = waiting.hidden === Boolean(move.waiting);
+      start.hidden = Boolean(move.waiting);
+      waiting.hidden = !move.waiting;
+      if (moved) (move.waiting ? waiting : start).querySelector('button')!.focus();
+    });
+  }
+</script>
+
+<style>
+  .state {
+    min-height: 3em;
+    margin-block: 1rem 0.75rem;
+    font-weight: 600;
+  }
+</style>

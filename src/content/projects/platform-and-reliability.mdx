@@ -1,0 +1,43 @@
+---
+title: "Platform, integration and reliability work"
+summary: "Smaller pieces of work across older and newer systems, including an audit of hundreds of commits that closed more than 15 bugs hiding between features."
+role: "Author, and lead for product mapping"
+period: "April 2025 to December 2026"
+status: "Merged, some features switched off"
+order: 11
+stack: ["C# / .NET", "SQL Server", "Elasticsearch", "Azure Service Bus", "PostgreSQL", "Vue 3 / Nuxt 4"]
+---
+
+## Cross-feature integration audit, October 2026
+
+Many features had been built in parallel. I reviewed two months of merged work, hundreds of commits, looking for problems between features instead of inside them. The result was one pull request that closed more than 15 tracked bugs in areas such as sign-in setup, order cloning, approval settings and order subscriptions. Before-and-after tests confirmed most of the fixes.
+
+## Matching shipments to orders, April to June 2025
+
+UPS shipment records in the legacy API were not always matched to the right order. I traced one cause to a race condition: a fallback query ran before the first query's changes were saved. I fixed that, added address matching for shipments without a usable reference, and added a check on whether the order was already complete.
+
+## Legacy catalog search, September 2025
+
+- Cut the number of filter values computed per search by more than 99%.
+- Added typo tolerance and matching on part numbers without punctuation.
+- Ranked categories, product types and manufacturers by best sellers.
+- Kept the original search as a fallback when the new one finds nothing.
+
+## Catalog integration service, June to October 2025
+
+I contributed to a service that sends catalog changes through queues to other systems, and led its product-mapping project: separate handling for category attributes, routing by organisation, and stable identifiers for products and product types. A colleague is the service's main author.
+
+## Order submission fix, December 2026
+
+Orders failed to submit when a deleted cart had left vendor fees behind. I fixed it across the shared library and the legacy API.
+
+## Product features, 2026
+
+| Feature | When | Status |
+|---|---|---|
+| Freight-forwarding addresses on orders | April | Merged |
+| Replacements, assemblies and recommendations for products | May | Released, not switched on |
+| Live stock levels in the catalog | June | Merged |
+| Product document links | June | Merged |
+| Cheaper alternate suppliers shown in the product picker | June | Merged |
+| Order and project status history, to support future ML | July | Merged |

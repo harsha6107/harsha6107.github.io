@@ -1,0 +1,163 @@
+---
+interface Props {
+  note?: boolean;
+}
+const { note = true } = Astro.props;
+---
+
+<figure class="approval" data-approval>
+  <div class="panel">
+    <p class="ask"><span class="soft">You</span> Add 40 of 6204-2RS/C3 to Line 3 rebuild.</p>
+    <div class="proposal">
+      <p class="soft">Assistant</p>
+      <p>Here is the change. Nothing is saved until you approve it.</p>
+      <dl>
+        <div><dt>Project</dt><dd>Line 3 rebuild</dd></div>
+        <div><dt>Part</dt><dd>6204-2RS/C3</dd></div>
+        <div><dt>Quantity</dt><dd><span data-quantity>0, will become 40</span></dd></div>
+        <div><dt>Approval</dt><dd data-clock>valid for 5:00</dd></div>
+      </dl>
+    </div>
+    <div class="actions">
+      <button type="button" class="button" data-approve>Approve</button>
+      <button type="button" class="button quiet" data-wait>Wait five minutes</button>
+      <button type="button" class="button quiet" data-reset hidden>Start again</button>
+    </div>
+    <p class="result" data-result role="status">Try approving it twice, or waiting too long.</p>
+  </div>
+  {note && (
+    <figcaption class="figure-note">
+      A model of the rule, running in your browser. The parts and project are made up.
+    </figcaption>
+  )}
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-approval]')) {
+    const find = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const approve = find<HTMLButtonElement>('approve');
+    const wait = find<HTMLButtonElement>('wait');
+    const reset = find<HTMLButtonElement>('reset');
+    const clock = find('clock');
+    const quantity = find('quantity');
+    const result = find('result');
+    const LIFE = 300;
+    let left = LIFE;
+    let used = false;
+    let timer = 0;
+
+    const say = (text: string, good = false) => {
+      result.textContent = text;
+      result.toggleAttribute('data-good', good);
+    };
+    const paint = () => {
+      const time = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+      clock.textContent = used ? 'used' : left > 0 ? `valid for ${time}` : 'expired';
+      reset.hidden = !used && left > 0;
+      wait.hidden = used || left === 0;
+    };
+    const stop = () => {
+      clearInterval(timer);
+      timer = 0;
+    };
+    const run = () => {
+      stop();
+      timer = window.setInterval(() => {
+        left = Math.max(0, left - 1);
+        if (left === 0) {
+          stop();
+          say('The approval expired. Nothing was changed.');
+        }
+        paint();
+      }, 1000);
+    };
+
+    approve.addEventListener('click', () => {
+      if (used) {
+        say('Refused. This approval was already used, so the quantity is still 40.');
+      } else if (left === 0) {
+        say('Refused. The approval expired, so nothing was changed.');
+      } else {
+        used = true;
+        stop();
+        quantity.textContent = '40';
+        approve.textContent = 'Approve again';
+        say('Added 40 to Line 3 rebuild.', true);
+      }
+      paint();
+    });
+    wait.addEventListener('click', () => {
+      left = 0;
+      stop();
+      say('Five minutes later, the approval has expired. Try it now.');
+      paint();
+    });
+    reset.addEventListener('click', () => {
+      used = false;
+      left = LIFE;
+      quantity.textContent = '0, will become 40';
+      approve.textContent = 'Approve';
+      say('A new approval, valid for five minutes.');
+      paint();
+      run();
+      approve.focus();
+    });
+
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      if (!used && left === LIFE) run();
+    }).observe(root);
+  }
+</script>
+
+<style>
+  .panel {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .ask {
+    font-size: 1.15em;
+    line-height: 1.35;
+  }
+
+  .ask .soft {
+    display: block;
+    font-size: 0.82em;
+  }
+
+  .proposal > .soft {
+    font-size: 0.94em;
+  }
+
+  dl {
+    margin-top: 0.875rem;
+    border-top: 1px solid var(--line);
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: minmax(6rem, 0.35fr) 1fr;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  dt {
+    color: var(--ink-soft);
+  }
+
+  dd {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result {
+    min-height: 3em;
+  }
+
+  .result[data-good] {
+    font-weight: 600;
+  }
+</style>

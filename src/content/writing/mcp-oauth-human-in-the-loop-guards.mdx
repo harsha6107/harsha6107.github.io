@@ -1,0 +1,34 @@
+---
+title: "Letting AI change an order, safely"
+pubDate: 2026-11-14
+updatedDate: 2026-12-30
+summary: "The model can propose anything. What matters is what the server does with the proposal."
+---
+
+I have built two ways for AI to work with our procurement platform. One is an assistant inside the product, with more than 40 tools, live for selected customers. The other is an MCP server with more than 30 tools, designed for apps such as Claude, ChatGPT and VS Code, and running in staging.
+
+Both can change real orders, so both follow the same rules.
+
+## The model proposes, a person approves
+
+When the assistant wants to change something, the server returns a preview and a signed token. Nothing has been written yet. The change goes ahead only if the user confirms it.
+
+The token expires after five minutes and works once. Expiry matters because an order can change while a preview sits on screen. Single use matters because a retry shouldn't add the same part twice.
+
+## Permissions come from one place
+
+A second entry point tends to drift away from the first. Someone tightens a rule in the API and forgets the tool that does the same job.
+
+In the MCP server, each tool mirrors an existing API endpoint and reads that endpoint's access rule at startup. If the two disagree, the service refuses to start. The mistake shows up in a deployment instead of in a customer's account.
+
+Every record id is also checked against the user's workspace before a tool touches it.
+
+## Files are data
+
+People attach spreadsheets, and a spreadsheet can contain a sentence that reads like an instruction. The file tools search rows and return them as data. The model never receives the content as something to obey.
+
+## Review your own work as an attacker
+
+After finishing the MCP server I ran a security review of it. Some write tools needed a stricter permission. Long values were being shortened in the confirmation form, so a person could have approved something they hadn't fully seen. Both were fixed before any production use.
+
+I pulled the reusable parts into a small Python package, [mcp-hitl-guard](/open-source).

@@ -1,0 +1,32 @@
+---
+title: "A perfect score, and then what?"
+pubDate: 2026-11-14
+updatedDate: 2026-12-30
+summary: "A perfect score on a small evaluation set got our assistant to launch. The useful lessons came from the requests it didn't cover."
+---
+
+Before our procurement assistant launched, I wrote down a set of real requests and the tool calls each one should produce. The launch model got every one right.
+
+That told me the assistant could handle the requests I had thought of. The set has roughly doubled since, and most of what I learned came from adding them.
+
+## "This project"
+
+A user with a project open would say "add it to this project", and the assistant would sometimes pick a project from earlier in the conversation.
+
+I added a rule to the prompt. It still failed about 1 run in 10. I reworded the rule, and it got worse. What worked was a short note placed after the user's message, naming the open project by its id.
+
+One run would have told me the first fix worked. If a failure happens one time in ten, you have to run the case many times to see it.
+
+## "My orders"
+
+"My orders" should mean the orders I placed. That rule started in the prompt, which was the wrong place for it, so I moved it into the order query. Now there is nothing for the model to get wrong.
+
+Before you add a line to the prompt, check whether code can enforce it.
+
+## The feature I deleted
+
+The chat could import a bill of materials. It guessed the target project from the conversation and could guess wrong. The upload wizard already asked, so I removed the import from chat and pointed people to the wizard.
+
+## What I'd do differently
+
+Write the evaluation set before adding tools. Each new tool changes how the model chooses between the others, and you can only see that if you were already measuring.

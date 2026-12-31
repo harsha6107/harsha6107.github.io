@@ -1,0 +1,103 @@
+---
+const pieces = [
+  { id: 'root', name: 'Root file', what: 'What every session needs' },
+  { id: 'api', name: 'Backend notes', what: 'Rules that live beside the API code' },
+  { id: 'web', name: 'Frontend notes', what: 'Rules that live beside the interface code' },
+  { id: 'skill', name: 'Testing skill', what: 'A how-to guide, opened when needed' },
+  { id: 'review', name: 'Review agent', what: 'A specialist with one narrow job' },
+  { id: 'hooks', name: 'Hooks', what: 'Scripts that can block an action' },
+];
+const tasks = [
+  { name: 'Fix a backend bug', uses: ['root', 'api', 'skill', 'hooks'] },
+  { name: 'Change a page', uses: ['root', 'web', 'hooks'] },
+  { name: 'Review a pull request', uses: ['root', 'review', 'hooks'] },
+];
+const first = tasks[0]!;
+---
+
+<figure data-harness>
+  <fieldset class="choices">
+    <legend>Give the agent a task</legend>
+    {tasks.map((t, i) => (
+      <label>
+        <input type="radio" name="harness-task" value={t.uses.join(' ')} checked={i === 0} />
+        <span>{t.name}</span>
+      </label>
+    ))}
+  </fieldset>
+  <ul class="pieces">
+    {pieces.map((p) => (
+      <li data-piece={p.id} data-on={first.uses.includes(p.id) || undefined}>
+        <strong>{p.name}</strong>
+        <span>{p.what}</span>
+      </li>
+    ))}
+  </ul>
+  <p class="state" role="status" data-state>{first.uses.length} of {pieces.length} pieces in use. The rest stay out of the way.</p>
+  <figcaption class="figure-note">
+    A simplified picture of the harness. Yellow pieces are the ones that task uses.
+  </figcaption>
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-harness]')) {
+    const pieces = [...root.querySelectorAll<HTMLElement>('[data-piece]')];
+    root.addEventListener('change', (event) => {
+      const uses = (event.target as HTMLInputElement).value.split(' ');
+      for (const piece of pieces) piece.toggleAttribute('data-on', uses.includes(piece.dataset.piece!));
+      root.querySelector('[data-state]')!.textContent =
+        `${uses.length} of ${pieces.length} pieces in use. The rest stay out of the way.`;
+    });
+  }
+</script>
+
+<style>
+  .pieces {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  li {
+    padding: 1rem;
+    border-radius: var(--round);
+    background: var(--panel);
+    line-height: 1.35;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  li[data-on] {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+
+  li strong,
+  li span {
+    display: block;
+  }
+
+  li strong {
+    font-size: 1.15em;
+  }
+
+  li span {
+    margin-top: 0.25rem;
+    font-size: 0.94em;
+  }
+
+  .state {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 48rem) {
+    .pieces {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    li {
+      min-height: 7.5rem;
+    }
+  }
+</style>

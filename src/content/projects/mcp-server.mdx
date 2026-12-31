@@ -1,0 +1,35 @@
+---
+title: "MCP server for the procurement platform"
+summary: "A server designed to let AI apps such as Claude, ChatGPT and VS Code work with the platform, using the signed-in user's own permissions."
+role: "Lead and author"
+period: "October to December 2026"
+status: "Running in staging"
+order: 2
+figure: rules
+stack: ["C# / .NET", "Model Context Protocol", "OAuth (Auth0)", "PostgreSQL", "Bicep"]
+---
+
+## The problem
+
+Customers want to use their own AI tools with their procurement data. The risk is that a separate entry point for AI drifts away from the permission rules of the main API.
+
+## What I built
+
+- **More than 30 tools** for the catalog, projects, requisitions, purchase orders and notifications.
+- **One source of truth for access.** Each tool mirrors an existing API endpoint and reads that endpoint's access rules at startup. If a tool and its endpoint disagree, the service refuses to start.
+- **Workspace checks on every record id,** so a tool cannot reach another customer's data.
+- **Confirmed writes.** The user approves a change in a form shown by their AI app. Each approval can be used once.
+- **Stateless hosting,** so any server instance can answer any request.
+- **More than 150 automated tests** when it was first completed.
+
+## How I delivered it
+
+I split the feature into about a dozen small pull requests so each could be reviewed on its own. I then ran a security review of my own work. It found that some write tools needed a stricter permission, and that long values were shortened in the confirmation form. Both were fixed before any production use, and I added a test that checks the access rule on every API action.
+
+## Result
+
+It was merged in October 2026 and enabled in development and staging. Production is waiting on sign-in setup for customers. The ideas about confirmation and scoping became my open source package, [mcp-hitl-guard](/open-source).
+
+## What I would do differently
+
+Merge stacked pull requests strictly in order from the start. Merging some into their parent branches made it harder to see what had reached the main branch.

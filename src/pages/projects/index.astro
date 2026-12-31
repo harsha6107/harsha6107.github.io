@@ -1,0 +1,21 @@
+---
+import ProjectList from '../../components/ProjectList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Work" description="Case studies in AI, search, data pipelines and product engineering by Harsha Tummala.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Work</h1>
+      <p>Each project says where it stands today, including the ones customers can't use yet.</p>
+    </header>
+    <ProjectList />
+  </div>
+  <div class="end"></div>
+</BaseLayout>
+
+<style>
+  .end {
+    height: var(--section);
+  }
+</style>

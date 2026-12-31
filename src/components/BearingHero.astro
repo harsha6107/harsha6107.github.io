@@ -1,0 +1,325 @@
+---
+import { Image } from 'astro:assets';
+import poster from '../assets/bearing.png';
+import { readBearing, resolveBearing } from '../utils/bearing-number';
+
+const START = '6204-2RS/C3';
+const bearing = resolveBearing(START).bearing!;
+const readings = readBearing(bearing);
+const samples = [
+  { value: '62042rsc3', note: 'no punctuation' },
+  { value: '6305 zz', note: 'another size' },
+  { value: '6240-2rs', note: 'a typo' },
+];
+---
+
+<section class="hero wrap" data-hero aria-labelledby="hero-title">
+  <div class="intro">
+    <slot />
+  </div>
+
+  <div class="stage" data-stage>
+    <Image
+      src={poster}
+      alt=""
+      class="poster"
+      widths={[480, 780, 1200, 1600]}
+      sizes="(min-width: 62rem) 54vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      format="avif"
+      quality={62}
+    />
+    <canvas data-canvas role="img" aria-label="A ball bearing in 3D, drawn to match the part number below"></canvas>
+    <button type="button" class="assemble" data-assemble hidden>Put it together</button>
+  </div>
+
+  <div class="number">
+    <label for="part-number">Type a bearing number, any way you like</label>
+    <div class="entry" data-entry style={`--n:${START.length}`}>
+      <span class="mirror" data-mirror aria-hidden="true">{START}</span>
+      <input
+        id="part-number"
+        data-input
+        value={START}
+        maxlength="16"
+        autocomplete="off"
+        autocapitalize="characters"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="done"
+        aria-describedby="part-status"
+      />
+    </div>
+
+    <div class="answer">
+      <p id="part-status" data-status role="status"><mark>Exact match.</mark> {bearing.bore} × {bearing.outer} × {bearing.width} mm.</p>
+      <p class="samples">
+        Try
+        {samples.map((s) => (
+          <button type="button" data-sample={s.value}><span>{s.value}</span> <small>({s.note})</small></button>
+        ))}
+      </p>
+    </div>
+
+    <ul class="readings" data-readings>
+      {readings.map((r) => (
+        <li>
+          <button type="button" data-part={r.part} aria-pressed="false">
+            <strong data-code>{r.code}</strong>
+            <span data-meaning>{r.meaning}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import '../scripts/bearing-hero';
+</script>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .intro {
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .stage {
+    position: relative;
+    height: clamp(17rem, 74vw, 30rem);
+    margin-inline: calc(var(--gutter) * -0.6);
+  }
+
+  .poster,
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .poster {
+    object-fit: contain;
+  }
+
+  canvas {
+    opacity: 0;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+
+  canvas:active {
+    cursor: grabbing;
+  }
+
+  .stage[data-live] canvas {
+    opacity: 1;
+  }
+
+  .stage[data-live] .poster {
+    visibility: hidden;
+  }
+
+  .assemble {
+    position: absolute;
+    right: calc(var(--gutter) * 0.6);
+    bottom: 0;
+    min-height: 2.75rem;
+    padding-block: 0.5rem;
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.18em;
+  }
+
+  .assemble:hover {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+
+  .number {
+    margin-top: 1rem;
+    container-type: inline-size;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+  }
+
+  .entry {
+    display: grid;
+    border-bottom: 3px solid var(--ink);
+    font-size: min(10.5rem, calc(100cqi / (var(--n) * 0.6)));
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    font-kerning: none;
+    font-variant-ligatures: none;
+  }
+
+  .entry > * {
+    grid-area: 1 / 1;
+    margin-left: -0.04em;
+    min-width: 0;
+  }
+
+  .mirror {
+    white-space: pre;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .mirror :global(i) {
+    font-style: normal;
+    opacity: 0.42;
+  }
+
+  .mirror :global(b) {
+    font-weight: inherit;
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .mirror :global(b[data-on]) {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+
+  input {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: transparent;
+    caret-color: var(--ink);
+    font: inherit;
+    letter-spacing: inherit;
+    font-kerning: none;
+    font-variant-ligatures: none;
+  }
+
+  input:focus-visible {
+    outline: none;
+  }
+
+  .entry:focus-within {
+    border-color: var(--mark);
+    box-shadow: 0 3px 0 var(--ink);
+  }
+
+  .answer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    margin-top: 0.625rem;
+  }
+
+  [data-status] {
+    font-weight: 600;
+  }
+
+  .samples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1.125rem;
+  }
+
+  .samples button {
+    min-height: 1.75rem;
+  }
+
+  .samples span {
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.18em;
+  }
+
+  .samples button:hover span {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+
+  .samples small {
+    font-size: 0.875em;
+    color: var(--ink-soft);
+  }
+
+  .readings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    margin-inline: -0.75rem;
+  }
+
+  .readings button {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    padding: 0.625rem 0.75rem;
+    border-radius: var(--round);
+    transition: background-color 0.15s, color 0.15s;
+  }
+
+  .readings strong {
+    display: block;
+    font-size: 1.5em;
+    line-height: 1.2;
+  }
+
+  .readings span {
+    display: block;
+    line-height: 1.35;
+    font-size: 0.94em;
+  }
+
+  .readings button[data-on] {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+
+  @media (min-width: 62rem) {
+    .hero {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+      column-gap: 1rem;
+    }
+
+    .stage {
+      height: clamp(21rem, 48vh, 36rem);
+      margin-inline: 0 calc(var(--gutter) * -0.7);
+    }
+
+    .assemble {
+      right: calc(var(--gutter) * 0.7);
+    }
+
+    .number {
+      grid-column: 1 / -1;
+      margin-top: 0;
+    }
+
+    .readings {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (forced-colors: active) {
+    input {
+      color: CanvasText;
+    }
+
+    .mirror {
+      visibility: hidden;
+    }
+  }
+</style>

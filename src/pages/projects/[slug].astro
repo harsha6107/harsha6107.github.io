@@ -1,0 +1,135 @@
+---
+import { type CollectionEntry, render } from 'astro:content';
+import ApprovalDemo from '../../components/ApprovalDemo.astro';
+import AutomationDemo from '../../components/AutomationDemo.astro';
+import BrainFlow from '../../components/BrainFlow.astro';
+import HarnessMap from '../../components/HarnessMap.astro';
+import PartSearch from '../../components/PartSearch.astro';
+import RuleCheck from '../../components/RuleCheck.astro';
+import WarehouseDay from '../../components/WarehouseDay.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getSortedProjects } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const projects = await getSortedProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+
+const { project, next } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={data.title} description={data.summary} ogImage={`/og/projects/${project.id}.png`}>
+  <article class="wrap">
+    <header class="page-head">
+      <h1>{data.title}</h1>
+      <p>{data.summary}</p>
+    </header>
+
+    {data.figure && (
+      <div class="figure">
+        {data.figure === 'approval' && <ApprovalDemo />}
+        {data.figure === 'rules' && <RuleCheck />}
+        {data.figure === 'search' && <PartSearch />}
+        {data.figure === 'warehouse' && <WarehouseDay />}
+        {data.figure === 'harness' && <HarnessMap />}
+        {data.figure === 'brain' && <BrainFlow />}
+        {data.figure === 'automation' && <AutomationDemo />}
+      </div>
+    )}
+
+    <div class="body">
+      <dl>
+        <div><dt>Status</dt><dd>{data.status}</dd></div>
+        <div><dt>My role</dt><dd>{data.role}</dd></div>
+        <div><dt>When</dt><dd>{data.period}</dd></div>
+        <div><dt>Built with</dt><dd>{data.stack.join(', ')}</dd></div>
+      </dl>
+      <div class="prose"><Content /></div>
+    </div>
+
+    <p class="next">
+      <span class="soft">Next project</span>
+      <a href={`/projects/${next.id}`}>{next.data.title}</a>
+    </p>
+  </article>
+</BaseLayout>
+
+<style>
+  h1 {
+    max-width: 18ch;
+  }
+
+  .page-head p {
+    max-width: 52ch;
+  }
+
+  .figure {
+    max-width: 68rem;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .body {
+    display: grid;
+    gap: 2.5rem var(--gap);
+  }
+
+  dl {
+    display: grid;
+    align-content: start;
+    gap: 1rem var(--gap);
+  }
+
+  dt {
+    color: var(--ink-soft);
+    font-size: 0.94em;
+  }
+
+  dd {
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .next {
+    margin-block: var(--section);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .next a {
+    display: block;
+    width: fit-content;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.375rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 40rem) and (max-width: 61.99rem) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .body {
+      grid-template-columns: 4fr 8fr;
+    }
+
+    dl {
+      position: sticky;
+      top: 2rem;
+      align-self: start;
+      max-width: 19rem;
+    }
+  }
+</style>

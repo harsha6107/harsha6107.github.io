@@ -1,0 +1,40 @@
+---
+title: "Notifications platform"
+summary: "The email and in-app notification system for the platform, from a first email service to a pipeline that decides who hears about what, where and when."
+role: "Lead and main author"
+period: "October 2025 to present"
+status: "Email in use, the rest not yet switched on"
+order: 9
+stack: ["C# / .NET", "PostgreSQL", "Azure SignalR Service", "Hangfire", "SendGrid", "Vue 3 / Nuxt 4", "LaunchDarkly"]
+---
+
+## Email and the foundation, October 2025
+
+I designed the architecture and built the first email and notification service.
+
+## A real-time bell, July to August 2026
+
+- A notification bell that updates live and covers all of a user's workspaces.
+- Settings per user for each type of notification.
+- Sensible defaults: urgent changes such as a rejected order go to email and the bell, while routine updates go to the bell only.
+- Live connections moved to Azure SignalR Service so they work across several server instances.
+
+The bell is built but not yet switched on for customers.
+
+## One pipeline for both, December 2026, in progress
+
+- **No lost or phantom notifications.** The event is saved in the same database transaction as the business change, so one cannot exist without the other.
+- **Fewer emails.** Several changes to the same item in a short window become one message, and users can choose a daily summary.
+- **Safe rollout.** A release flag per customer and separate off switches for the background jobs.
+
+I split this stage into about two dozen slices. The first group of pull requests is merged and the rest are open. The combined branch passed the full backend test suite in December 2026.
+
+## Decisions
+
+**Small slices over one large change.** Each slice can be reviewed alone and leaves the product working with the flag off.
+
+**Extending the existing module** instead of starting a new service, because the events and their permissions already live there.
+
+## What I would do differently
+
+Save events with the business change from the first version. Adding that later meant revisiting every place that sends a notification.

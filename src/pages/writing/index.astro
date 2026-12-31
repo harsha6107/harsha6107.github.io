@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getSortedWriting } from '../../utils/content';
+
+const posts = await getSortedWriting();
+---
+
+<BaseLayout title="Writing" description="Notes by Harsha Tummala on search, AI agents and data pipelines.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>Writing</h1>
+    </header>
+    <ul class="posts">
+      {posts.map(({ id, data }) => (
+        <li>
+          <h2><a href={`/writing/${id}`}>{data.title}</a></h2>
+          <p>{data.summary}</p>
+          <p class="soft"><time datetime={data.pubDate.toISOString()}>{formatDate(data.pubDate)}</time></p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .posts {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: var(--section);
+  }
+
+  h2 a {
+    text-decoration-color: transparent;
+  }
+
+  p {
+    max-width: 56ch;
+    margin-top: 0.625rem;
+  }
+
+  .soft {
+    margin-top: 0.25rem;
+    font-size: 0.94em;
+  }
+</style>

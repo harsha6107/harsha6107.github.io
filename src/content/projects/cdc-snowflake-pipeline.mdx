@@ -1,0 +1,36 @@
+---
+title: "Change data capture to Snowflake"
+summary: "Took a pipeline that copies changes from SQL Server into two Snowflake accounts to production scale, then used it to feed a database shared with a large enterprise partner."
+role: "Lead"
+period: "March to December 2026"
+status: "Live"
+order: 4
+figure: warehouse
+stack: ["SQL Server", "Debezium", "Kafka (Strimzi)", "Azure Kubernetes Service", "Java / Spring", "Snowflake", "Terraform", "Helm", "GitHub Actions"]
+---
+
+## The problem
+
+The pipeline needed to cover hundreds of tables, cost less to run, and recover from failures without someone watching it. A partner also needed a live feed that left out sensitive data.
+
+## What I did
+
+- **Scale.** Expanded the sync to more than 400 tables and verified both Snowflake accounts in April 2026.
+- **Cost.** Replaced always-on writes with scheduled runs that apply changes in batches, so the warehouses can suspend in between.
+- **Correctness.** Fixed dates that were arriving as 1970-01-01, recorded the original commit time and deletions, and stopped the same failed record from being logged more than once.
+- **Recovery.** Failed connectors restart themselves, and a watchdog alerts on lag and on records that could not be loaded.
+- **Safer releases.** Production deployments stop when a safety check fails instead of carrying on.
+
+## The partner feed
+
+The feed went live in November 2026 with about 70 tables. The first load took about an hour. Every table, about 2 million rows in all, matched the source exactly, with no errors.
+
+In December, after a data privacy review, I removed individual users' data from the feed: a few tables and dozens of columns.
+
+## Result
+
+Both Snowflake accounts and the partner feed run on the same Kafka platform. I am the largest contributor to both pipeline repositories.
+
+## What I would do differently
+
+Measure cost before and after as part of the release itself. I set a target and shipped the change, but left the measurement as a follow-up task.

@@ -1,0 +1,48 @@
+---
+title: "Search and sync for millions of parts"
+summary: "Made the sync behind a catalog of more than 20 million parts reliable, and made part numbers findable however people type them."
+role: "Lead for sync reliability and part-number matching"
+period: "May to October 2026"
+status: "Live"
+order: 3
+figure: search
+stack: ["Elasticsearch", "C# / .NET", "Azure Durable Functions", "SQL Server", "PostgreSQL"]
+---
+
+## The problem
+
+Large syncs dropped products. Some batches were too big for Elasticsearch, and some lookups were too long for SQL Server.
+
+Search had a separate problem. About three quarters of part numbers contain a slash, and many contain dots, brackets or quotes. Search only ignored dashes, underscores and spaces, so a small difference in typing could hide the right part.
+
+## What I did
+
+### Sync
+
+- Limited each bulk write by both document count and size, with a few parallel writers and retries that back off.
+- Split long SQL and Elasticsearch lookups into chunks so large updates finish.
+- Kept a separate copy of brands, categories and suppliers per customer, so customers no longer overwrite each other's data.
+- Added live stock levels and product document links to the catalog.
+
+### Search
+
+- Part-number matching now ignores all punctuation.
+- Buyers can search by the supplier's own part number, in the search bar and in bill-of-materials uploads.
+
+### Data quality
+
+- Removed repeated bullets from product descriptions, which affected more than a quarter of the catalog.
+- Stopped a surcharge option from being added to part numbers.
+- Indexed valid product builds that were missing because the source data never listed the "None" option.
+
+## Credit
+
+This was built on teammates' work. One colleague wrote the first sync and the tiered search query. Another added the index swap that lets a full rebuild go live without downtime.
+
+## Result
+
+Bulk writes now stay inside Elasticsearch's request limits by design, whatever the size of the update. I wrote more than half of the commits to the sync service.
+
+## What I would do differently
+
+Compare source and index counts after every sync from day one. The missing products were silent, and a count check would have shown them much earlier.

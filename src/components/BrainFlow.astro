@@ -1,0 +1,56 @@
+---
+const steps = [
+  { name: 'Collect', what: 'Notes, tickets, code and wiki pages' },
+  { name: 'Compare', what: 'Has it changed since the last run?' },
+  { name: 'Scan', what: 'Does it contain a password or key?' },
+  { name: 'Index', what: 'Searchable by meaning and exact words' },
+  { name: 'Answer', what: 'For people and agents, limited by role' },
+];
+const cases = [
+  { name: 'A new decision', reach: 5, text: 'It passes every step and can be found by anyone whose role allows it.' },
+  { name: 'An unchanged page', reach: 2, text: 'It matches the last run, so it is skipped. The copy already indexed stays searchable.' },
+  { name: 'A ticket with a password in it', reach: 3, text: 'It stops at the scan, before anything can search it.' },
+  { name: 'A restricted document', reach: 5, text: 'It is indexed, but someone without the right role never sees it in their results.' },
+];
+const first = cases[0]!;
+---
+
+<figure data-brain>
+  <fieldset class="choices">
+    <legend>Send something through</legend>
+    {cases.map((c, i) => (
+      <label>
+        <input type="radio" name="brain-case" value={c.reach} data-text={c.text} checked={i === 0} />
+        <span>{c.name}</span>
+      </label>
+    ))}
+  </fieldset>
+  <ol class="flow">
+    {steps.map((s) => (
+      <li data-step data-on><strong>{s.name}</strong><span>{s.what}</span></li>
+    ))}
+  </ol>
+  <p class="state" role="status" data-state>{first.text}</p>
+  <figcaption class="figure-note">An illustration of the design, with example documents.</figcaption>
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-brain]')) {
+    root.addEventListener('change', (event) => {
+      const choice = event.target as HTMLInputElement;
+      const reach = Number(choice.value);
+      root.querySelectorAll('[data-step]').forEach((step, i) => {
+        step.toggleAttribute('data-on', i < reach);
+      });
+      root.querySelector('[data-state]')!.textContent = choice.dataset.text!;
+    });
+  }
+</script>
+
+<style>
+  .state {
+    min-height: 3em;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+</style>

@@ -1,0 +1,151 @@
+---
+import { getSiteData } from '../utils/content';
+import { searchSkus, type Tier } from '../utils/sku-search';
+
+const { parts } = await getSiteData();
+const START = '62042rsc3';
+const first = searchSkus(parts, START, 5);
+const why: Record<Tier, string> = {
+  exact: 'Exact',
+  normalized: 'Same without punctuation',
+  prefix: 'Starts with this',
+  fuzzy: 'Close, probably a typo',
+  text: 'Matches the description',
+};
+const samples = ['62042rsc3', '6204', '6240-2rs', 'lc1d09bd', 'hex bolt'];
+---
+
+<figure data-part-search data-parts={JSON.stringify(parts)} data-why={JSON.stringify(why)}>
+  <div class="panel">
+    <label for="catalog-query">Search {parts.length} example parts</label>
+    <input id="catalog-query" type="search" value={START} autocomplete="off" autocapitalize="off" spellcheck="false" data-query />
+    <p class="samples">
+      Try {samples.map((s) => <button type="button" data-sample={s}>{s}</button>)}
+    </p>
+    <p class="hidden-text" role="status" data-count></p>
+    <ol class="hits" data-hits>
+      {first.hits.map((hit) => (
+        <li>
+          <strong>{hit.segments.map((s) => (s.hit ? <mark>{s.text}</mark> : s.text))}</strong>
+          <span>{hit.item.name}</span>
+          <span class="soft">{why[hit.tier]}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption class="figure-note">
+    A small version of the idea, written for this page. It runs in your browser and is not the
+    production search.
+  </figcaption>
+</figure>
+
+<script>
+  import { type SkuItem, searchSkus, type Tier } from '../utils/sku-search';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-part-search]')) {
+    const parts = JSON.parse(root.dataset.parts!) as SkuItem[];
+    const why = JSON.parse(root.dataset.why!) as Record<Tier, string>;
+    const query = root.querySelector<HTMLInputElement>('[data-query]')!;
+    const list = root.querySelector<HTMLElement>('[data-hits]')!;
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+
+    const element = (tag: string, text = '', className = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+    const update = () => {
+      const found = searchSkus(parts, query.value, 5);
+      count.textContent = `${found.hits.length} results`;
+      if (!found.hits.length) {
+        const text = query.value.trim()
+          ? 'Nothing matches. Try part of a number, like 6204.'
+          : 'Type a part number or a word like bearing.';
+        list.replaceChildren(element('li', text));
+        return;
+      }
+      list.replaceChildren(
+        ...found.hits.map((hit) => {
+          const row = element('li');
+          const sku = element('strong');
+          sku.append(...hit.segments.map((s) => (s.hit ? element('mark', s.text) : s.text)));
+          row.append(sku, element('span', hit.item.name), element('span', why[hit.tier], 'soft'));
+          return row;
+        }),
+      );
+    };
+    query.addEventListener('input', update);
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-sample]')) {
+      button.addEventListener('click', () => {
+        query.value = button.dataset.sample!;
+        update();
+      });
+    }
+  }
+</script>
+
+<style>
+  label {
+    font-weight: 600;
+  }
+
+  input {
+    display: block;
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--round);
+    background: var(--ground);
+    font-size: clamp(1.375rem, 1rem + 1.6vw, 2.125rem);
+    font-weight: 600;
+  }
+
+  .samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .samples button {
+    min-height: 1.75rem;
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.18em;
+  }
+
+  .samples button:hover {
+    background: var(--mark);
+    color: var(--on-mark);
+  }
+
+  .hits {
+    min-height: 24rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .hits :global(li) {
+    display: grid;
+    gap: 0 1.5rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hits :global(strong) {
+    font-size: 1.15em;
+  }
+
+  @media (min-width: 48rem) {
+    .hits {
+      min-height: 17rem;
+    }
+
+    .hits :global(li) {
+      grid-template-columns: 10rem 1fr 15rem;
+      align-items: baseline;
+    }
+  }
+</style>

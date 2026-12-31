@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/profile.jpg';
+import ApprovalDemo from '../components/ApprovalDemo.astro';
+import BearingHero from '../components/BearingHero.astro';
+import CommitChart from '../components/CommitChart.astro';
+import ProjectList from '../components/ProjectList.astro';
+import WarehouseDay from '../components/WarehouseDay.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData } from '../utils/content';
+
+const site = await getSiteData();
+---
+
+<BaseLayout>
+  <BearingHero>
+    <h1 id="hero-title">I build search, AI tools and data pipelines for industrial parts.</h1>
+    <p class="who">
+      I'm Harsha Tummala, Senior ML Engineer at eParts Services.
+    </p>
+    <p class="actions">
+      <a class="button" href="#work">See my work</a>
+      <a class="button quiet" href={site.links.resumePdf}>Résumé (PDF)</a>
+    </p>
+  </BearingHero>
+
+  <section class="wrap bio" aria-labelledby="bio-title">
+    <Image src={portrait} alt="Harsha Tummala" widths={[240, 400]} sizes="(min-width: 48rem) 15rem, 9rem" />
+    <div>
+      <h2 id="bio-title">About three in four part numbers in our catalog contain a slash.</h2>
+      <p>
+        Leave it out, and search could miss the part you needed. I <a href="/projects/catalog-search">made
+        search ignore punctuation</a> across more than 20 million parts, and made the sync behind it
+        reliable.
+      </p>
+      <p>
+        I also built the AI assistant in our procurement platform, and I run the pipeline that copies
+        our databases to Snowflake. Alongside that, I help the whole company adopt AI in an informed
+        way. Before this I studied software engineering at Carnegie Mellon and
+        worked on BlackRock's Aladdin platform. <a href="/about">More about me</a>
+      </p>
+    </div>
+  </section>
+
+  <section id="work" class="wrap feature approve" aria-labelledby="approve-title">
+    <div class="words">
+      <h2 id="approve-title">AI that asks before it changes an order</h2>
+      <p>
+        Our assistant has more than 40 tools, and some of them write to real projects and orders. Every change is
+        shown as a preview first. The approval lasts five minutes and works once.
+      </p>
+      <p>It is live for selected customers. The same rule guards a server for outside AI apps, now in staging.</p>
+      <p class="more">
+        <a href="/projects/ai-assistant">The assistant</a>
+        <a href="/projects/mcp-server">The MCP server</a>
+      </p>
+    </div>
+    <ApprovalDemo />
+  </section>
+
+  <section class="wrap feature sleep" aria-labelledby="sleep-title">
+    <h2 id="sleep-title">Letting the data warehouse sleep</h2>
+    <WarehouseDay />
+    <div class="words">
+      <p>
+        I lead the pipeline that copies more than 400 SQL Server tables into two Snowflake accounts. It used to
+        write all day, so the warehouses never suspended. Now changes collect and load on a schedule.
+      </p>
+      <p>
+        The same platform feeds a database shared with an enterprise partner. Its first load, about 2
+        million rows, matched the source exactly. <a href="/projects/cdc-snowflake-pipeline">Read how it works</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="deep" aria-labelledby="harness-title">
+    <div class="wrap feature harness">
+      <div class="words">
+        <h2 id="harness-title">Helping a company use AI well</h2>
+        <p>
+          I lead our company AI framework. I recommend courses such as Claude 101 so everyone starts from
+          the same basics, and I sit down with teams to build something they will use. The goal is
+          that people know how to check what AI gives them.
+        </p>
+        <p>
+          For engineers I built the shared harness our coding agents run on. The shift in the chart was
+          the whole team's.
+        </p>
+        <p class="more">
+          <a href="/projects/company-ai-adoption">AI across the company</a>
+          <a href="/projects/ai-adoption-agent-harness">The harness</a>
+          <a href="/projects/eparts-brain">eParts Brain</a>
+        </p>
+      </div>
+      <CommitChart />
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="all-title">
+    <h2 id="all-title" class="list-title">All projects</h2>
+    <ProjectList heading="h3" />
+  </section>
+</BaseLayout>
+
+<style>
+  .who {
+    margin-top: 1.25rem;
+    font-size: 1.15em;
+    line-height: 1.4;
+  }
+
+  .actions {
+    margin-top: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 1.45rem + 2.35vw, 4rem);
+  }
+
+  .bio {
+    display: grid;
+    gap: 1.5rem var(--gap);
+    padding-block: var(--section);
+  }
+
+  .bio img {
+    width: 9rem;
+    height: auto;
+    border-radius: var(--round);
+  }
+
+  .bio p {
+    max-width: 58ch;
+    margin-top: 1.25rem;
+    font-size: 1.1em;
+  }
+
+  .bio h2 {
+    max-width: 20ch;
+  }
+
+  .feature {
+    display: grid;
+    gap: 2rem var(--gap);
+    padding-block: var(--section);
+  }
+
+  .words p {
+    max-width: 52ch;
+    margin-top: 1.1rem;
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .list-title {
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  @media (min-width: 48rem) {
+    .bio {
+      grid-template-columns: 15rem 1fr;
+    }
+
+    .bio img {
+      width: 15rem;
+    }
+
+    .sleep .words {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+    }
+  }
+
+  @media (min-width: 62rem) {
+    .bio {
+      grid-template-columns: 5fr 8fr;
+    }
+
+    .bio img {
+      width: min(100%, 20rem);
+    }
+
+    .approve {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+    }
+
+    .harness {
+      grid-template-columns: 4fr 8fr;
+      align-items: end;
+    }
+  }
+</style>

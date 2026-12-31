@@ -1,0 +1,32 @@
+---
+title: "Supplier sourcing browser extension"
+summary: "Looks up prices on supplier websites using the buyer's own login, then brings the offers back to the project so they can become purchase orders."
+role: "Lead since the prototype stage"
+period: "August to October 2026"
+status: "Released, not yet switched on"
+order: 10
+stack: ["TypeScript", "Chrome extension APIs", "C# / .NET", "SignalR", "Azure-hosted language models", "Playwright", "Vitest"]
+---
+
+## The problem
+
+Many suppliers have no API. Buyers open several websites, search for each part and copy the prices by hand.
+
+## What I built
+
+A colleague built the prototype in March 2026. I took it from there to a releasable product.
+
+- **The full flow.** Choose items in a project, collect supplier prices, compare offers, accept one and generate the purchase order.
+- **Predictable steps for known suppliers.** Where a site's layout is known, the extension follows a fixed route instead of asking a model what to click.
+- **It never places an order.** The extension is blocked from purchase actions on supplier sites.
+- **Limits** on session length and model cost.
+- **Several users at once.** Each buyer's session is kept separate.
+- **Store preparation.** Separate builds per environment, fewer browser permissions, and the listing material for the Chrome Web Store.
+
+## Result
+
+It was merged in October 2026 and included in that month's production release, behind a flag that is still off. The backend and interface tests were passing at the August review. I wrote most of the extension's commits.
+
+## What I would do differently
+
+Release it in smaller parts. The main pull request stayed open for about two months and needed repeated work to keep up with the main branch.

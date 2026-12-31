@@ -1,0 +1,53 @@
+---
+title: "How I built our coding-agent harness"
+summary: "The shared instructions, tools and checks that help coding agents work well in a large codebase, plus a build tool that verifies what an agent produced."
+role: "Main author of the harness, author of the Build stage"
+period: "April to December 2026"
+status: "In daily use by the team"
+order: 5
+figure: harness
+stack: ["Claude Code", "AGENTS.md / CLAUDE.md", "Node.js", "GitHub Actions", "TypeScript"]
+---
+
+## What a harness is
+
+A coding agent starts every session knowing nothing about your codebase. The harness is everything we give it: what to read, which specialists to call, what it must not do, and how its work is checked.
+
+## How it is put together
+
+- **One root file.** A single `AGENTS.md` holds what every session needs. Claude Code, Cursor, Codex and Copilot all read it, so nobody maintains four versions.
+- **Folder notes.** Rules for one part of the code live beside that code and load only when an agent works there.
+- **Skills.** Longer how-to guides that an agent opens when a task calls for them.
+- **Specialist agents and commands.** More than a dozen agents with narrow jobs, such as reviewing a change, and commands that start common tasks the same way each time.
+- **Hooks.** Small scripts that run automatically and can block an action. An instruction asks. A hook enforces.
+- **A checker.** It finds references to files or code that no longer exist and limits how much text loads in every session. It runs on every pull request in about 10 seconds.
+
+## Building it, then rebuilding it
+
+I wrote the first shared version and refined it in April 2026. People added a line each time an agent got something wrong. By autumn it was long, partly out of date, and expensive to load.
+
+In October I rewrote it from evidence:
+
+1. I audited more than 250 past incidents that better instructions could have prevented.
+2. I checked the claims in our agent documents against the code and corrected the wrong ones.
+3. I found skills that agents had never been able to discover and hooks that had never fired, and fixed both.
+4. I deleted the old rules file and moved what was still true to where it belonged. That cut what a typical backend session loads by more than half.
+5. I wrote rules for adding an instruction: decide whether it belongs, where it goes, and what to remove to make room.
+
+## The Build stage
+
+A colleague designed the company's AI development lifecycle, which goes from idea to intent, spec and build. I built the Build stage.
+
+- A lead agent plans the work, worker agents each get a limited set of files, and a separate verifier checks the result.
+- A hook blocks actions outside a worker's scope.
+- Alongside the end-to-end tests are tests that deliberately try to get around the rules.
+
+It was merged in December 2026, and the main product repository was set up to use it straight away.
+
+## Result
+
+Several teammates now contribute to the harness. Nearly all commits on our main branch are co-authored with Claude, up from none in February 2026. That was a team effort and the harness was not the only cause. The other half of the work was [helping people use AI well](/projects/company-ai-adoption).
+
+## What I would do differently
+
+Put a size limit on the instructions from the start. It is much easier to stop growth than to prune later.

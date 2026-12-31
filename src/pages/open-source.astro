@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getSiteData } from '../utils/content';
+
+const site = await getSiteData();
+---
+
+<BaseLayout title="Open source" description="mcp-hitl-guard, a Python package for safer MCP servers, and contributions to other projects.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>mcp-hitl-guard</h1>
+      <p>
+        A Python package that helps MCP servers ask a person before they change anything. It grew out of
+        the <a href="/projects/mcp-server">MCP server</a> I built at work.
+      </p>
+    </header>
+
+    <div class="package">
+      <pre tabindex="0"><code>pip install mcp-hitl-guard</code></pre>
+      <p class="actions">
+        <a class="button" href="https://github.com/harsha6107/mcp-hitl-guard">Code on GitHub</a>
+        <a class="button quiet" href="https://pypi.org/project/mcp-hitl-guard/">Package on PyPI</a>
+      </p>
+    </div>
+
+    <dl class="does">
+      <div>
+        <dt>Confirmation tokens</dt>
+        <dd>A person approves a change before an AI tool can make it, and the server does not need to store any state.</dd>
+      </div>
+      <div>
+        <dt>Workspace guards</dt>
+        <dd>Keep a tool inside the data its user may access.</dd>
+      </div>
+      <div>
+        <dt>Safe file search</dt>
+        <dd>Read CSV, TSV and JSONL files without treating their content as instructions.</dd>
+      </div>
+    </dl>
+    <p class="soft">First released December 2026 under the MIT licence. Latest version 0.4.0.</p>
+
+    <section class="section" aria-labelledby="others">
+      <h2 id="others">Contributions to other projects</h2>
+      <p class="lead">Ten merged pull requests, all in December 2026.</p>
+      <div class="projects">
+        {site.contributions.map((c) => (
+          <div class="project">
+            <div>
+              <h3><a href={`https://github.com/${c.repo}`}>{c.project}</a></h3>
+              <p class="soft">{c.about}</p>
+            </div>
+            <ul class="pulls">
+              {c.pulls.map(([number, what]) => (
+                <li>
+                  {what} <a href={`https://github.com/${c.repo}/pull/${number}`} aria-label={`Pull request ${number} in ${c.project}`}>#{number}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    overflow-wrap: anywhere;
+  }
+
+  .page-head p {
+    max-width: 48ch;
+  }
+
+  .package {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  pre {
+    padding: 0.625rem 1rem;
+    overflow-x: auto;
+    border-radius: var(--round);
+    background: var(--panel);
+    font-family: var(--mono);
+  }
+
+  .does {
+    display: grid;
+    gap: 1.5rem var(--gap);
+    margin-block: clamp(2.5rem, 5vw, 4rem) 1.5rem;
+  }
+
+  dt {
+    font-size: 1.15em;
+    font-weight: 700;
+  }
+
+  dd {
+    max-width: 40ch;
+    margin-top: 0.25rem;
+  }
+
+  .lead {
+    margin-top: 0.75rem;
+  }
+
+  .projects {
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .project {
+    display: grid;
+    gap: 0.75rem var(--gap);
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .pulls {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 48rem) {
+    .does {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .project {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+</style>
